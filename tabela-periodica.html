@@ -5790,7 +5790,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v71.0';
+const VERSAO = 'v71.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -17509,11 +17509,12 @@ const QUESTOES_7 = [
   { monta(Q){
       Q.mesa().classList.add('sem-tabela7');
       const [z, frase, julga, bloco] = sorteia5([
-        [11, 'O sódio é de transição porque é metal.', 'nao', 'A'],
-        [13, 'O alumínio é de transição porque é metal.', 'nao', 'A'],
-        [30, 'O zinco é representativo porque fica perto das laterais.', 'nao', 'B'],
-        [26, 'O ferro é de transição porque fica no meio da tabela.', 'sim', 'B'],
-        [17, 'O cloro é representativo, mesmo não sendo metal.', 'sim', 'A']]);
+        /* (contexto amazônico, por sugestão da banca: Barcarena, Carajás, o garimpo, o pirarucu) */
+        [13, 'O alumínio de Barcarena é de transição porque é metal.', 'nao', 'A'],
+        [26, 'O ferro de Carajás é de transição: fica no meio da tabela.', 'sim', 'B'],
+        [29, 'O cobre de Carajás é representativo porque é muito usado.', 'nao', 'B'],
+        [80, 'O mercúrio do garimpo é de transição, mesmo sendo líquido.', 'sim', 'B'],
+        [11, 'O sódio do sal que conserva o pirarucu é de transição.', 'nao', 'A']]);
       Object.assign(this, { z, julga, bloco, julgado:false });
       this.balao = Q.pecaCentro('balao7', '<i>Um colega disse:</i><b>“' + frase + '”</b>', 640, 262, 640);
       this.bts = [['sim', 'Concordo', 520], ['nao', 'Discordo', 760]].map(([k, txt, x]) => {
@@ -18300,12 +18301,14 @@ const QUESTOES_9 = [
       Q.mesa().classList.add('escura9', 'vao9');
       const cx = (xDaColuna(3) + xDaColuna(12)) / 2, larg = xDaColuna(12) - xDaColuna(3) + LADO;
       const [z, frase, julga, val] = sorteia5([
-        [20, 'O cálcio tem 2 elétrons de valência, porque é do grupo 2A.', 'sim', '2'],
-        [16, 'O enxofre tem 3 elétrons de valência, porque está no 3º período.', 'nao', '6'],
-        [13, 'O alumínio tem 13 elétrons de valência, porque está na coluna 13.', 'nao', '3'],
-        /* (sem exemplos de transição, a pedido do professor: o do ferro saiu) */
-        [53, 'O iodo tem 5 elétrons de valência, porque está no 5º período.', 'nao', '7'],
-        [35, 'O bromo tem a mesma valência do cloro: 7.', 'sim', '7']]);
+        /* (sem exemplos de transição, a pedido do professor: o do ferro saiu;
+           contexto amazônico, por sugestão da banca: o roçado, Barcarena, a
+           cassiterita, o sal do peixe) */
+        [20, 'O cálcio das cinzas do roçado tem 2 elétrons de valência: é do 2A.', 'sim', '2'],
+        [13, 'O alumínio de Barcarena tem 13 elétrons de valência: está na coluna 13.', 'nao', '3'],
+        [50, 'O estanho da cassiterita do Amazonas tem 4 elétrons de valência.', 'sim', '4'],
+        [17, 'O cloro do sal do peixe tem 3 elétrons de valência: está no 3º período.', 'nao', '7'],
+        [11, 'O sódio do sal do peixe tem 1 elétron de valência, como o potássio.', 'sim', '1']]);
       Object.assign(this, { z, julga, val, julgado:false });
       this.vals = ['1', '2', '3', '4', '5', '6', '7', '8', 'A regra não vale'];
       this.c = Q.carta(z);
@@ -19013,7 +19016,9 @@ const QUESTOES_8 = [
   { monta(Q){
       const [frase, julga, prova] = sorteia5([
         ['Todo elemento radioativo é artificial.', 'nao', z => z >= 83 && z <= 92],
-        ['Todo elemento antes do urânio é natural.', 'nao', z => z === 43 || z === 61],
+        /* (contexto amazônico, por sugestão da banca: no lugar da frase do urânio;
+           curta, para caber numa linha do balão, acima dos botões) */
+        ['O mercúrio do garimpo é radioativo.', 'nao', z => z === 80],
         ['Todo elemento até o chumbo, 82, é estável.', 'nao', z => z === 43 || z === 61],
         ['Todo elemento depois do urânio é artificial.', 'sim', z => z >= 93],
         ['Todo elemento artificial é radioativo.', 'sim', z => z >= 93 || z === 43 || z === 61]]);
@@ -20590,15 +20595,16 @@ const SERIES8 = {
    primeira carta, o card do nome salta em fade para a esquerda da linha
    nova dela, com uma seta; recolhida, volta para o lugar do começo. Os
    cards são peças na montagem (G): a seta segue o card.
-   As duas embaixo, a "7.1": aos 5 s a carta do La e aos 7 s a do Ac
-   crescem em vermelho; dos 10 s, no vão da tabela, digita "Lantanídeos =
-   Parecidos com o lantânio" e, dos 13,8 s, a linha do actínio; aos 18 e
-   19 s os nomes viram Lantanoides e Actinoides; aos 25,3 s a definição do primeiro
-   vira "terras-raras", e as duas palavras crescem aos 27 e aos 34,2 s;
-   dos 42 aos 47 s, o véu com o celular, a TV e os fones; aos 59 s o texto
-   sai; aos 60,6 s cresce o card Lantanídeos e o brilho corre a série
-   (62–63 s), e aos 64,3 s o mesmo nos actinídeos (65–66,8 s); aos 68 s as
-   séries recolhem e o toque volta a valer.
+   As duas embaixo, a "7.1" (regravada na v71.1, 67,6 s): aos 4,9 s a carta
+   do La e aos 6,4 s a do Ac crescem em vermelho; dos 9,6 s, no vão da
+   tabela, digita "Lantanídeos = Parecidos com o lantânio" e, dos 13,4 s, a
+   linha do actínio; aos 16,3 e 17,4 s os nomes viram Lantanoides e
+   Actinoides; aos 24,1 s a linha do primeiro vira "Lantanoides: parte das
+   terras-raras", e as duas palavras crescem aos 25,7 e aos 32,6 s; dos
+   39,9 aos 44,8 s, o véu com o celular, a TV e os fones; aos 56,6 s o texto
+   sai; aos 57,9 s cresce o card Lantanídeos e o brilho corre a série
+   (59,2–61 s), e aos 62,1 s o mesmo nos actinídeos (62,3–64,1 s); aos
+   65,6 s as séries recolhem e o toque volta a valer.
    ============================================================ */
 const ROTULOS_7 = [
   { k:'lan', txt:'Lantanídeos', mont:'rotulo-lantanideos', de:16.0, ate:16.8 },
@@ -20631,13 +20637,16 @@ const BLOCOS_72 = [
    embaixo até aos 68 s dela (o toque não as recolhe). O que ela digita no
    vão da tabela, em cima dos metais de transição: cada pedaço da linha com
    os passos dele — do segundo de ao ate, apaga o que havia e digita o novo */
+/* (v71.1: os lantanídeos não são o mesmo que as terras-raras — são parte
+   delas, com o escândio e o ítrio —, e a linha diz isso: "Lantanoides: parte
+   das terras-raras") */
 const LINHAS_71 = [
-  { nome: [{ de:10.0,  ate:10.78, txt:'Lantanídeos' }, { de:18.0, ate:18.9, txt:'Lantanoides' }],
-    igual:[{ de:10.78, ate:11.0,  txt:' = ' }],
-    def:  [{ de:11.0,  ate:12.7,  txt:'Parecidos com o lantânio' }, { de:25.3, ate:25.8, txt:'terras-raras' }] },
-  { nome: [{ de:13.8,  ate:14.33, txt:'Actinídeos' }, { de:19.0, ate:19.9, txt:'Actinoides' }],
-    igual:[{ de:14.33, ate:14.49, txt:' = ' }],
-    def:  [{ de:14.49, ate:15.7,  txt:'Parecidos com o actínio' }] }
+  { nome: [{ de:9.6,   ate:10.38, txt:'Lantanídeos' }, { de:16.32, ate:17.22, txt:'Lantanoides' }],
+    igual:[{ de:10.38, ate:10.6,  txt:' = ' }, { de:24.1, ate:24.2, txt:': ' }],
+    def:  [{ de:10.6,  ate:12.3,  txt:'Parecidos com o lantânio' }, { de:24.1, ate:24.8, txt:'parte das terras-raras' }] },
+  { nome: [{ de:13.4,  ate:13.93, txt:'Actinídeos' }, { de:17.36, ate:18.26, txt:'Actinoides' }],
+    igual:[{ de:13.93, ate:14.09, txt:' = ' }],
+    def:  [{ de:14.09, ate:15.3,  txt:'Parecidos com o actínio' }] }
 ];
 function escrito71(t, passos){
   let s = '';
@@ -20679,15 +20688,17 @@ const VEU_71 = (() => {
     bud(100, 1) + bud(200, -1) +
     '<rect x="60" y="134" width="180" height="140" rx="62" fill="url(#t71-caixa)" stroke="#BDB9CC" stroke-width="2"/>' +
     '<path d="M62 182H238" stroke="#BDB9CC" stroke-width="2"/><circle cx="150" cy="220" r="4" fill="#4ADE80"/></svg>';
-  return '<div class="veu veu-terras" aria-live="polite"><div class="titulo71">Lantanídeos = Terras-raras</div>' +
+  return '<div class="veu veu-terras" aria-live="polite"><div class="titulo71">Lantanídeos: parte das terras-raras</div>' +
     '<div class="janela71"><div class="trilho71">' +
     fig('Celulares', cel) + fig('Telas', tv) + fig('Fones de ouvido', fone) + '</div></div></div>';
 })();
 const EV7 = {
   col:1.0, lin6:2.7, lin7:3.0, cresce:6.8, someFaixas:10.0, toque:18.0,
   /* os segundos da "7.1" */
-  q71: { lan:5.0, act:7.0, normal:10.0, terras:27.0, raras:34.2, veu:42.0, tv:43.0, fone:44.0, sai:47.0,
-         some:59.0, nomeLan:60.6, brLan:[62.0, 63.0], nomeAct:64.3, brAct:[65.0, 66.8], fim:68.0 },
+  /* (v71.1: áudio regravado na ElevenLabs em 07/12/2026, com "os lantanídeos fazem parte das
+     terras-raras"; os segundos remapeados letra a letra pelos tempos que ela devolve) */
+  q71: { lan:4.88, act:6.4, normal:9.6, terras:25.68, raras:32.56, veu:39.92, tv:41.07, fone:42.0, sai:44.8,
+         some:56.62, nomeLan:57.92, brLan:[59.2, 60.96], nomeAct:62.08, brAct:[62.32, 64.08], fim:65.57 },
   /* os segundos da "7.2" */
   q72: { lan:1.0, act:2.2, casas:6.5, blocoB:8.0, apagaB:9.0, rep:20.0, ext:22.8, desce:26.5 },
   /* os da "7.3" (as séries voltam dos 3 aos 6 s) e os da "7.4" */
@@ -21001,8 +21012,8 @@ const EV7 = {
         if (s === era) return;
         if (s.length > era.length && !monta) bate = true;
         this.escritos[i][j] = s;
-        if (s === 'terras-raras'){
-          el[j].innerHTML = '<b>terras</b>-<b>raras</b>';
+        if (s === 'parte das terras-raras'){
+          el[j].innerHTML = 'parte das <b>terras</b>-<b>raras</b>';
           this.estado = '';            /* (o crescer das duas palavras de novo) */
         } else el[j].textContent = s;
       });
@@ -26213,21 +26224,22 @@ const QUESTOES_A = [
   { t:3, nivel:'Lembrar', q:'Na tabela periódica, as linhas horizontais e as colunas verticais se chamam, respectivamente:',
     ops:['períodos e grupos (famílias)', 'grupos e períodos', 'séries e blocos', 'camadas e subníveis'],
     exp:'Linhas são períodos; colunas são grupos, também chamados de famílias.' },
-  { t:3, nivel:'Aplicar', q:'Um elemento está no 3º período e no grupo 17. Que elemento é esse?',
-    ops:['Cloro (Cl)', 'Flúor (F)', 'Bromo (Br)', 'Enxofre (S)'],
-    exp:'No cruzamento da linha 3 com a coluna 17 está o cloro.' },
+  /* (v71.1: nas versões A dos tópicos 3 a 10, o contexto amazônico, por sugestão da banca;
+     a questão A de antes foi para o lugar de uma das variantes, em QF_VARIANTES) */
+  { t:3, nivel:'Aplicar', q:'O ferro extraído em Carajás (PA) tem número atômico 26. Em que período e grupo ele está?',
+    ops:['4º período, grupo 8 (8B)', '3º período, grupo 8 (8B)', '4º período, grupo 2 (2A)', '2º período, grupo 6 (6B)'],
+    exp:'Z = 26 fica no 4º período, no grupo 8 (8B), o mesmo do cobalto e do níquel.' },
   /* 4 · Metais, ametais e gases nobres */
-  { t:4, nivel:'Compreender', q:'Por que os metais, como o cobre, são usados em fios elétricos?',
-    ops:['São bons condutores de eletricidade e podem virar fios (dúcteis).', 'São quebradiços e opacos.',
-         'São maus condutores de eletricidade.', 'São gases à temperatura ambiente.'],
-    exp:'Conduzir bem a corrente e ser dúctil são propriedades dos metais.' },
+  { t:4, nivel:'Compreender', q:'No garimpo de ouro do Tapajós, usa-se mercúrio para juntar as partículas de ouro. O mercúrio é:',
+    ops:['um metal, líquido em temperatura ambiente', 'um ametal líquido, como o bromo', 'um gás nobre', 'um metal sólido, como o ouro'],
+    exp:'O mercúrio é o metal líquido da tabela. Ele é tóxico: no garimpo, contamina rios e peixes.' },
   { t:4, nivel:'Avaliar', q:'Um material é brilhante, conduz bem o calor e pode ser martelado em lâminas finas sem quebrar. A melhor classificação para ele é:',
     ops:['metal', 'ametal', 'gás nobre', 'não dá para saber'],
     exp:'Brilho, boa condução e maleabilidade são as marcas dos metais.' },
   /* 5 · As principais famílias */
-  { t:5, nivel:'Lembrar', q:'Os halogênios (como o flúor, o cloro e o iodo) formam a família do grupo:',
-    ops:['17', '1', '2', '16'],
-    exp:'Halogênios: grupo 17. Alcalinos: 1; alcalinos-terrosos: 2; calcogênios: 16.' },
+  { t:5, nivel:'Lembrar', q:'Para conservar o pirarucu, usa-se sal de cozinha, o cloreto de sódio. A que famílias pertencem o sódio e o cloro?',
+    ops:['metais alcalinos e halogênios', 'alcalinoterrosos e calcogênios', 'halogênios e gases nobres', 'transição e halogênios'],
+    exp:'O sódio é do grupo 1 (alcalinos) e o cloro, do grupo 17 (halogênios).' },
   { t:5, nivel:'Analisar', q:'O sódio e o potássio reagem de um jeito parecido com a água. Qual é a melhor explicação?',
     ops:['Estão na mesma família: os metais alcalinos.', 'Estão no mesmo período.',
          'Têm a mesma massa atômica.', 'Os dois são gases.'],
@@ -26236,35 +26248,35 @@ const QUESTOES_A = [
   { t:6, nivel:'Compreender', q:'Os elementos do grupo B, nas colunas de 3 a 12, são chamados de:',
     ops:['elementos de transição', 'elementos representativos', 'gases nobres', 'halogênios'],
     exp:'O grupo B, no meio da tabela, são os de transição; os representativos são os do grupo A.' },
-  { t:6, nivel:'Aplicar', q:'Qual destes elementos é representativo (do grupo A)?',
-    ops:['Cálcio (Ca)', 'Ferro (Fe)', 'Cobre (Cu)', 'Zinco (Zn)'],
-    exp:'O cálcio está no grupo 2 (2A); ferro, cobre e zinco são de transição.' },
+  { t:6, nivel:'Aplicar', q:'Do Pará saem alumínio (Barcarena) e ferro, cobre e manganês (Carajás). Qual deles é representativo?',
+    ops:['alumínio', 'ferro', 'cobre', 'manganês'],
+    exp:'O alumínio é do grupo 13 (3A). Ferro, cobre e manganês ficam no bloco de transição (grupos B).' },
   /* 7 · Os lantanídeos e actinídeos */
   { t:7, nivel:'Lembrar', q:'Os lantanídeos e os actinídeos são chamados de:',
     ops:['elementos de transição interna', 'elementos de transição externa', 'elementos representativos', 'gases nobres'],
     exp:'São os de transição interna — as duas fileiras de baixo.' },
-  { t:7, nivel:'Compreender', q:'A quais períodos pertencem os lantanídeos e os actinídeos?',
-    ops:['Ao 6º e ao 7º', 'Ao 1º e ao 2º', 'Ao 4º e ao 5º', 'A nenhum: ficam fora dos períodos'],
-    exp:'Os lantanídeos são do 6º período e os actinídeos, do 7º.' },
+  { t:7, nivel:'Compreender', q:'A mina de Pitinga (AM) tem minerais com ítrio, uma terra-rara. Um colega disse que o ítrio é um lantanídeo. Ele está certo?',
+    ops:['Não: o ítrio fica no grupo 3, fora da série dos lantanídeos.', 'Sim: toda terra-rara é lantanídeo.', 'Sim: o ítrio fica entre o La e o Lu.', 'Não: o ítrio é um actinídeo.'],
+    exp:'As terras-raras são os 15 lantanídeos, mais o escândio e o ítrio. O ítrio é terra-rara, mas não é lantanídeo.' },
   /* 8 · Naturais, artificiais e radioativos */
   { t:8, nivel:'Lembrar', q:'Um elemento artificial é aquele que:',
     ops:['é produzido pelo ser humano em laboratórios ou reatores.', 'existe em grande quantidade na natureza.',
          'nunca é radioativo.', 'é sempre um gás nobre.'],
     exp:'Os artificiais são obtidos em laboratório; na natureza, não aparecem (ou quase).' },
-  { t:8, nivel:'Avaliar', q:'Qual destas frases sobre o urânio (Z = 92) está correta?',
-    ops:['É natural e radioativo.', 'É artificial e estável.', 'É natural e estável.', 'É artificial e radioativo.'],
-    exp:'O urânio existe na natureza e tem núcleos instáveis: é natural e radioativo.' },
+  { t:8, nivel:'Avaliar', q:'O ouro (79) e o mercúrio (80) do garimpo são naturais ou artificiais? Estáveis ou radioativos?',
+    ops:['naturais e estáveis', 'naturais e radioativos', 'artificiais e estáveis', 'artificiais e radioativos'],
+    exp:'Os dois têm Z abaixo de 92, então são naturais. E têm Z abaixo de 83, então são estáveis.' },
   /* 9 · A tabela e os elétrons de valência */
-  { t:9, nivel:'Aplicar', q:'Quantos elétrons de valência tem o enxofre, que está no grupo 16 (6A)?',
-    ops:['6', '2', '16', '4'],
-    exp:'Nas famílias A, os elétrons de valência são o número da família: 6A → 6.' },
+  { t:9, nivel:'Aplicar', q:'A cassiterita, minério de estanho, é extraída no Amazonas. O estanho é do grupo 14 (4A). Quantos elétrons de valência ele tem?',
+    ops:['4', '2', '14', '5'],
+    exp:'Nos grupos A, o número da família dá a valência: 4A significa 4 elétrons.' },
   { t:9, nivel:'Analisar', q:'O magnésio está no 3º período e na família 2A. A camada de valência dele é:',
     ops:['a 3ª camada, com 2 elétrons', 'a 2ª camada, com 2 elétrons', 'a 3ª camada, com 3 elétrons', 'a 2ª camada, com 8 elétrons'],
     exp:'O período dá a camada (3ª) e a família A dá os elétrons dela (2).' },
   /* 10 · A tabela e o diagrama de Pauling */
-  { t:10, nivel:'Aplicar', q:'O cálcio está no 4º período, no bloco s, na 2ª coluna. Qual é o subnível mais energético dele?',
-    ops:['4s²', '3d²', '4p²', '3s²'],
-    exp:'Bloco s, camada 4, segunda coluna: 4s².' },
+  { t:10, nivel:'Aplicar', q:'O manganês de Carajás (Z = 25) é um metal de transição. Qual é o subnível mais energético dele?',
+    ops:['3d⁵', '4d⁵', '4s²', '3p⁵'],
+    exp:'No bloco d, a camada é n − 1: no 4º período, o subnível é 3d. O Mn é o 5º do bloco d, então fica 3d⁵.' },
   /* (v68.5: no tópico 10 não entram exceções — nem como alternativa errada) */
   { t:10, nivel:'Criar', q:'Você vai criar um exemplo para a regra (n − 1) do bloco d. Qual destas escolhas serve — o elemento e o subnível certo dele?',
     ops:['Níquel (Ni) — 3d⁸', 'Zinco (Zn) — 3d⁸', 'Ferro (Fe) — 4d⁶', 'Escândio (Sc) — 4d¹'],
@@ -26310,12 +26322,15 @@ const QF_VARIANTES = [
   /* 3 · Os grupos e os períodos — Aplicar */
   [ { q:'Um elemento está no 2º período e no grupo 1. Que elemento é esse?', ops:['Lítio (Li)', 'Sódio (Na)', 'Hidrogênio (H)', 'Berílio (Be)'],
       exp:'No cruzamento da linha 2 com a coluna 1 está o lítio.' },
-    { q:'Um elemento está no 4º período e no grupo 2. Que elemento é esse?', ops:['Cálcio (Ca)', 'Magnésio (Mg)', 'Potássio (K)', 'Estrôncio (Sr)'],
-      exp:'No cruzamento da linha 4 com a coluna 2 está o cálcio.' } ],
+    /* (v71.1: a versão A de antes, no lugar da do cálcio) */
+    { q:'Um elemento está no 3º período e no grupo 17. Que elemento é esse?', ops:['Cloro (Cl)', 'Flúor (F)', 'Bromo (Br)', 'Enxofre (S)'],
+      exp:'No cruzamento da linha 3 com a coluna 17 está o cloro.' } ],
   /* 4 · Metais, ametais e gases nobres — Compreender */
-  [ { q:'Por que as panelas costumam ser feitas de metal?',
-      ops:['Os metais conduzem bem o calor.', 'Os metais são isolantes térmicos.', 'Os metais são quebradiços.', 'Os metais são gases à temperatura ambiente.'],
-      exp:'Os metais são bons condutores de calor: a panela esquenta e passa o calor ao alimento.' },
+  /* (v71.1: a versão A de antes, no lugar da das panelas) */
+  [ { q:'Por que os metais, como o cobre, são usados em fios elétricos?',
+      ops:['São bons condutores de eletricidade e podem virar fios (dúcteis).', 'São quebradiços e opacos.',
+           'São maus condutores de eletricidade.', 'São gases à temperatura ambiente.'],
+      exp:'Conduzir bem a corrente e ser dúctil são propriedades dos metais.' },
     { q:'Por que um pedaço de enxofre, que é um ametal, se quebra quando é martelado?',
       ops:['Os ametais sólidos são quebradiços, não maleáveis.', 'Porque o enxofre é um metal.', 'Porque o enxofre é um gás nobre.', 'Porque ele conduz bem a eletricidade.'],
       exp:'Os ametais sólidos não são maleáveis: em vez de virar lâmina, eles quebram.' } ],
@@ -26327,8 +26342,9 @@ const QF_VARIANTES = [
       ops:['um gás nobre', 'um metal', 'um halogênio', 'um metal alcalino'],
       exp:'Pouco reativos e na coluna 18: os gases nobres.' } ],
   /* 5 · As principais famílias — Lembrar */
-  [ { q:'Os metais alcalinos (como o sódio e o potássio) formam a família do grupo:', ops:['1', '2', '17', '18'],
-      exp:'Alcalinos: grupo 1. Alcalinos-terrosos: 2; halogênios: 17; gases nobres: 18.' },
+  /* (v71.1: a versão A de antes, no lugar da dos alcalinos) */
+  [ { q:'Os halogênios (como o flúor, o cloro e o iodo) formam a família do grupo:', ops:['17', '1', '2', '16'],
+      exp:'Halogênios: grupo 17. Alcalinos: 1; alcalinos-terrosos: 2; calcogênios: 16.' },
     { q:'Os gases nobres (como o hélio e o neônio) formam a família do grupo:', ops:['18', '17', '1', '16'],
       exp:'Gases nobres: grupo 18. Halogênios: 17; alcalinos: 1; calcogênios: 16.' } ],
   /* 5 · As principais famílias — Analisar */
@@ -26348,8 +26364,9 @@ const QF_VARIANTES = [
   /* 6 · Os grupos A e B — Aplicar */
   [ { q:'Qual destes elementos é de transição (do grupo B)?', ops:['Ferro (Fe)', 'Sódio (Na)', 'Cloro (Cl)', 'Oxigênio (O)'],
       exp:'O ferro está na coluna 8, no grupo B; sódio, cloro e oxigênio são representativos.' },
-    { q:'Qual destes elementos é representativo (do grupo A)?', ops:['Oxigênio (O)', 'Níquel (Ni)', 'Prata (Ag)', 'Manganês (Mn)'],
-      exp:'O oxigênio está no grupo 16 (6A); níquel, prata e manganês são de transição.' } ],
+    /* (v71.1: a versão A de antes, no lugar da do oxigênio) */
+    { q:'Qual destes elementos é representativo (do grupo A)?', ops:['Cálcio (Ca)', 'Ferro (Fe)', 'Cobre (Cu)', 'Zinco (Zn)'],
+      exp:'O cálcio está no grupo 2 (2A); ferro, cobre e zinco são de transição.' } ],
   /* 7 · Os lantanídeos e actinídeos — Lembrar */
   [ { q:'A série dos lantanídeos começa em qual elemento?', ops:['Lantânio (La)', 'Actínio (Ac)', 'Cério (Ce)', 'Lutécio (Lu)'],
       exp:'Ela começa no lantânio (Z = 57) — é dele que vem o nome — e vai até o lutécio (Z = 71).' },
@@ -26360,8 +26377,10 @@ const QF_VARIANTES = [
   [ { q:'No 6º período, a casa marcada "57–71" quer dizer que ali ficam:',
       ops:['os elementos de número atômico 57 a 71: os lantanídeos', 'só 2 elementos, o 57 e o 71', 'os elementos de massa 57 a 71', 'os gases nobres'],
       exp:'São os 15 lantanídeos, de Z = 57 a Z = 71, que pertencem ao 6º período.' },
-    { q:'No 7º período, a casa marcada "89–103" representa:', ops:['os actinídeos', 'os lantanídeos', 'os gases nobres', 'os metais alcalinos'],
-      exp:'São os actinídeos, de Z = 89 a Z = 103, que pertencem ao 7º período.' } ],
+    /* (v71.1: a versão A de antes, no lugar da do "89–103") */
+    { q:'A quais períodos pertencem os lantanídeos e os actinídeos?',
+      ops:['Ao 6º e ao 7º', 'Ao 1º e ao 2º', 'Ao 4º e ao 5º', 'A nenhum: ficam fora dos períodos'],
+      exp:'Os lantanídeos são do 6º período e os actinídeos, do 7º.' } ],
   /* 8 · Naturais, artificiais e radioativos — Lembrar */
   [ { q:'Um elemento natural é aquele que:', ops:['existe na natureza.', 'só é produzido em laboratório.', 'é sempre radioativo.', 'é sempre um metal.'],
       exp:'Natural é o que existe na natureza; artificial é o que só se obtém em laboratório.' },
@@ -26369,15 +26388,17 @@ const QF_VARIANTES = [
       ops:['tem o núcleo instável e emite radiação.', 'brilha no escuro.', 'é sempre artificial.', 'não tem prótons.'],
       exp:'O núcleo dele é instável: se desintegra e emite radiação.' } ],
   /* 8 · Naturais, artificiais e radioativos — Avaliar */
-  [ { q:'Qual destas frases sobre o oxigênio (Z = 8) está correta?',
-      ops:['É natural e estável.', 'É artificial e radioativo.', 'É natural e radioativo.', 'É artificial e estável.'],
-      exp:'O oxigênio existe na natureza (está no ar) e não é radioativo: é natural e estável.' },
+  /* (v71.1: a versão A de antes, no lugar da do oxigênio) */
+  [ { q:'Qual destas frases sobre o urânio (Z = 92) está correta?',
+      ops:['É natural e radioativo.', 'É artificial e estável.', 'É natural e estável.', 'É artificial e radioativo.'],
+      exp:'O urânio existe na natureza e tem núcleos instáveis: é natural e radioativo.' },
     { q:'Qual destas frases sobre o oganessônio (Og, Z = 118) está correta?',
       ops:['É artificial e radioativo.', 'É natural e estável.', 'É natural e radioativo.', 'É artificial e estável.'],
       exp:'O oganessônio só foi obtido em laboratório, e os núcleos dele se desintegram muito rápido.' } ],
   /* 9 · A tabela e os elétrons de valência — Aplicar */
-  [ { q:'Quantos elétrons de valência tem o alumínio, que está no grupo 13 (3A)?', ops:['3', '13', '1', '5'],
-      exp:'Nas famílias A, os elétrons de valência são o número da família: 3A → 3.' },
+  /* (v71.1: a versão A de antes, no lugar da do alumínio) */
+  [ { q:'Quantos elétrons de valência tem o enxofre, que está no grupo 16 (6A)?', ops:['6', '2', '16', '4'],
+      exp:'Nas famílias A, os elétrons de valência são o número da família: 6A → 6.' },
     { q:'Quantos elétrons de valência tem o cloro, que está no grupo 17 (7A)?', ops:['7', '17', '1', '8'],
       exp:'Nas famílias A, os elétrons de valência são o número da família: 7A → 7.' } ],
   /* 9 · A tabela e os elétrons de valência — Analisar */
@@ -26391,9 +26412,10 @@ const QF_VARIANTES = [
   [ { q:'O fósforo está no 3º período, no bloco p, na 3ª coluna desse bloco. Qual é o subnível mais energético dele?',
       ops:['3p³', '3s³', '3d³', '4p³'],
       exp:'Bloco p, camada 3, terceira coluna do p: 3p³.' },
-    { q:'O potássio está no 4º período, no bloco s, na 1ª coluna. Qual é o subnível mais energético dele?',
-      ops:['4s¹', '3s¹', '4p¹', '3d¹'],
-      exp:'Bloco s, camada 4, primeira coluna: 4s¹.' } ],
+    /* (v71.1: a versão A de antes, no lugar da do potássio) */
+    { q:'O cálcio está no 4º período, no bloco s, na 2ª coluna. Qual é o subnível mais energético dele?',
+      ops:['4s²', '3d²', '4p²', '3s²'],
+      exp:'Bloco s, camada 4, segunda coluna: 4s².' } ],
   /* 10 · A tabela e o diagrama de Pauling — Criar */
   [ { q:'Você vai criar um exemplo para a regra (n − 1) do bloco d. Qual destas escolhas serve — o elemento e o subnível certo dele?',
       ops:['Manganês (Mn) — 3d⁵', 'Vanádio (V) — 3d⁵', 'Ferro (Fe) — 4d⁶', 'Cobalto (Co) — 4d⁷'],
@@ -26407,14 +26429,18 @@ const QF_SLOTS = QUESTOES_A.map((A, k) => [A, ...(QF_VARIANTES[k] || []).map(v =
 /* (v68.6) OS ELEMENTOS CITADOS, que ficam em destaque na tabela quando o aluno esconde a caixa
    (a tabela acesa): por questão (o número da questão), as listas das versões A, B e C (Z) */
 const QF_CITADOS = {
+  /* (v71.1: as versões A do contexto amazônico; as A de antes foram para a B ou a C) */
   4:  [[52, 53], [18, 19], [27, 28]],                          /* Te e I · Ar e K · Co e Ni */
-  9:  [[9, 17, 53], [11, 19], [2, 10]],                         /* F, Cl, I · Na, K · He, Ne */
+  6:  [[26], [], []],                                           /* Fe (Carajás) */
+  7:  [[80, 79], [], []],                                       /* Hg e Au (o garimpo) */
+  9:  [[11, 17], [9, 17, 53], [2, 10]],                         /* Na e Cl (o sal do pirarucu) · F, Cl, I · He, Ne */
   10: [[11, 19], [17, 35], [12, 20]],                           /* Na e K · Cl e Br · Mg e Ca */
-  12: [[20, 26, 29, 30], [26, 11, 17, 8], [8, 28, 47, 25]],     /* as alternativas */
-  16: [[92], [8], [118]],                                       /* U · O · Og */
-  17: [[16], [13], [17]],                                       /* S · Al · Cl */
+  12: [[13, 26, 29, 25], [26, 11, 17, 8], [20, 26, 29, 30]],    /* as alternativas (A: Barcarena e Carajás) */
+  14: [[39, 57, 71], [], []],                                   /* Y (Pitinga), La e Lu */
+  16: [[79, 80], [92], [118]],                                  /* Au e Hg (o garimpo) · U · Og */
+  17: [[50], [16], [17]],                                       /* Sn (a cassiterita) · S · Cl */
   18: [[12], [19], [8]],                                        /* Mg · K · O */
-  19: [[20], [15], [19]],                                       /* Ca · P · K */
+  19: [[25], [15], [20]],                                       /* Mn (Carajás) · P · Ca */
   20: [[28, 30, 26, 21], [25, 23, 26, 27], [40]]                /* as alternativas · o Zr */
 };
 Object.entries(QF_CITADOS).forEach(([n, vs]) => vs.forEach((el, v) => { const Q = QF_SLOTS[n - 1] && QF_SLOTS[n - 1][v]; if (Q) Q.el = el; }));
