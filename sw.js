@@ -22,6 +22,7 @@ const CASCA = [
   './index.html',
   './tabela-periodica.html',
   './legendas.js',
+  './amazonia.svg',
   './manifest.webmanifest',
   './icones/app-32.png?v=4',
   './icones/app-180.png?v=4',
@@ -34,9 +35,13 @@ const CASCA = [
   './Audios/audio_tabela_0.mp3',
   './Audios/audio_tabela_1.mp3',
   './Audios/audio_tabela_1.1.mp3',
-  './Audios/audio_tabela_1.2.mp3',
-  './Audios/audio_tabela_1.3A.mp3',
-  './Audios/audio_tabela_1.3B.mp3',
+  './Audios/audio_tabela_1.2_v2.mp3',
+  /* as variantes amazônicas da 1.2, uma por elemento (urlDa12) */
+  './Audios/1.2_Al_v2.mp3', './Audios/1.2_Fe_v2.mp3', './Audios/1.2_Cu_v2.mp3', './Audios/1.2_Mn_v2.mp3',
+  './Audios/1.2_Ni_v2.mp3', './Audios/1.2_Au_v2.mp3', './Audios/1.2_Hg_v2.mp3', './Audios/1.2_Sn_v2.mp3',
+  './Audios/1.2_Nb_v2.mp3', './Audios/1.2_K_v2.mp3',  './Audios/1.2_Na_v2.mp3', './Audios/1.2_Cl_v2.mp3',
+  './Audios/audio_tabela_1.3A_v2.mp3',
+  './Audios/audio_tabela_1.3B_v2.mp3',
   './Audios/vfx/funfare.mp3',
   './Audios/vfx/applause.mp3',
   './Audios/vfx/exato!.mp3',
@@ -244,7 +249,10 @@ self.addEventListener('install', (ev) => {
      um vai por si, e o que faltar simplesmente não entra. */
   ev.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.all(CASCA.map(u => c.add(u).catch(() => {}))))
+      /* (v71.7) 'reload': cada arquivo vem da rede, e não do cache do
+         navegador — senão um áudio regravado com o mesmo nome (a 1.3A)
+         voltava a entrar velho no cache novo */
+      .then(c => Promise.all(CASCA.map(u => c.add(new Request(u, { cache:'reload' })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -281,7 +289,7 @@ self.addEventListener('fetch', (ev) => {
      se renova para a próxima vez. */
   ev.respondWith(
     caches.match(req).then(guardado => {
-      const daRede = fetch(req).then(resp => {
+      const daRede = fetch(req, { cache:'no-cache' }).then(resp => {
         if (resp && resp.ok) caches.open(CACHE).then(c => c.put(req, resp.clone()));
         return resp;
       }).catch(() => guardado);

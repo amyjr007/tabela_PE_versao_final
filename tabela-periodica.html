@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Audiobook interativo da Tabela Periódica Moderna</title>
+<title>Audioaula interativa da Tabela Periódica Moderna</title>
 <meta name="theme-color" content="#EDEAF2">
 <!-- só clara: o modo escuro automático de alguns celulares escurecia
      o fundo fora do palco, e as laterais ficavam pretas -->
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tabela Periódica">
 <meta name="application-name" content="Tabela Periódica">
-<meta name="description" content="O audiobook interativo da Tabela Periódica do Prof. Amauri Junior: a aula guiada por áudio, com os 118 elementos em cubos que giram.">
+<meta name="description" content="A audioaula interativa da Tabela Periódica do Prof. Amauri Junior: a aula guiada por áudio, com os 118 elementos em cubos que giram.">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- os ícones levam ?v=4: o endereço novo é o que faz o aparelho trocar o
      ícone que guardou do app instalado -->
@@ -108,6 +108,18 @@ body{
   background:radial-gradient(115% 85% at 82% 6%,rgba(76,63,191,.09),transparent 58%),
              radial-gradient(85% 75% at 4% 100%,rgba(226,162,43,.14),transparent 62%);
 }
+
+/* (v72.4) A MARCA D'ÁGUA DA AMAZÔNIA — só traço, quase transparente,
+   por baixo de tudo: as frondes de açaizeiro nos cantos (embaixo à
+   esquerda, em cima à direita), o rio sinuoso e as vitórias-régias no
+   rodapé. O desenho (amazonia.svg) é uma máscara: a cor e a força vêm
+   daqui — verde-escuro no papel claro, dourado na capa escura. */
+#amazonia{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:rgba(38,104,72,.11);
+  -webkit-mask:url(amazonia.svg) center/100% 100% no-repeat;
+          mask:url(amazonia.svg) center/100% 100% no-repeat;
+  transition:background-color .6s ease}
+#stage.na-capa.capa-nova #amazonia{background:rgba(201,161,91,.10)}
 
 /* ---- O CELULAR DEITADO: o palco até às bordas (ver ajustaPalco) ----
    A tela é mais larga do que 16:9, e a cena, medida pela altura, deixava
@@ -380,6 +392,18 @@ body.montagem .capa .digitado{pointer-events:auto}
   background:radial-gradient(70% 70% at 80% 32%,rgba(76,63,191,.18),transparent 62%),
              radial-gradient(55% 60% at 0% 100%,rgba(226,162,43,.07),transparent 60%)}
 html.palco-largo.capa-escura #viewport{background:#14131B}
+/* (v71.4) no computador de tela 16:10 sobram faixas em cima e embaixo do
+   palco 16:9: na capa escura elas ficavam lilás, como manchas. Escurecem
+   com ela (nos outros slides, claros, o lilás continua) */
+html.capa-escura, html.capa-escura body{background:#14131B}
+/* e as duas luzes da capa passam do palco para a tela inteira: dentro do
+   palco, a quente do canto era cortada na borda dele, e a borda aparecia */
+html.capa-escura #viewport{background:
+  radial-gradient(60% 65% at 78% 32%,rgba(76,63,191,.18),transparent 62%),
+  radial-gradient(50% 55% at 0% 100%,rgba(226,162,43,.07),transparent 60%),#14131B}
+html.capa-escura #stage{box-shadow:none;background:transparent}
+html.capa-escura #stage.na-capa.capa-nova::before{background:transparent}
+html.capa-escura #stage.na-capa.capa-nova::after{background:none}
 #stage.capa-nova .capa .marca{color:#C9A15B;font-size:12.5px;letter-spacing:.3em;white-space:nowrap}
 #stage.capa-nova .capa h1{font-size:80px;line-height:1.0;letter-spacing:-.032em;color:#F2EEE6;text-align:left}
 #stage.capa-nova .capa h1 .p-audio,
@@ -2400,6 +2424,9 @@ body.montagem .bloco72{pointer-events:auto}
 .pc.nome-oculto .face em{color:transparent;text-shadow:none}
 /* o F, o Ca e o O, a crescer no lugar: por cima de todos */
 .pc.zoom-el{z-index:46}
+/* os homenageados da "1.3A" (v71.6): a cópia que aparece no vão do alto */
+.pc.visita13{display:none;pointer-events:none;--tsobe:90ms}
+.pc.visita13.on{display:block}
 .pc.zoom-el .face{box-shadow:0 0 0 2px var(--ouro-luz), 0 16px 36px rgba(12,10,32,.35),
                               0 0 36px rgba(226,162,43,.55)}
 .pc.zoom-el .face em{transition:color .35s ease, transform 80ms linear}
@@ -4731,6 +4758,10 @@ html.celular .mesa.cel-compacta:not(.com-massa) .pc:not(.eleito) .face b{padding
   transition:transform .25s var(--e-salto),box-shadow .25s,color .2s,border-color .2s;
 }
 #som:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(32,28,66,.26)}
+/* (v72.3) enquanto toca a abertura do capítulo, o play (e o "Tocar a
+   narração") ficam escondidos; depois entram em fade in */
+#som, #som-dica{transition-property:transform,box-shadow,color,border-color,opacity;transition-duration:.25s,.25s,.2s,.2s,.7s}
+#stage.na-abertura #som, #stage.na-abertura #som-dica{opacity:0!important;pointer-events:none!important;transition-duration:0s!important}
 /* fora da capa, no Chromebook (e em toda a tela que não é de celular), o
    lugar que o professor deixou na montagem: o centro em 1213 × 675 */
 html:not(.celular) #stage:not(.na-capa) #som{right:32px;bottom:10px}
@@ -5249,6 +5280,16 @@ html.celular .quiz-cartao.on{transform:translate(-50%,-50%) scale(1.15)}
    canto do palco, que está para dentro da folga */
 /* (na montagem ele fica: é peça a arrastar e a mudar de tamanho) */
 #stage.em-quiz #ver-slides, #stage.em-jogo #ver-slides, #stage.tela-escura #ver-slides{display:none}
+/* (v71.3) a casa não tem o que fazer na própria capa */
+#stage.na-capa #ver-slides{display:none}
+/* o Tutorial: uma pílula de contorno, à esquerda do "Iniciar" (TUTORIAL.poe) */
+#tutorial{position:absolute;z-index:14;height:60px;padding:0 30px;border-radius:30px;cursor:pointer;
+  font-family:inherit;font-size:22px;font-weight:600;line-height:1;letter-spacing:.01em;white-space:nowrap;
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(242,238,230,.55);color:#F2EEE6;
+  transition:transform .2s,border-color .2s,color .2s}
+#tutorial:hover{transform:translateY(-2px);border-color:#C9A15B;color:#C9A15B}
+#tutorial[hidden]{display:none}
+#stage:not(.na-capa) #tutorial{display:none}
 /* no slide 9 do celular, ele vai para a faixa da direita (a tabela aberta
    chega ao canto do palco): o lugar da montagem, o centro em 1351, 78 */
 html.celular.palco-largo #stage.no-slide9 #ver-slides{translate:146px -2px}
@@ -5597,6 +5638,7 @@ html.celular #versao{font-size:21.6px;left:52px}
 
 <div id="viewport">
   <div id="stage">
+    <div id="amazonia" aria-hidden="true"></div>
     <div id="progress"></div>
     <svg id="tabela" viewBox="0 0 186 116" aria-hidden="true"></svg>
     <div id="deck"></div>
@@ -5655,12 +5697,15 @@ html.celular #versao{font-size:21.6px;left:52px}
       </form>
     </div>
 
-    <!-- o carrossel dos slides: o botão no canto de cima, à direita -->
-    <button id="ver-slides" type="button" title="Ver os slides" aria-label="Ver todos os slides">
+    <!-- a casa: o botão no canto de cima, à direita, volta à capa (v71.3:
+         era o do carrossel dos slides; o id ficou, pelos lugares da montagem) -->
+    <button id="ver-slides" type="button" title="Voltar à capa" aria-label="Voltar à capa">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="6.5" y="6" width="11" height="12" rx="2"/><path d="M3 8.5v7M21 8.5v7"/>
+        <path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/>
       </svg>
     </button>
+    <!-- o Tutorial da capa: toca a narração dela (TUTORIAL) -->
+    <button id="tutorial" type="button" hidden title="Tocar o tutorial" aria-label="Tocar o tutorial">Tutorial</button>
     <div id="carrossel" hidden role="dialog" aria-label="Os slides">
       <div class="car-fundo"></div>
       <div class="car-trilho"></div>
@@ -5729,7 +5774,7 @@ html.celular #versao{font-size:21.6px;left:52px}
    ============================================================ */
 const SLIDES = [
   { kind:'capa',
-    title:'Audiobook interativo da Tabela Periódica Moderna',
+    title:'Audioaula interativa da Tabela Periódica Moderna',
     autor:'Designed by Prof. Amauri Junior' },
 
   /* 'sumario': o nome do capítulo no sumário, quando não é o título */
@@ -5790,7 +5835,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v71.1';
+const VERSAO = 'v72.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -6085,8 +6130,8 @@ SLIDES.forEach((sl,i) => {
       '<div class="marca">Química · Ensino Fundamental e Médio</div>' +
       /* o título vai partido em pedaços nomeados: a narração acende
          cada um por sua vez, e para isso precisa de lhes pegar */
-      '<h1><span class="p-audio">Audiobook</span> ' +
-        '<span class="p-inter">interativo</span>' +
+      '<h1><span class="p-audio">Audioaula</span> ' +
+        '<span class="p-inter">interativa</span>' +
         '<em><span class="linha"><span class="p-tabela">Tabela <br>Periódica</span></span>' +
         '<span class="ult">Moderna</span></em></h1>' +
       '<div class="risco"></div>' +
@@ -7030,9 +7075,9 @@ const TRILHAS = {
   'capa': 'Audios/audio_tabela_0.mp3',     /* a abertura */
   '1':    'Audios/audio_tabela_1.mp3',     /* a tabela: a onda e a tela escura */
   '1.1':  'Audios/audio_tabela_1.1.mp3',   /* a onda dos 118 e o verde ao acaso */
-  '1.2':  'Audios/audio_tabela_1.2.mp3',   /* o elemento escolhido */
-  '1.3A': 'Audios/audio_tabela_1.3A.mp3',  /* se o símbolo dele tem uma letra */
-  '1.3B': 'Audios/audio_tabela_1.3B.mp3',  /* se tem duas */
+  '1.2':  'Audios/audio_tabela_1.2_v2.mp3',   /* o elemento escolhido (v72.0: regravada, com o texto corrigido) */
+  '1.3A': 'Audios/audio_tabela_1.3A_v2.mp3',  /* se o símbolo dele tem uma letra (v71.8: nome novo, para o celular não ficar com a gravação velha no cache) */
+  '1.3B': 'Audios/audio_tabela_1.3B_v2.mp3',  /* se tem duas */
   '1.4':  'Audios/audio_tabela_1.4.mp3',   /* o sódio, o chumbo e o cobre; e o quiz deles */
   '1.jogo': 'Audios/audio_tabela_1_jogo_memória.mp3', /* depois do quiz 2: o convite ao jogo */
   '2':    'Audios/audio_tabela_2.mp3',     /* o slide 3: a desordem e Moseley */
@@ -7157,36 +7202,49 @@ const ROTEIROS = {
   /* o título, o nome, o retrato e a tabela no meio são função do tempo,
      e moram em efeitosCapa(); aqui ficam a pausa e a demonstração */
   'capa': [
-    /* com a tabela no meio, a narração pára um segundo, e continua */
-    { t:12.70, faz: () => pausaDaCapa() },
+    /* com a tabela no meio, depois do "beem aqui...", a narração pára um
+       segundo, e continua */
+    /* (v71.5) no meio do silêncio que fica depois de "beem aqui..." (dos
+       13,04 aos 13,90 s, medido no volume de cada quadro do mp3): aos 13,90
+       a pausa caía já no "A partir" */
+    { t:13.45, faz: () => pausaDaCapa() },
 
     /* a demonstração dos controles, passo a passo — sem voz de outro
-       capítulo: a narração da capa continua por cima de tudo */
-    { t:30.00, faz: () => DEMO.aparece()     },
-    /* o carrossel dos slides, no canto de cima à direita */
-    { t:32.60, faz: () => DEMO.vaiAoCarrossel() },
-    { t:33.20, faz: () => DEMO.abreCarrossel() },
-    /* passa ao tópico 1, e entra nele */
-    { t:36.00, faz: () => DEMO.vaiASeta()    },
-    { t:36.60, faz: () => DEMO.passaAo1()    },
-    { t:37.30, faz: () => DEMO.vaiAoCartao() },
-    { t:37.90, faz: () => DEMO.entraNo1()    },
-    /* o sumário da direita: abre, rola (DEMO.rola, no tempo) e fecha */
-    { t:38.70, faz: () => DEMO.vaiAoSumario() },
-    { t:39.30, faz: () => DEMO.abreSumario() },
-    { t:44.10, faz: () => DEMO.vaiAoFecha()  },
-    { t:44.70, faz: () => DEMO.fechaSumario() },
-    { t:45.20, faz: () => tiraMao()          },
-    /* o play: a mão aparece ao lado dele, chega, e aperta (só mímica) */
-    { t:46.00, faz: () => DEMO.pertoDoPlay() },
-    { t:48.40, faz: () => DEMO.apontaPlay()  },
-    { t:49.00, faz: () => DEMO.apertaPlay()  },
-    { t:49.70, faz: () => DEMO.soltaPlay()   },
-    /* de volta à capa; e o Iniciar, tocado pela mão */
-    { t:50.00, faz: () => DEMO.voltaACapa()  },
-    { t:51.00, faz: () => DEMO.apontaPlay()  },
-    { t:51.80, faz: () => bateMao()          },
-    { t:52.80, faz: () => DEMO.acaba()       }
+       capítulo: a narração da capa continua por cima de tudo.
+       (v71.3: refeita para a narração nova. O carrossel saiu; o caminho
+       é o do aluno: o "Começar" leva ao tópico 1, o sumário tem as
+       legendas e a velocidade, e o botão da casa volta à capa) */
+    { t:31.00, faz: () => DEMO.aparece()     },
+    /* "Bem aqui você começa a aula, do início": a mão no "Começar"
+       (botaoDaCapa mostra-o dos 32,8 aos 35,4 s), e entra no tópico 1 */
+    { t:32.90, faz: () => DEMO.vaiAoComecar() },
+    { t:35.40, faz: () => DEMO.entraNo1()    },
+    { t:36.20, faz: () => tiraMao()          },
+    /* "bem aqui tem um sumário": abre, rola (DEMO.rola, no tempo) */
+    { t:43.00, faz: () => DEMO.vaiAoSumario() },
+    { t:43.80, faz: () => DEMO.abreSumario() },
+    /* "Aqui você põe ou tira as legendas e aqui você ajusta a velocidade"
+       (só mímica: nada muda) */
+    { t:49.30, faz: () => DEMO.vaiALegenda() },
+    { t:51.10, faz: () => bateMao()          },
+    { t:52.40, faz: () => DEMO.vaiAVelocidade() },
+    { t:53.30, faz: () => bateMao()          },
+    /* fecha o sumário */
+    { t:54.70, faz: () => DEMO.vaiAoFecha()  },
+    { t:55.30, faz: () => DEMO.fechaSumario() },
+    { t:55.80, faz: () => tiraMao()          },
+    /* "pausar o áudio ... clicando bem aqui": o play (só mímica) */
+    { t:56.40, faz: () => DEMO.pertoDoPlay() },
+    { t:59.00, faz: () => DEMO.apontaPlay()  },
+    { t:59.84, faz: () => DEMO.apertaPlay()  },
+    { t:60.50, faz: () => DEMO.soltaPlay()   },
+    /* "É isso!": a casa, no canto de cima, volta à capa */
+    { t:60.60, faz: () => DEMO.vaiACasa()    },
+    { t:61.20, faz: () => DEMO.voltaACapa()  },
+    /* "Clique em começar": a mão no "Começar" */
+    { t:61.80, faz: () => DEMO.apontaPlay()  },
+    { t:62.40, faz: () => bateMao()          },
+    { t:63.60, faz: () => DEMO.acaba()       }
   ],
   /* slide 1 — o que acontece nestas três é quase tudo função do tempo,
      e mora em efeitosDoTempo(); as marcas soltas entram aqui */
@@ -7354,14 +7412,16 @@ const ROTEIROS = {
 
    de → ate : o intervalo em que a frase é digitada
    some     : quando ela se apaga (esmaece em SAIDA_FRASES segundos) */
+/* (v71.3: os tempos todos da capa refeitos para a narração regravada, de
+   66,9 s: cada um cai na palavra que a voz diz) */
 const FRASES_CAPA = [
   /* três perguntas, uma debaixo da outra */
-  { de:15.0, ate:15.8, some:23.6, txt:'O que é a tabela...' },
-  { de:16.1, ate:16.9, some:23.6, txt:'Pra que serve?' },
-  { de:17.7, ate:21.0, some:23.6, txt:'Como podemos usá-la na Química...' },
+  { de:15.6, ate:16.4, some:24.0, txt:'O que é a tabela...' },
+  { de:17.1, ate:17.9, some:24.0, txt:'Pra que serve?' },
+  { de:18.64, ate:21.9, some:24.0, txt:'Como podemos usá-la na Química...' },
   /* e para quem é: começa de novo em cima */
-  { de:24.3, ate:24.9, some:29.5, txt:'9º ano' },
-  { de:26.8, ate:27.8, some:29.5, txt:'1º ano do Ensino Médio' }
+  { de:25.44, ate:26.0, some:30.6, txt:'9º ano' },
+  { de:28.08, ate:29.1, some:30.6, txt:'1º ano do Ensino Médio' }
 ];
 const SAIDA_FRASES = 0.4;
 
@@ -7370,17 +7430,17 @@ const SAIDA_FRASES = 0.4;
    fundo, com as cartas a girar. Depois a capa volta peça a peça, no
    lugar de sempre: o título e o nome digitados letra a letra (cada letra
    já tem o seu lugar, escondida, e nada salta na linha), o retrato
-   esmaecendo. Aos 50 s, de volta da demonstração, a capa está inteira.
+   esmaecendo. Aos 61,2 s, de volta da demonstração, a capa está inteira.
    Como as frases, tudo é função do segundo do áudio. */
 const DIG_PECAS = [
-  { sel:'h1 .p-audio, h1 .p-inter', de: 2.3, ate: 3.2 },  /* Audiobook interativo */
-  { sel:'.autor',                   de: 4.0, ate: 5.7 },  /* Desenvolvido pelo / Prof. Amauri Junior */
-  { sel:'h1 em',                    de: 7.9, ate: 9.2 }   /* Tabela Periódica Moderna */
+  { sel:'h1 .p-audio, h1 .p-inter', de: 2.5, ate: 3.7 },  /* Audioaula interativa */
+  { sel:'.autor',                   de: 3.85, ate: 6.3 }, /* Desenvolvido pelo / Prof. Amauri Junior */
+  { sel:'h1 em',                    de: 8.5, ate: 10.0 }  /* Tabela Periódica Moderna */
 ];
-const CAPA_VOLTA = 50;      /* a capa inteira outra vez */
-/* a tabelinha no meio: vai dos 10 aos 11,2 s, os símbolos e as cores
-   acendem até aos 11,5; volta dos 13 aos 14,4 s */
-const MEIO = { vai:10, chega:11.2, acende:[10.3, 11.5], volta:13, fica:14.4, apaga:[13, 13.8] };
+const CAPA_VOLTA = 61.2;    /* a capa inteira outra vez */
+/* a tabelinha no meio ("ééssa tabela beem aqui"): vai dos 10,4 aos 11,6 s,
+   os símbolos e as cores acendem até aos 11,9; volta dos 14,6 aos 16 s */
+const MEIO = { vai:10.4, chega:11.6, acende:[10.7, 11.9], volta:14.6, fica:16.0, apaga:[14.6, 15.4] };
 
 /* parte cada letra das peças num <span>, uma vez só */
 function montaDigitacaoDaCapa(){
@@ -7451,8 +7511,8 @@ function efeitosCapa(t){
   if (escrevendo){ if (cursorDig.previousSibling !== escrevendo) escrevendo.after(cursorDig); }
   else cursorDig.remove();
   /* o retrato chega com o nome; o risco, com o título */
-  capa.querySelector('.foto').classList.toggle('ve', t >= 4.0);
-  capa.querySelector('.risco').classList.toggle('ve', t >= 9.2);
+  capa.querySelector('.foto').classList.toggle('ve', t >= 3.85);
+  capa.querySelector('.risco').classList.toggle('ve', t >= 10.0);
 
   /* a tabelinha, do fundo para o meio e de volta */
   const mov = t < MEIO.volta ? entre(t, MEIO.vai, MEIO.chega) : 1 - entre(t, MEIO.volta, MEIO.fica);
@@ -7761,6 +7821,18 @@ let trilhaAtual = -1, temTrilha = false;
    declarada: o botão sai de cena. Trilha declarada que não carrega —
    um arquivo que ainda não foi gravado, ou que falhou —: o botão fica,
    apagado, e diz porquê quando alguém o aperta. */
+/* A "1.2" COM SOTAQUE DA AMAZÔNIA (contexto amazônico, por sugestão da
+   banca): escolhido um destes doze, toca a variante dele — a mesma fala
+   do card e, no fim, uma curiosidade da região sobre aquele elemento.
+   Os outros ficam com a "1.2" de sempre. Cada variante tem os seus
+   tempos do card (FOCO12_VAR), tirados dos tempos de cada letra que a
+   ElevenLabs devolve. */
+const VARIANTES_12 = ['Al','Fe','Cu','Mn','Ni','Au','Hg','Sn','Nb','K','Na','Cl'];
+const sym12 = () => (typeof SEQ !== 'undefined' && SEQ.eleito) ? SEQ.eleito.dataset.sym : '';
+function urlDa12(){
+  const s = sym12();
+  return VARIANTES_12.includes(s) ? 'Audios/1.2_' + s + '_v2.mp3' : TRILHAS['1.2'];
+}
 function carregaTrilha(i){
   if (trilhaAtual === i) return;
   trilhaAtual = i;
@@ -7770,7 +7842,7 @@ function carregaTrilha(i){
   viraQuiz(false);
   som.pause();
   som.removeAttribute('src');
-  const url = TRILHAS[i];
+  const url = i === '1.2' ? urlDa12() : TRILHAS[i];
   mostraBotaoSom(!!url);
   if (!url){ marcaSemSom(); return; }
   som.src = url;
@@ -7865,13 +7937,12 @@ function tocaOuPara(){
   /* na montagem o play é peça a arrastar: o toque não toca nada; e à
      espera da escolha de um elemento, quem faz a aula seguir é a escolha */
   if (naMontagem() || SEQ.escolhendo) return;
-  /* acabada a abertura, o botão é "Iniciar": leva ao slide da tabela */
-  if (somBtn.dataset.pilula === 'comecar'){ go(1); return; }
+  /* (v71.3) o "Iniciar" e o "Começar" da capa levam ao tópico 1: o
+     pop-up do nome antes, e é ele que segue para lá (NOME.segue) */
+  if (somBtn.dataset.pilula === 'comecar' || somBtn.dataset.pilula === 'iniciar'){ NOME.pede(); return; }
   /* no slide 4, o "Saquei" passa à narração seguinte */
   /* o botão verde ("Saquei", "Confirmar") faz o que lhe foi dado — e estoura */
   if (somBtn.classList.contains('saquei')){ if (BOTAO_VERDE.fn) estouraEsegue(BOTAO_VERDE.fn); return; }
-  /* o "Iniciar" do começo pede o nome; é o pop-up que toca a narração */
-  if (somBtn.dataset.pilula === 'iniciar'){ NOME.pede(); return; }
   /* na tela escura à espera do toque, o botão também serve de toque */
   if (SEQ.aguardaToque){ SEQ.continua(); return; }
   if (SEQ.aguardaToque2){ SEQ.continua2(); return; }
@@ -8323,11 +8394,11 @@ const NOME = {
     this.el.hidden = false;
     setTimeout(() => { this.campo.focus(); this.campo.select(); }, 60);
   },
-  /* fecha o pop-up e começa a narração da capa (o toque no botão é o gesto
-     que o navegador pede para deixar tocar) */
+  /* fecha o pop-up e vai ao tópico 1 (v71.3: a narração da capa é agora
+     o Tutorial, que tem botão próprio) */
   segue(){
     this.el.hidden = true;
-    if (atual === 0 && trilhaAtual === 'capa') som.play().catch(avisaSeNaoTocou);
+    if (atual === 0) go(1);
   }
 };
 NOME.el.querySelector('form').addEventListener('submit', ev => {
@@ -8338,11 +8409,51 @@ NOME.el.querySelector('form').addEventListener('submit', ev => {
 NOME.el.querySelector('.nome-pula').addEventListener('click', () => NOME.segue());
 
 /* na capa, o modo do botão segue o relógio da narração: parada no zero,
-   "Iniciar"; dos 51 s em diante (ou acabada), "Começar"; no meio, o play */
+   "Iniciar"; dos 61,3 s em diante (ou acabada), "Começar"; no meio, o
+   play — menos dos 32,8 aos 35,4 s, em que a voz diz "bem aqui você
+   começa a aula" e a mão da demonstração aperta o "Começar" */
+const COMECAR_NA_FALA = [32.8, 35.4], COMECAR_NO_FIM = 61.3;
 function botaoDaCapa(t){
+  TUTORIAL.mostra(t);
   if (atual !== 0 || trilhaAtual !== 'capa' || !temTrilha && !som.ended) return;
-  viraIniciar(t >= 51 || som.ended ? 'comecar' : (som.paused && t < 0.05 ? 'iniciar' : false));
+  const naFala = !som.paused && t >= COMECAR_NA_FALA[0] && t < COMECAR_NA_FALA[1];
+  viraIniciar(t >= COMECAR_NO_FIM || som.ended || naFala ? 'comecar' : (som.paused && t < 0.05 ? 'iniciar' : false));
 }
+
+/* O TUTORIAL (v71.3) — na capa, ao lado do "Iniciar": toca a narração
+   da capa (o áudio 0), com a demonstração dos controles. Aparece com a
+   narração parada no começo ou acabada; tocando, sai de cena, e o botão
+   do lado vira o play/pausa. Fica sempre à esquerda do botão do canto,
+   medido nele a cada quadro (o "Iniciar" e o "Começar" têm larguras
+   diferentes, e o layout pode tê-lo mudado de lugar). */
+const TUTORIAL = {
+  el: document.getElementById('tutorial'),
+  mostra(t){
+    let demo = false; try { demo = emDemo; } catch (_) {}
+    const ve = atual === 0 && trilhaAtual === 'capa' && !demo && !naMontagem() &&
+               !somBtn.hidden && (som.ended || (som.paused && t < 0.05));
+    if (this.el.hidden === !ve){ if (ve) this.poe(); return; }
+    this.el.hidden = !ve;
+    if (ve) this.poe();
+  },
+  poe(){
+    const rs = stage.getBoundingClientRect(), rb = somBtn.getBoundingClientRect();
+    if (!rb.width) return;
+    const k = rs.width / 1280;
+    const w = this.el.offsetWidth, h = this.el.offsetHeight;
+    const x = (rb.left - rs.left) / k - 16 - w, y = (rb.top - rs.top + rb.height/2) / k - h/2;
+    this.el.style.left = x.toFixed(1) + 'px';
+    this.el.style.top  = y.toFixed(1) + 'px';
+  },
+  toca(){
+    if (atual !== 0) return;
+    if (trilhaAtual !== 'capa') carregaTrilha('capa');
+    if (som.ended) som.currentTime = 0;
+    zeraRoteiro('capa');
+    som.play().catch(avisaSeNaoTocou);
+  }
+};
+TUTORIAL.el.addEventListener('click', () => TUTORIAL.toca());
 
 /* O BOTÃO DO JOGO: acabada a narração do jogo da memória, o botão do
    canto troca o play por um controle, e um toque nele abre o jogo */
@@ -8664,21 +8775,53 @@ function verdeAoAcaso(t){
 }
 
 /* O ELEITO NA "1.2" — o número atômico e a massa, cada um na sua vez.
-     1,5 s           o card dá uma pulsada
-     2,9 → 3,8 s     o número cresce, e "Número atômico" escreve-se a brilhar
-     3,8 → 7,3 s     a massa cresce e "Massa atômica" escreve-se a brilhar;
+   (v72.0: a narração regravada, "Bela escolha... Todo card traz…")
+     1,7 s           o card dá uma pulsada ("card")
+     4,6 → 5,9 s     o número cresce, e "Número atômico" escreve-se a brilhar
+     5,9 → 7,7 s     a massa cresce e "Massa atômica" escreve-se a brilhar;
                      o número volta, e o nome dele fica, sem brilho
-     9,8 → 14 s      o número outra vez, e o nome dele volta a brilhar
-     16 → 20,5 s     e outra vez
+     10,8 → 14 s     o número outra vez ("o número atômico é normalmente o
+                     menor dos dois"), e o nome dele volta a brilhar
+     14,7 → 19,2 s   e outra vez ("Aqui no nosso app… tá bom?")
    Os dois nomes, uma vez escritos, ficam. */
 const FOCO12 = {
-  pulso:{ de:1.5, dura:0.55, mais:0.14 },
-  num:  [[2.9, 3.8], [9.8, 14.0], [16.0, 20.5]],
-  massa:[[3.8, 7.3]],
+  pulso:{ de:1.68, dura:0.55, mais:0.14 },
+  num:  [[4.56, 5.92], [10.8, 14.0], [14.72, 19.24]],
+  massa:[[5.92, 7.68]],
   /* os dois nomes são digitados, letra a letra, quando entram */
-  escreveNum:  { de:2.9, ate:3.6, txt:'Número atômico' },
-  escreveMassa:{ de:3.8, ate:4.5, txt:'Massa atômica' }
+  escreveNum:  { de:4.56, ate:5.26, txt:'Número atômico' },
+  escreveMassa:{ de:5.92, ate:6.62, txt:'Massa atômica' }
 };
+/* os mesmos momentos nas variantes amazônicas da "1.2" (urlDa12). Desde
+   a v71.9 elas abrem com "Que legal, você escolheu o …!" e a curiosidade
+   da Amazônia, e só depois vem a fala do card (o texto comum, corrigido):
+   o pulso cai no "card", o número no 1.º e no 2.º "número" e no "Aqui no
+   nosso app", a massa vai do "massa" ao fim de "elemento." */
+const FOCO12_VAR = {
+  Al:{"pulso":15.6,"num":[[18.4,19.68],[24.08,26.86],[27.28,31.4]],"massa":[[19.68,21.44]]},
+  Fe:{"pulso":16.76,"num":[[19.44,20.72],[25.04,27.77],[28.32,32.76]],"massa":[[20.72,22.43]]},
+  Cu:{"pulso":14.96,"num":[[17.84,19.12],[23.44,26.22],[26.64,30.92]],"massa":[[19.12,20.88]]},
+  Mn:{"pulso":16,"num":[[18.88,20.24],[24.72,27.61],[28.16,32.44]],"massa":[[20.24,22.2]]},
+  Ni:{"pulso":15.68,"num":[[18.56,19.84],[24.24,27.02],[27.44,31.48]],"massa":[[19.84,21.52]]},
+  Au:{"pulso":17.6,"num":[[20.48,21.76],[26.16,29.26],[29.44,33.88]],"massa":[[21.76,23.52]]},
+  Hg:{"pulso":15.36,"num":[[18.16,19.52],[23.68,26.78],[26.78,31.08]],"massa":[[19.52,21.52]]},
+  Sn:{"pulso":15.44,"num":[[18.32,19.68],[24,26.98],[27.2,31.32]],"massa":[[19.68,21.64]]},
+  Nb:{"pulso":19.44,"num":[[22.24,23.52],[28,31.1],[31.36,35.32]],"massa":[[23.52,25.28]]},
+  K: {"pulso":16.16,"num":[[18.96,20.32],[24.72,27.58],[28,32.12]],"massa":[[20.32,22]]},
+  Na:{"pulso":12.88,"num":[[15.68,16.96],[21.36,24.14],[24.56,28.6]],"massa":[[16.96,18.92]]},
+  Cl:{"pulso":11.12,"num":[[13.92,15.2],[19.52,22.5],[22.7,26.92]],"massa":[[15.2,16.88]]}
+};
+/* o FOCO12 da trilha que está tocando: o de sempre, ou o da variante */
+const FOCO12_FEITO = {};
+function foco12(){
+  const s = sym12(), v = FOCO12_VAR[s];
+  if (!v || !(som.src || '').includes('1.2_' + s)) return FOCO12;
+  return FOCO12_FEITO[s] || (FOCO12_FEITO[s] = {
+    pulso:{ ...FOCO12.pulso, de:v.pulso }, num:v.num, massa:v.massa,
+    escreveNum:  { de:v.num[0][0],   ate:v.num[0][0] + 0.7,   txt:FOCO12.escreveNum.txt },
+    escreveMassa:{ de:v.massa[0][0], ate:v.massa[0][0] + 0.7, txt:FOCO12.escreveMassa.txt }
+  });
+}
 /* um nome digitado pelo relógio da narração: quantas letras já há no
    segundo t (pausar congela; voltar o áudio des-escreve) */
 function escreveRotulo(t, e, txtEl){
@@ -8731,59 +8874,63 @@ function efeitos12(t){
     rotMassa.style.top  = c._marcas.yMassa.toFixed(1) + 'px';
   }
   /* a pulsada: um seno curto por cima do tamanho de pousado */
-  const o = FOCO12.pulso, p = (t - o.de) / o.dura;
+  const F = foco12(), o = F.pulso, p = (t - o.de) / o.dura;
   const k = (p > 0 && p < 1) ? Math.sin(Math.PI*p) : 0;
   c.style.setProperty('--onda', (2.8 * (1 + o.mais*k)).toFixed(3));
   c.classList.toggle('pulsa', k > .05);
 
-  const numG = dentroDe(t, FOCO12.num), massaG = dentroDe(t, FOCO12.massa);
+  const numG = dentroDe(t, F.num), massaG = dentroDe(t, F.massa);
   c.classList.toggle('foco-num', numG);
   c.classList.toggle('foco-massa', massaG);
 
-  rotNum.classList.toggle('on', escreveRotulo(t, FOCO12.escreveNum, numTxt) > 0);
+  rotNum.classList.toggle('on', escreveRotulo(t, F.escreveNum, numTxt) > 0);
   rotNum.classList.toggle('brilha', numG);
 
-  rotMassa.classList.toggle('on', escreveRotulo(t, FOCO12.escreveMassa, massaTxt) > 0);
+  rotMassa.classList.toggle('on', escreveRotulo(t, F.escreveMassa, massaTxt) > 0);
   rotMassa.classList.toggle('brilha', massaG);
 }
 
-/* A VOLTA PARA CASA — na "1.3A" aos 12 s, na "1.3B" aos 12,2 s.
+/* A VOLTA PARA CASA — na "1.3A" aos 12,2 s, na "1.3B" aos 12,2 s.
    É a ida vista ao contrário. A ida sai depressa e chega devagar; a
    volta, portanto, sai devagar e chega depressa: a fração do caminho
    feita é p³. Posição, tamanho e giro seguem a mesma curva, e tudo é
    função do tempo — pausar congela o voo, voltar o áudio atrás
    devolve o elemento ao alto. */
-const VOLTA13 = { '1.3A':12.0, '1.3B':12.2, dura:1.4 };
+const VOLTA13 = { '1.3A':12.2, '1.3B':12.4, dura:1.4 };
 
 /* ============================================================
    OS EVENTOS DA "1.3A" — os símbolos de uma letra e os de duas
-     1,2 s        o símbolo dentro do card do escolhido pulsa duas vezes
-     8,7 → 13 s   oito de duas letras crescem, um a um, com luz âmbar
-     12 s         o escolhido volta para casa (em efeitos13)
-     15 → 22 s    oito elementos cujo nome em português COMEÇA PELO
+   (v71.6: a narração regravada, com os nomes que homenageiam)
+     1,3 s        o símbolo dentro do card do escolhido pulsa duas vezes
+     7,6 → 11,9 s oito de duas letras crescem, um a um, com luz âmbar
+     12,2 s       o escolhido volta para casa (em efeitos13)
+     18,7 → 31 s  OS HOMENAGEADOS, no vão do alto da tabela: o Es e o
+                  Md (Einstein, Mendeleev), o Po e o Am (Polônia,
+                  América) — ver HOMENAGEM13
+     32,2 → 40 s  oito elementos cujo nome em português COMEÇA PELO
                   SÍMBOLO crescem, um a um (luz marrom)
-     23 s         o F gira e cresce no lugar; 25,2 s o nome dele pulsa 2×;
-                  26 s volta, com a animação ao contrário
-     26,2 s       o mesmo com o Ca; 28 s pulsa o nome; 29 s volta
-     29 s         o mesmo com o O;  31 s pulsa o nome; 32 s volta
-     35,8 s       o quiz (QUIZ_NA_HORA)
+     41 s         o F gira e cresce no lugar; 42,6 s o nome dele pulsa 2×;
+                  43,6 s volta, com a animação ao contrário
+     43,9 s       o mesmo com o Ca; 45,8 s pulsa o nome; 46,9 s volta
+     47 s         o mesmo com o O;  48,5 s pulsa o nome; 49,6 s volta
+     53,5 s       o quiz (QUIZ_NA_HORA)
    Tudo é função do tempo da narração: pausar congela, voltar desfaz.
    ============================================================ */
 const EV13A = {
-  pulsoSimbolo:{ de:1.2, dura:0.9, mais:0.32 },
-  duasLetras:  { de:8.7,  ate:13.0, largura:0.8, cresce:0.55, classe:'luz-onda',   suja:false },
+  pulsoSimbolo:{ de:1.3, dura:0.9, mais:0.32 },
+  duasLetras:  { de:7.6,  ate:11.9, largura:0.8, cresce:0.55, classe:'luz-onda',   suja:false },
   /* os oito da onda âmbar: de duas letras, espalhados pela tabela, e
      nenhum repetido da onda marrom que vem logo a seguir */
   duas:['He','Li','Mg','Si','Zn','Br','Ag','Pt'],
-  iniciais:    { de:15.0, ate:22.0, largura:1.0, cresce:0.6,  classe:'luz-marrom', nomes:true, suja:false },
+  iniciais:    { de:32.2, ate:40.0, largura:1.0, cresce:0.6,  classe:'luz-marrom', nomes:true, suja:false },
   /* os oito da onda marrom: nome a começar pelo símbolo, de uma e de duas
      letras (esta é a trilha dos de uma letra), espalhados da linha 1 à 6.
      F, Ca e O ficam de fora — são eles que aparecem logo a seguir. */
   oito:['H','C','N','Al','Cl','Fe','I','Ba'],
   zooms: [
-    { sym:'F',  cresce:23.0, pulsa:25.2, volta:26.0, suja:false },
-    { sym:'Ca', cresce:26.2, pulsa:28.0, volta:29.0, suja:false },
-    { sym:'O',  cresce:29.0, pulsa:31.0, volta:32.0, suja:false }
+    { sym:'F',  cresce:41.0, pulsa:42.6, volta:43.6, suja:false },
+    { sym:'Ca', cresce:43.9, pulsa:45.8, volta:46.9, suja:false },
+    { sym:'O',  cresce:47.0, pulsa:48.5, volta:49.6, suja:false }
   ],
   durZoom:1.0, escalaZoom:2.6, pulsoNome:{ dura:0.9, mais:0.38 }
 };
@@ -8948,29 +9095,32 @@ function caixaDoLatim(o, t, x, y, meiaCubo, e){
 
 /* ============================================================
    OS EVENTOS DA "1.3B" — o escolhido tem símbolo de duas letras
-     1 s          o símbolo do card do escolhido pulsa duas vezes
-     7,1 s        só a SEGUNDA letra dele pulsa duas vezes
-     10,7 s       o símbolo todo pulsa uma vez
-     12,2 s       o escolhido volta para casa (em efeitos13)
-     14 → 21,2 s  oito elementos cujo nome começa pelo símbolo crescem,
+   (v72.1: a narração regravada, o mesmo texto novo da "1.3A")
+     1,4 s        o símbolo do card do escolhido pulsa duas vezes
+     7,9 s        só a SEGUNDA letra dele pulsa duas vezes
+     11,4 s       o símbolo todo pulsa uma vez ("no exemplo aqui")
+     12,4 s       o escolhido volta para casa (em efeitos13)
+     19,2 → 31,9 s  os homenageados, como na "1.3A" (HOMENAGEM13)
+     33,4 → 41 s  oito elementos cujo nome começa pelo símbolo crescem,
                   um a um, com luz marrom
-     22,9 s       o F gira e cresce; 24,7 s o nome pulsa 2×; 26 s volta
-     26 s         o Ca gira e cresce; 28,1 s o nome pulsa 2×; 29 s volta
-     29,5 s       e o O gira e cresce; 31 s o nome pulsa 2×; 32 s volta
+     42,3 s       o F gira e cresce; 44 s o nome pulsa 2×; 45 s volta
+     45,4 s       o Ca gira e cresce; 47,2 s o nome pulsa 2×; 48,2 s volta
+     48,3 s       e o O gira e cresce; 49,8 s o nome pulsa 2×; 50,9 s volta
+     55 s         o quiz (QUIZ_NA_HORA)
    ============================================================ */
 const EV13B = {
-  pulsosSimbolo:[ { de:1.0,  dura:0.9,  vezes:2, mais:0.32 },
-                  { de:10.7, dura:0.55, vezes:1, mais:0.34 } ],
-  pulsoSegunda:   { de:7.1,  dura:0.9,  vezes:2, mais:0.6 },
+  pulsosSimbolo:[ { de:1.4,  dura:0.9,  vezes:2, mais:0.32 },
+                  { de:11.4, dura:0.55, vezes:1, mais:0.34 } ],
+  pulsoSegunda:   { de:7.9,  dura:0.9,  vezes:2, mais:0.6 },
   /* os oito da onda marrom: todos de duas letras, porque esta é a trilha
      dos símbolos de duas letras, e espalhados pela tabela. F, Ca e O ficam
      de fora — são eles que aparecem logo a seguir, um de cada vez. */
   oito:['He','Li','Ne','Al','Cl','Fe','Ni','Ba'],
-  iniciais:{ de:14.0, ate:21.2, largura:1.0, cresce:0.6, classe:'luz-marrom', nomes:true, suja:false },
+  iniciais:{ de:33.4, ate:41.0, largura:1.0, cresce:0.6, classe:'luz-marrom', nomes:true, suja:false },
   zooms:[
-    { sym:'F',  cresce:22.9, pulsa:24.7, volta:26.0, suja:false },
-    { sym:'Ca', cresce:26.0, pulsa:28.1, volta:29.0, suja:false },
-    { sym:'O',  cresce:29.5, pulsa:31.0, volta:32.0, suja:false }
+    { sym:'F',  cresce:42.3, pulsa:44.0, volta:45.0, suja:false },
+    { sym:'Ca', cresce:45.4, pulsa:47.2, volta:48.2, suja:false },
+    { sym:'O',  cresce:48.3, pulsa:49.8, volta:50.9, suja:false }
   ]
 };
 
@@ -9009,6 +9159,7 @@ function efeitos13B(t){
   if (!LISTA_OITO) LISTA_OITO = EV13B.oito.map(s => TP.cubo(s)).filter(Boolean);
   ondaDeUmEmUm(t, EV13B.iniciais, LISTA_OITO);
   EV13B.zooms.forEach(z => zoomNoLugar(t, z));
+  HOMENAGEM13['1.3B'].forEach(o => visitaNoVao(t, o));
 }
 
 function efeitos13A(t){
@@ -9023,6 +9174,72 @@ function efeitos13A(t){
   ondaDeUmEmUm(t, EV13A.duasLetras, LISTA_DUAS);
   ondaDeUmEmUm(t, EV13A.iniciais,   LISTA_INICIAIS);
   EV13A.zooms.forEach(z => zoomNoLugar(t, z));
+  HOMENAGEM13['1.3A'].forEach(o => visitaNoVao(t, o));
+}
+
+/* OS HOMENAGEADOS (v71.6) — "Muitos elementos homenageiam cientistas,
+   como o einstênio, de Albert Einstein, e o mendelévio, de Dmitri
+   Mendeleev. Outros homenageiam países e lugares, como o polônio, da
+   Polônia, e o amerício, da América." Cada um aparece no vão do alto da
+   tabela (onde o escolhido esteve, e já voltou para casa), girando e
+   crescendo do nada; o nome dele pulsa quando é dito; e ao lado vem
+   escrito, letra a letra, o nome do cientista ou do lugar, com as letras
+   do símbolo sublinhadas — a mesma caixa da palavra latina da "1.4"
+   (caixaDoLatim, palavraLatina: Ein-s-tein, Men-d-eleev, Po-lônia,
+   Am-érica). Na volta ele sai girando e encolhendo até sumir, e a caixa
+   com ele. O Es, o Md e o Am são das séries, que esta tabela não mostra:
+   por isso aparece uma cópia, e não o card. Um de cada lado do vão, com
+   a caixa para o meio: o seguinte entra enquanto o anterior sai, e não
+   se tocam. Tudo é função do tempo da narração. */
+/* (as duas narrações, a "1.3A" e a "1.3B", têm o mesmo texto aqui, cada
+   uma com os seus tempos; as peças de cada uma são só dela) */
+const HOMENAGEM13 = {
+  '1.3A':[
+    { sym:'Es', z:99,  lado:'esq', cresce:18.7, pulsa:19.0, volta:21.0, latim:{ texto:'Einstein',  de:20.2,  lado:'direita'  } },
+    { sym:'Md', z:101, lado:'dir', cresce:21.3, pulsa:21.4, volta:23.4, latim:{ texto:'Mendeleev', de:22.45, lado:'esquerda' } },
+    { sym:'Po', z:84,  lado:'esq', cresce:26.0, pulsa:26.4, volta:28.0, latim:{ texto:'Polônia',   de:27.2,  lado:'direita'  } },
+    { sym:'Am', z:95,  lado:'dir', cresce:28.1, pulsa:28.1, volta:30.0, latim:{ texto:'América',   de:28.96, lado:'esquerda' } } ],
+  '1.3B':[
+    { sym:'Es', z:99,  lado:'esq', cresce:19.2, pulsa:19.45, volta:21.6, latim:{ texto:'Einstein',  de:20.8,  lado:'direita'  } },
+    { sym:'Md', z:101, lado:'dir', cresce:21.9, pulsa:21.95, volta:24.2, latim:{ texto:'Mendeleev', de:23.24, lado:'esquerda' } },
+    { sym:'Po', z:84,  lado:'esq', cresce:26.9, pulsa:27.3,  volta:28.75, latim:{ texto:'Polônia',  de:28.0,  lado:'direita'  } },
+    { sym:'Am', z:95,  lado:'dir', cresce:28.85, pulsa:29.0, volta:30.9, latim:{ texto:'América',   de:29.84, lado:'esquerda' } } ]
+};
+function visitaNoVao(t, o){
+  const D = EV13A.durZoom, E = EV13A.escalaZoom;
+  const ativo = t >= o.cresce && t < o.volta + D;
+  if (!ativo && !o.suja) return;
+  let c = o._c;
+  if (!c){
+    c = o._c = criaCubo(o.z);
+    c.classList.add('visita13', 'zoom-el');
+    slides[1].querySelector('.mesa').appendChild(c);
+  }
+  if (!ativo){
+    c.classList.remove('on', 'pulsa-nome');
+    if (o._latim) o._latim.classList.remove('on');
+    o.suja = false;
+    return;
+  }
+  let e;
+  if (t < o.cresce + D)  e = 1 - Math.pow(1 - (t - o.cresce)/D, 3);
+  else if (t < o.volta)  e = 1;
+  else                   e = 1 - Math.pow((t - o.volta)/D, 3);
+  /* o vão: das colunas 3 a 12, nas linhas 1 a 3 — um de cada lado */
+  const x = o.lado === 'esq' ? xDaColuna(4) + 10 : xDaColuna(11) - 10, y = yDaLinha(2);
+  c.style.left = x.toFixed(1) + 'px';
+  c.style.top  = y.toFixed(1) + 'px';
+  c.classList.add('on');
+  c.style.setProperty('--onda', (E*e).toFixed(3));
+  const cubo = c.querySelector('.cubo');
+  cubo.style.setProperty('--dur', '90ms');
+  cubo.style.setProperty('--rzc', '0deg');
+  cubo.style.setProperty('--ry', (360*e).toFixed(1) + 'deg');
+  const k = duasPulsadas(t, o.pulsa, EV13A.pulsoNome.dura);
+  c.classList.toggle('pulsa-nome', k > .01);
+  c.style.setProperty('--pnome', (1 + EV13A.pulsoNome.mais*k).toFixed(3));
+  caixaDoLatim(o, t, x, y, LADO*E*e/2, e);
+  o.suja = true;
 }
 /* ============================================================
    O SLIDE 3 · OS CRITÉRIOS DE ORGANIZAÇÃO — A LEI PERIÓDICA
@@ -27389,7 +27606,7 @@ const QUIZ_DIFERENTES = [
 const DEPOIS_DO_QUIZ = { '1.3A':'1.4', '1.3B':'1.4', '1.4':'1.jogo' };
 /* A HORA DO QUIZ, no relógio da narração: o primeiro exemplo rola para a
    frente com o fim da fala ainda a tocar */
-const QUIZ_NA_HORA = { '1.3A':35.8, '1.3B':35.5, '1.4':47.0 };
+const QUIZ_NA_HORA = { '1.3A':53.5, '1.3B':55.0, '1.4':47.0 };
 function quizNaHora(t){
   const h = QUIZ_NA_HORA[trilhaAtual];
   if (h !== undefined && t >= h) SEQ.abreQuiz(trilhaAtual);
@@ -27473,7 +27690,12 @@ function tocaEfeito(nome, volume){
    sobreporem; e um subtópico do sumário, que já chega a falar, não a
    toca (ABERTURA_SUSPENSA). */
 var ABERTURA = null, ABERTURA_SUSPENSA = false;
+/* (v72.3) O PLAY ESPERA A ABERTURA: enquanto ela fala ("Tópico 1: o
+   layout geral"), o botão fica escondido; acabada (ou calada), entra em
+   fade in (#stage.na-abertura, no CSS) */
+function playNaAbertura(sim){ stage.classList.toggle('na-abertura', !!sim); }
 function calaAbertura(){
+  playNaAbertura(false);
   if (!ABERTURA) return;
   ABERTURA.pause();
   EFEITOS.delete(ABERTURA);
@@ -27486,7 +27708,11 @@ function tocaAbertura(i){
   Velocidade.aplicar(a);
   EFEITOS.add(a);
   ABERTURA = a;
-  const fim = () => { EFEITOS.delete(a); if (ABERTURA === a) ABERTURA = null; };
+  playNaAbertura(true);
+  /* rede de segurança: uma abertura que não anda (sem rede, presa a
+     carregar) não deixa o aluno sem o play — as aberturas têm uns 5 s */
+  setTimeout(() => { if (ABERTURA === a) playNaAbertura(false); }, 9000);
+  const fim = () => { EFEITOS.delete(a); if (ABERTURA === a){ ABERTURA = null; playNaAbertura(false); } };
   a.addEventListener('ended', fim);
   a.addEventListener('error', fim);
   /* acabada a abertura, a narração do capítulo começa sozinha, 1,5 s
@@ -28671,8 +28897,8 @@ function tiraMao(){
 }
 
 /* ---- as demonstrações ----
-   A mão faz mesmo o que mostra: abre o carrossel, entra no slide 1, abre
-   e rola o sumário, e volta à capa — tudo com a narração da capa a
+   A mão faz mesmo o que mostra: entra no tópico 1 pelo "Começar", abre
+   e rola o sumário, e volta à capa pela casa — tudo com a narração da capa a
    correr por cima (DEMO.guia: a troca de slide não pára o som, não
    carrega a narração nem a abertura do slide 1). Só o play e o Iniciar
    são mímica — um clique de verdade ali pararia a narração no meio da
@@ -28691,22 +28917,19 @@ const DEMO = {
 
   /* 1 · a mão aparece, no meio da capa */
   aparece(){ limpaMao(); emDemo = true; levaMao(stage, {fx:.62, fy:.52}); },
-  /* 2 · vai ao carrossel, no canto de cima, e abre-o */
-  vaiAoCarrossel(){ levaMao(document.getElementById('ver-slides')); },
-  abreCarrossel(){ bateMao(); this.conduz(() => CAR.abre()); },
-  /* 3 · a seta da direita passa ao tópico 1 */
-  vaiASeta(){ levaMao(CAR.el.querySelector('.car-seta.prox')); },
-  passaAo1(){ bateMao(); CAR.vai(1); },
-  /* 4 · o cartão do meio, tocado, abre o slide */
-  vaiAoCartao(){ const it = CAR.itens[1]; if (it) levaMao(it.querySelector('.car-cartao'), {fy:.6}); },
-  entraNo1(){ bateMao(); this.conduz(() => CAR.entra(1)); },
-  /* 5 · a alça do sumário, na borda direita: abre, a mão rola a lista
-     (no tempo: DEMO.rola) e vai ao X fechar */
+  /* 2 · vai ao "Começar" e entra no tópico 1 (a troca é de verdade, mas
+     pela mão da demonstração: a narração da capa segue) */
+  vaiAoComecar(){ levaMao(somBtn); },
+  entraNo1(){ bateMao(); this.conduz(() => go(1)); viraIniciar(false); },
+  /* 3 · a alça do sumário, na borda direita: abre, a mão rola a lista
+     (no tempo: DEMO.rola), aponta as legendas e a velocidade, e vai ao X */
   vaiAoSumario(){ if (navAlca) levaMao(navAlca); },
   abreSumario(){ bateMao(); abreNav(); if (navGaveta) navGaveta.querySelector('.nav-lista').scrollTop = 0; },
+  vaiALegenda(){ mao.style.transition = ''; if (navGaveta) levaMao(navGaveta.querySelector('.nav-leg'), {fx:.3}); },
+  vaiAVelocidade(){ if (navGaveta) levaMao(navGaveta.querySelector('.nav-vel'), {fx:.3}); },
   vaiAoFecha(){ mao.style.transition = ''; if (navGaveta) levaMao(navGaveta.querySelector('.nav-fecha')); },
   fechaSumario(){ bateMao(); fechaNav(); },
-  /* 6 · o play: a mão chega de baixo e da esquerda, e aperta — mímica:
+  /* 4 · o play: a mão chega de baixo e da esquerda, e aperta — mímica:
      o ícone passa a play por um instante, e a narração segue */
   pertoDoPlay(){ limpaMao(); levaMao(somBtn, {fx:-.9, fy:-.5}); },
   apontaPlay(){ limpaMao(); levaMao(somBtn); },
@@ -28715,18 +28938,20 @@ const DEMO = {
     icPlay.removeAttribute('hidden'); icPause.setAttribute('hidden', '');
   },
   soltaPlay(){ mostraPausa(!som.paused); },
-  /* 7 · de volta à capa, pelo cubo, e o Iniciar já no canto */
+  /* 5 · a casa, no canto de cima, e de volta à capa */
+  vaiACasa(){ levaMao(document.getElementById('ver-slides')); },
   voltaACapa(){
-    tiraMao();
+    bateMao();
     this.conduz(() => go(0));
   },
   acaba(){ tiraMao(); emDemo = false; },
 
-  /* a mão a rolar o sumário: dois arrastos para cima, dos 40,2 aos 43,8 s.
-     O dedo sobe e a lista sobe com ele. É função do tempo do áudio, como
-     a escrita: pausada a narração, a mão pára onde está. */
+  /* a mão a rolar o sumário: dois arrastos para cima, dos 45 aos 48,8 s
+     ("bem completo que te leva entre os tópicos e subtópicos"). O dedo
+     sobe e a lista sobe com ele. É função do tempo do áudio, como a
+     escrita: pausada a narração, a mão pára onde está. */
   rola(t){
-    const ARRASTOS = [[40.2, 41.7], [42.1, 43.8]];
+    const ARRASTOS = [[45.0, 46.6], [47.0, 48.8]];
     if (!navAberta() || t < ARRASTOS[0][0] || t >= ARRASTOS[1][1]) return;
     const lista = navGaveta.querySelector('.nav-lista');
     const r = lista.getBoundingClientRect(), max = lista.scrollHeight - lista.clientHeight;
@@ -28792,6 +29017,11 @@ function go(i, dir){
 
   atual = i;
   atualizaCabecalho();
+  /* (v72.2) o botão de play e as outras peças do palco saem já do lugar
+     da capa — não são do slide, e não há voo a meio para medir. Antes
+     esperavam os 880 ms da passagem: no tópico 1 o play aparecia onde
+     estava o "Iniciar" e depois pulava para o canto dele */
+  arrumaPecasDoPalco();
 
   /* a tabela pousa ENQUANTO a face gira: os cubos caem nos lugares ao
      mesmo tempo que o slide entra, e o aluno chega ao slide com a mesa
@@ -29002,7 +29232,7 @@ const CAR = {
          numeração é a do próprio slide; a capa vai sem número) */
       it.innerHTML = '<div class="car-tit">' + (i === 0 ? '' : '<span class="car-n">' + String(i).padStart(2,'0') + '.</span>') +
         '<b></b></div><div class="car-cartao"></div>';
-      it.querySelector('b').textContent = i === 0 ? 'Audiobook da Tabela Periódica' : sl.title;
+      it.querySelector('b').textContent = i === 0 ? 'Audioaula da Tabela Periódica' : sl.title;
       this.copia(i, it.querySelector('.car-cartao'));
       it.dataset.i = i;
       this.trilho.appendChild(it);
@@ -29161,7 +29391,10 @@ setTimeout(() => {
   proxima();
 }, 6000);
 
-document.getElementById('ver-slides').addEventListener('click', () => CAR.abre());
+/* (v71.3) o botão do canto de cima, que abria o carrossel dos slides, é
+   agora o da casa: volta à capa. Guarda o id antigo, para os lugares que
+   a montagem lhe deu em cada slide continuarem a valer */
+document.getElementById('ver-slides').addEventListener('click', () => { if (!naMontagem()) go(0); });
 CAR.el.querySelector('.car-seta.ant').addEventListener('click', () => CAR.vai(CAR.sel - 1));
 CAR.el.querySelector('.car-seta.prox').addEventListener('click', () => CAR.vai(CAR.sel + 1));
 CAR.el.querySelector('.car-fecha').addEventListener('click', () => CAR.fecha());
@@ -29404,10 +29637,16 @@ function arrumaPecasDoPalco(){
   ['tabela','som','som-dica','ver-slides'].forEach(id => {
     const el = document.getElementById(id);
     if (!el || !el.classList.contains('solto')) return;
+    /* (v72.2) sem transição: solto, o centro dele era o ponto (o
+       translate de -50%); no CSS é o canto — animado, ele deslizava uns
+       30 px depois de já estar no lugar */
+    el.style.transition = 'none';
     el.classList.remove('solto','pego');
     MEDIDAS.delete(el);
     ['left','top','width','height','right','bottom'].forEach(p => el.style.removeProperty(p));
     el.style.removeProperty('--esc');
+    void el.offsetWidth;
+    el.style.removeProperty('transition');
   });
 }
 
@@ -30215,7 +30454,7 @@ function pintaQuizzesDoSumario(){
 const NAV_TOPICOS = [
   { titulo:'Visão geral da tabela', sub:'o slide desde o começo', slide:1,
     entra(){ /* o recomeço do slide já é o tópico */ } },
-  { titulo:'Quiz 1', sub:'aos 35,8 s da 1.3A ou aos 35,5 s da 1.3B', slide:1, quiz:'q1-1',
+  { titulo:'Quiz 1', sub:'aos 53,5 s da 1.3A ou aos 55 s da 1.3B', slide:1, quiz:'q1-1',
     variantes:[ { id:'1.3A', rotulo:'1.3A · uma letra' }, { id:'1.3B', rotulo:'1.3B · duas letras' } ],
     entra(v, g){
       const c = eleitoDaNavegacao(v === '1.3A' ? 1 : v === '1.3B' ? 2 : 0);
