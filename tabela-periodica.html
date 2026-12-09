@@ -4917,8 +4917,10 @@ html.celular #stage .solto#som.iniciar:hover{transform:translate(calc(-100% + 38
 .memoria.on{opacity:1}
 /* (v72.9) a Amazônia também no jogo: ao fundo, a mesma marca d'água da
    capa (os açaizeiros, o rio e a faixa marajoara), em dourado apagado,
-   por baixo das cartas */
-.memoria::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+   por baixo das cartas (v75.0: no ::after — o ::before é, no celular e no
+   tablet, o escuro esticado até as bordas, e a máscara deixava-o só dentro
+   do desenho) */
+.memoria::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:rgba(201,161,91,.10);
   -webkit-mask:url(amazonia_v2.svg) center/100% 100% no-repeat;
           mask:url(amazonia_v2.svg) center/100% 100% no-repeat}
@@ -5344,6 +5346,11 @@ html.celular.palco-largo #stage.no-slide9 #ver-slides{translate:146px -2px}
 /* (v70.9) e no celular, o lugar da montagem — o centro em 1345, 40, na faixa da direita — e 10 %
    maior (0,81 × 1,1). O lugar de sempre tem o centro em 1205, 80 */
 html.celular.palco-largo #stage.no-slide11 #ver-slides{translate:140px -40px;scale:.891}
+/* (v75.0) no slide 2 (O layout geral) do celular: o lugar da montagem — o
+   centro em 1326, 43, 66 px — com o x preso ao do play de baixo, que vai
+   com a folga até à borda (o centro dele, a 77 px, em 1215,5 + folga): assim fica
+   alinhado com ele em qualquer celular (no da montagem, a folga era ~110) */
+html.celular.palco-largo #stage.no-slide2 #ver-slides:not(.solto){translate:calc(var(--folga) + 10.5px) -37px}
 /* com o carrossel aberto, os botões do palco saem de cena */
 #stage.em-carrossel #som, #stage.em-carrossel #som-dica, #stage.em-carrossel #vel,
 #stage.em-carrossel #ver-slides{opacity:0;pointer-events:none;transition:opacity .2s}
@@ -5883,7 +5890,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v74.9';
+const VERSAO = 'v75.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -8629,6 +8636,7 @@ function efeitosDoTempo(){
   if (atual !== 8) EV8.fora();
   if (atual !== 9) EV9.fora();
   if (atual !== 10) CARDS101.fora();
+  stage.classList.toggle('no-slide2', atual === 1);
   stage.classList.toggle('no-slide9', atual === 8);
   stage.classList.toggle('no-slide11', atual === 10);
   /* (cada resumo interativo é do seu slide: saindo dele, fecha) */
