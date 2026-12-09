@@ -5864,7 +5864,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v73.0';
+const VERSAO = 'v73.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28568,7 +28568,7 @@ function abreMemoria(ordem){
   const ov = document.createElement('div');
   ov.className = 'memoria';
   ov.innerHTML =
-    '<h2 class="mem-titulo">Jogo da memória dos elementos</h2>' +
+    '<h2 class="mem-titulo">Jogo da memória dos elementos e a Amazônia</h2>' +
     '<div class="mem-topo"><span><b class="pt">0</b><i>pontos</i></span>' +
     '<span><b class="pr">0</b><i>de 10 pares</i></span></div>' +
     '<div class="mem-grade">' + baralho.map(c => cartaDaMemoria(c.d, c.tipo)).join('') + '</div>' +
@@ -28640,11 +28640,11 @@ function falaDoJogo(){
   a.play().catch(fim);
 }
 /* A FALA DO PAR: formado um par, toca a curiosidade daquele elemento
-   (Audios/mem_<símbolo>.mp3), no mesmo lugar da fala do jogo — uma corta
+   (Audios/mem_<símbolo>_v2.mp3, voz 2: Leonardo), no mesmo lugar da fala do jogo — uma corta
    a outra, e fechar o jogo cala-a. 'depois' corre quando ela acaba. */
 function falaDoPar(sym, depois){
   calaFalaDoJogo();
-  const a = new Audio('Audios/mem_' + sym + '.mp3');
+  const a = new Audio('Audios/mem_' + sym + '_v2.mp3');
   Velocidade.aplicar(a);
   EFEITOS.add(a);
   FALA_JOGO = a;
