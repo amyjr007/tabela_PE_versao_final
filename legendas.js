@@ -575,7 +575,7 @@ var LEGENDAS = {
   "resumo_1.6_v2": [[0, 2.56, "Nesse caso, o número atômico é..."]],
   "resumo_1.7_v2": [[0, 3.04, "Certo, e o nome desse elemento é o..."]],
   "resumo_1.8_v2": [[0, 3.6, "Tem esse símbolo porque em latim seu nome é...?"]],
-  "audio_tabela_1_jogo_memória1_v2": [[0, 4.4, "Certo. Você só precisa formar pares do símbolo com o nome."], [4.4, 5.28, "Boa sorte!"]],
+  "audio_tabela_1_jogo_memória1_v3": [[0, 0.72, "Certo."], [0.72, 3.28, "Forme pares do símbolo com o nome"], [3.28, 7.52, "e descubra onde alguns desses elementos se encaixam na Amazônia."], [7.52, 8.48, "Boa sorte!"]],
   "resumo_1.1": [[0,3.96,"Certo. A tabela periódica é um instrumento de..."]],
   "resumo_1.2": [[0,3.06,"E, para o estudante, ela não precisa ser..."]],
   "resumo_1.3": [[0,5.14,"A tabela periódica atual contém todos os elementos químicos isolados pelos químicos,"],[5.14,7.14,"que são um total de..."]],
@@ -591,6 +591,10 @@ var LEGENDAS = {
   "audio_tabela_2.0": [
     [0,3.2,"Tópico 2. Os critérios de organização."]
   ],
+  "audio_tabela_2.1_v2": [
+    [0, 4.72, "Certo. Vamos montar a tabela periódica juntos segundo esse critério."],
+    [4.72, 7.84, "Clique no elemento de número atômico 1 pra começar."]
+  ],
   "audio_tabela_2.1": [
     [0,3.62,"Certo, vamos montar juntos segundo esse critério."],
     [3.62,6.92,"Clique no elemento de número atômico 1 pra começar."]
@@ -598,9 +602,26 @@ var LEGENDAS = {
   "audio_tabela_2.2": [
     [0,3.32,"Agora clique no 2, 3 e 4 pra continuar."]
   ],
+  "audio_tabela_2.3_v2": [
+    [0,1.52,"Pára aí, rapidinho!"],
+    [1.52,4.0,"Já dá pra gente falar do 2º critério:"],
+    [4.0,8.08,"Os elementos quimicamente semelhantes ficarão numa mesma coluna."]
+  ],
   "audio_tabela_2.3": [
     [0,3.6,"Pára aí, rapidinho. Já dá pra gente falar do segundo critério."],
     [3.6,9.96,"Critério 2. Os elementos quimicamente semelhantes serão organizados em colunas."]
+  ],
+  "audio_tabela_2.4_v3": [
+    [0, 3.92, "Já dá pra ver que a montagem da tabela tá gerando algumas colunas?"],
+    [3.92, 7.56, "Então, pelo segundo critério, você precisa saber que,"],
+    [7.56, 10.04, "dentro de uma mesma coluna formada,"],
+    [10.04, 13.2, "todos os elementos são semelhantes quimicamente."],
+    [13.2, 17.28, "A única exceção é o hidrogênio aqui, que tá aqui por conveniência,"],
+    [17.28, 20.48, "mas é bem diferente dos demais elementos de sua coluna,"],
+    [20.48, 22.86, "conforme veremos mais à frente."],
+    [22.86, 24.64, "Tá, vamo continuar..."],
+    [24.64, 25.88, "Seguindo a sequência,"],
+    [25.88, 28.72, "aperte o próximo elemento que deve ser alocado."]
   ],
   "audio_tabela_2.4": [
     [0,3.5,"Já dá pra ver o que a montagem da tabela tá gerando algumas colunas?"],
