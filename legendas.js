@@ -611,17 +611,18 @@ var LEGENDAS = {
     [0,3.6,"Pára aí, rapidinho. Já dá pra gente falar do segundo critério."],
     [3.6,9.96,"Critério 2. Os elementos quimicamente semelhantes serão organizados em colunas."]
   ],
-  "audio_tabela_2.4_v3": [
-    [0, 3.92, "Já dá pra ver que a montagem da tabela tá gerando algumas colunas?"],
-    [3.92, 7.56, "Então, pelo segundo critério, você precisa saber que,"],
-    [7.56, 10.04, "dentro de uma mesma coluna formada,"],
-    [10.04, 13.2, "todos os elementos são semelhantes quimicamente."],
-    [13.2, 17.28, "A única exceção é o hidrogênio aqui, que tá aqui por conveniência,"],
-    [17.28, 20.48, "mas é bem diferente dos demais elementos de sua coluna,"],
-    [20.48, 22.86, "conforme veremos mais à frente."],
-    [22.86, 24.64, "Tá, vamo continuar..."],
-    [24.64, 25.88, "Seguindo a sequência,"],
-    [25.88, 28.72, "aperte o próximo elemento que deve ser alocado."]
+  "audio_tabela_2.4_v4": [
+    [0, 3.84, "Já dá pra ver que a montagem da tabela tá gerando algumas colunas?"],
+    [3.84, 7.4, "Então, pelo segundo critério, você precisa saber que,"],
+    [7.4, 9.84, "dentro de uma mesma coluna formada,"],
+    [9.84, 12.88, "todos os elementos são semelhantes quimicamente."],
+    [12.88, 16.88, "A única exceção é o hidrogênio aqui, que tá aqui por conveniência,"],
+    [16.88, 20.08, "mas é bem diferente dos demais elementos de sua coluna,"],
+    [20.08, 22.47, "conforme veremos mais à frente."],
+    [22.47, 24.16, "Tá, vamo continuar."],
+    [24.16, 26.48, "A gente parou no 36 aqui."],
+    [26.48, 29.28, "Seguindo a sequência, qual será o próximo elemento"],
+    [29.28, 31.68, "que deve ser alocado? Toque nele aí."]
   ],
   "audio_tabela_2.4": [
     [0,3.5,"Já dá pra ver o que a montagem da tabela tá gerando algumas colunas?"],

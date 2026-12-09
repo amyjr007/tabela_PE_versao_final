@@ -5864,7 +5864,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v73.7';
+const VERSAO = 'v73.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7113,7 +7113,7 @@ const TRILHAS = {
   '2.1':  'Audios/audio_tabela_2.1_v2.mp3',   /* depois do toque; no fim, o encaixe ao toque */
   '2.2':  'Audios/audio_tabela_2.2.mp3',   /* o 1 encaixado */
   '2.3':  'Audios/audio_tabela_2.3_v3.mp3',   /* a tabela arrumada até ao 36: o critério 2 */
-  '2.4':  'Audios/audio_tabela_2.4_v3.mp3',   /* as colunas: os semelhantes */
+  '2.4':  'Audios/audio_tabela_2.4_v4.mp3',   /* as colunas: os semelhantes */
   '2.5':  'Audios/audio_tabela_2.5.mp3',   /* a tabela montada: as linhas e as colunas */
   '2.5A': 'Audios/audio_tabela_2.5A.mp3',  /* o convite a abrir a tabela com o toque */
   '3':    'Audios/audio_tabela_3.mp3',     /* o slide 4: as coordenadas */
@@ -7293,10 +7293,10 @@ const ROTEIROS = {
   '2.2':  [],
   '2.3':  [],
   '2.4':  [
-    /* aos 12,9 s (o silêncio entre "...semelhantes quimicamente." e "A única
+    /* aos 12,7 s (o silêncio entre "...semelhantes quimicamente." e "A única
        exceção") a narração pára 2 s; o brilho das colunas corre em ciclo
        enquanto ela está parada (COLUNAS_24.ciclo), e acaba quando ela segue */
-    { t:12.9, faz(){ COLUNAS_24.ciclo = performance.now(); pausaPor('2.4', COLUNAS_24.pausa.ms); } }
+    { t:12.7, faz(){ COLUNAS_24.ciclo = performance.now(); pausaPor('2.4', COLUNAS_24.pausa.ms); } }
   ],
   '2.5':  [],
   '2.5A': [],
@@ -9343,31 +9343,31 @@ const FRASES_CRITERIO2 = [
    No fim, o 37 brilha; tocado, a tabela inteira arruma-se (FINAL). */
 const COLUNAS_24 = {
   /* abrem-se aos 2,3 s e juntam-se de novo aos 25 s (com o H) */
-  separa:2.3, volta:23.0, dura:1.0, vao:14, zoom:0.88,
-  /* (v73.6) "aperte o próximo elemento": aos 26,4 s o 37 começa a pulsar em verde,
-     e pulsa até ser tocado (FINAL) */
-  pulsa37:26.4,
+  separa:2.3, volta:22.6, dura:1.0, vao:14, zoom:0.88,
+  /* (v73.8) "A gente parou no 36 aqui": aos 25,0 s o 36 pulsa em verde, e
+     pulsa até o 37 ser tocado (FINAL); o 37, o aluno é que o procura */
+  pulsa36:25.0,
   /* com a digitação, a varredura das colunas, uma de cada vez — só as
      que já têm mais de um card (a 1, a 2 e da 13 à 18: nas de transição,
      com a tabela montada até à linha 4, só há um) */
-  varre:{ de:7.6, ate:12.7, colunas:[1, 2, 13, 14, 15, 16, 17, 18] },
+  varre:{ de:7.4, ate:12.6, colunas:[1, 2, 13, 14, 15, 16, 17, 18] },
   /* o H: cresce e destaca-se aos 14,4 s, um fio para dentro (maior, sairia
      pela borda), e volta ao normal aos 25 s, com as colunas */
   /* (e sobe 50 px: crescido, ele cobria o Li, que cresce logo a seguir) */
-  hidrogenio:{ de:14.7, dura:0.6, cresce:0.6, desvio:{ x:40, y:-50 } },
+  hidrogenio:{ de:14.3, dura:0.6, cresce:0.6, desvio:{ x:40, y:-50 } },
   /* a onda, só na coluna 1 (sem o H, que está em destaque): o Li, o Na e
      o K crescem bem (0,6) e com luz forte (ver .enfase-24) */
-  onda:{ de:17.5, meio:18.9, ate:20.4, cresce:0.6, coluna:1 },
+  onda:{ de:17.0, meio:18.4, ate:19.9, cresce:0.6, coluna:1 },
   /* a pausa de 2 s aos 12,4 s, com o brilho das colunas em ciclo, na
      mesma velocidade da varredura (5 s pelas 8 colunas) */
-  pausa:{ de:12.9, ms:2000, volta:5.0 }, ciclo:0,
+  pausa:{ de:12.7, ms:2000, volta:5.0 }, ciclo:0,
   suja:false
 };
 /* a frase fica escrita durante a pausa dos 12,4 s, e sai em fade quando
    a narração segue (aos 12,6 s: o relógio chega à pausa com uns
    centésimos de atraso, e a frase não pode estar já a sair) */
 const FRASES_COLUNAS = [
-  { de:7.6, ate:10.6, some:13.1, txt:'Dentro de uma mesma coluna\ntodos são semelhantes' }
+  { de:7.4, ate:10.4, some:12.9, txt:'Dentro de uma mesma coluna\ntodos são semelhantes' }
 ];
 let veu2 = null, toque2 = null, foto2 = null, clarao2 = null, DIG2 = null, DIG3 = null, DIG_COL = null;
 
@@ -9452,14 +9452,12 @@ function colunas24(t){
   const o = COLUNAS_24;
   if (FINAL.ativo || FINAL.feito) return;
   const na24 = trilhaAtual === '2.4';
-  /* o 36 pisca só na pausa da arrumação (o fim da 2.3): começada a 2.4,
-     com as colunas a abrirem, ele pára */
-  if (na24){ const k = TP.cubo(ENCAIXE.sozinhoAte); if (k && k.classList.contains('espera-encaixe')) k.classList.remove('espera-encaixe'); }
+  /* o 36 pisca na pausa da arrumação (o fim da 2.3); começada a 2.4, com
+     as colunas a abrirem, ele pára, e volta a pulsar no "parou no 36"
+     (v73.8), até o 37 ser tocado (e, voltando o relógio, pára de novo) */
+  if (na24){ const k = TP.cubo(ENCAIXE.sozinhoAte); if (k) k.classList.toggle('espera-encaixe', t >= o.pulsa36); }
   /* o ciclo da pausa acaba quando a narração segue (ou sai da "2.4") */
   if (o.ciclo && (!na24 || !som.paused)) o.ciclo = 0;
-  /* o 37 pulsa em verde desde o "aperte o próximo" (e, voltando o relógio, pára) */
-  const k37 = TP.cubo(FINAL.proximo);
-  if (k37) k37.classList.toggle('espera-encaixe', na24 ? t >= o.pulsa37 : FINAL.esperando);
   if (!na24){
     if (o.suja){ TP.todos().forEach(c => limpaColuna(c)); o.suja = false; }
     return;
@@ -20646,8 +20644,8 @@ const FINAL = {
     this.esperando = true;
     /* sem o play: o que faz a aula seguir é o toque no 37 */
     stage.classList.add('espera-37');
-    /* (v73.4) e o 37 pulsa em verde, como desde o "aperte o próximo" da narração */
-    const k = TP.cubo(this.proximo); if (k) k.classList.add('espera-encaixe');
+    /* (v73.8) e o 36 pulsa em verde, como desde o "parou no 36" da narração */
+    const k = TP.cubo(this.proximo - 1); if (k) k.classList.add('espera-encaixe');
   },
   /* a pergunta do toque errado, no vazio da tabela */
   dica(){
