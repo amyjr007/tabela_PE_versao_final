@@ -4517,7 +4517,12 @@ html.celular .slide:is(.quiz10, .quiz10b) .quiz3.q4.q2.q5 .q3-msg{font-size:20px
 }
 /* (v74.0) "Toque nele aí": "Toque no próximo elemento", no vazio acima dos
    de transição, centrado entre os blocos s e p (o lugar vem do JS) */
-.texto-colunas.toque-proximo{transform:translate(-50%,-50%) scale(.88)}
+/* (v74.1) com a letra do "Toque em um elemento" (.dica-escolha): a fonte de
+   títulos a 600, 26 px, em dourado com a sombra branca, sem o quadro */
+.texto-colunas.toque-proximo{transform:translate(-50%,-50%);padding:0;background:none;border:0;box-shadow:none;
+  white-space:nowrap;text-shadow:0 0 10px rgba(255,255,255,.9)}
+.texto-colunas.toque-proximo .frase{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.25;color:var(--ouro)}
+.texto-colunas.toque-proximo .frase .cursor{width:3px;margin-left:4px;background:var(--ouro);border-radius:1px}
 .pc.no-lugar.encaixando{z-index:30}
 /* o toque fora de ordem: um tremor curto */
 .pc.nao{animation:naoTreme .35s ease}
@@ -5878,7 +5883,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v74.0';
+const VERSAO = 'v74.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
