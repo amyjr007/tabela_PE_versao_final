@@ -5864,7 +5864,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v73.1';
+const VERSAO = 'v73.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28198,14 +28198,14 @@ som.addEventListener('play', () => { if (QUIZ.mostrandoNota) QUIZ.saiDaNota(); }
    narração do jogo da memória.
    ============================================================ */
 const RESUMO_ITENS = [
-  { txt:'A tabela periódica é um instrumento de',                              op:['consulta', 'memorização', 'cálculo'], de:0.8 },
+  { txt:'A tabela periódica é um instrumento de',                              op:['consulta', 'memorização', 'cálculo'], de:0.84 },
   /* (resumo: a frase na folha do "Copiar resumo", quando a da questão não se entende sozinha) */
-  { txt:'E não precisa ser',                                                   op:['memorizada', 'consultada', 'impressa'],
-    resumo:'A tabela periódica não precisa ser memorizada.' },
+  { txt:'E ela não foi feita pra ser',                                         op:['memorizada', 'consultada', 'impressa'],
+    resumo:'A tabela periódica não foi feita pra ser memorizada.' },
   /* (de: o segundo da fala em que a digitação começa; cardDe: o card do sódio entra em fade) */
   { txt:'Na tabela, há um total de',                                           op:['118 elementos', '92 elementos', '150 elementos'], de:5.5, fim:'...?' },
-  { txt:'Cada card tem as iniciais do nome do elemento em',                    op:['latim', 'grego', 'inglês'], card:true, cardDe:2.5, de:3.3 },
-  { txt:'Dos dois números que aparecem no card, o número atômico é sempre o',  op:['menor dos dois valores', 'maior dos dois valores', 'que fica embaixo'], card:true },
+  { txt:'A maioria dos cards tem as iniciais do nome do elemento em',          op:['latim', 'grego', 'inglês'], card:true, cardDe:2.9, de:3.6 },
+  { txt:'Dos dois números que aparecem no card, o número atômico é normalmente o', op:['menor dos dois valores', 'maior dos dois valores', 'que fica embaixo'], card:true },
   { txt:'Nesse caso, o número atômico é',                                      op:['11', '23', '12'], card:true,
     resumo:'No card do Na, o número atômico é 11.' },
   { txt:'E o nome desse elemento é o',                                 op:['Sódio', 'Nitrogênio', 'Neônio'], card:true, nome:true,
@@ -28251,7 +28251,7 @@ const RESUMO_ITENS_8 = [
    número da questão), a chave do sumário, a fala do cartão da nota, o
    botão de seguir e o que ele faz */
 const RESUMOS = {
-  1: { slide:1, itens:RESUMO_ITENS,   audio:'resumo_1.', chave:'q1-r', segue:'Continuar →',
+  1: { slide:1, itens:RESUMO_ITENS,   audio:'resumo_1.', sufixo:'_v2', chave:'q1-r', segue:'Continuar →',
        depois(){ tocaTrilha('1.jogo'); } },
   2: { slide:2, itens:RESUMO_ITENS_2, audio:'resumo_2.', chave:'q2-r', segue:'Quiz →', fim:'...?!',
        aoNota:'audio_tabela_2.5A1',
@@ -28363,7 +28363,7 @@ const RESUMO = {
     cur.classList.remove('pisca');
     const msg = this.q('.resumo-msg'); msg.textContent = ''; msg.className = 'resumo-msg';
     const ops = this.q('.resumo-ops'); ops.innerHTML = ''; ops.classList.remove('on');
-    const frase = item.txt + (item.fim || C.fim || '...'), a = this.fala1(C.audio + (this.passo + 1)), de = item.de || 0.3;
+    const frase = item.txt + (item.fim || C.fim || '...'), a = this.fala1(C.audio + (this.passo + 1) + (C.sufixo || '')), de = item.de || 0.3;
     let n = 0, mostrou = false;
     const opcoes = () => {
       if (mostrou || g !== this.g) return;
@@ -28630,7 +28630,7 @@ function entraNoJogo(){
 var FALA_JOGO = null;
 function falaDoJogo(){
   calaFalaDoJogo();
-  const a = new Audio(encodeURI('Audios/audio_tabela_1_jogo_memória1.mp3'));
+  const a = new Audio(encodeURI('Audios/audio_tabela_1_jogo_memória1_v2.mp3'));
   Velocidade.aplicar(a);
   EFEITOS.add(a);
   FALA_JOGO = a;
