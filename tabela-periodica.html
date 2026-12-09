@@ -2633,15 +2633,21 @@ body.montagem .bloco72{pointer-events:auto}
 .resumo1.sem-nome .resumo-card em{opacity:0}
 /* a tabela da questão 5 do tópico 2: montada até ao 27, carta a carta, com
    a vaga do 28 a piscar */
-.resumo-tabela{display:none;position:relative;width:826px;height:184px;flex:none}
+/* (v75.3: maior — o passo de 46 para 54 px, os cards de 42 para 50, o número atômico
+   de 9 para 14 px e o símbolo de 17 para 21) */
+.resumo-tabela{display:none;position:relative;width:968px;height:212px;flex:none}
 .resumo1.com-tabela .resumo-tabela{display:block}
+/* (v75.2) nas questões com a tabelinha (a 5 e a 6 do tópico 2), a tabela do
+   slide, por trás do escuro, fica só a sombra dela: as casas vazias, sem
+   nenhum elemento dentro — os cards de lá confundiam-se com os da tabelinha */
+:has(> .resumo1.on.com-tabela) .mesa .pc{visibility:hidden}
 .resumo1.com-tabela .resumo-frase{font-size:34px}
-.resumo-tabela .mini{position:absolute;width:42px;height:42px;box-sizing:border-box;border-radius:6px;
+.resumo-tabela .mini{position:absolute;width:50px;height:50px;box-sizing:border-box;border-radius:7px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
   background:linear-gradient(145deg,color-mix(in srgb,var(--cor) 84%,#fff),color-mix(in srgb,var(--cor) 86%,#000));
   border:1px solid rgba(255,255,255,.25);animation:miniEntra .35s var(--e-salto) both;animation-delay:var(--d,0ms)}
-.resumo-tabela .mini i{align-self:flex-start;margin-left:4px;font-family:var(--mono);font-style:normal;font-size:9px;line-height:1}
-.resumo-tabela .mini b{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.05}
+.resumo-tabela .mini i{align-self:flex-start;margin-left:4px;font-family:var(--mono);font-style:normal;font-weight:600;font-size:14px;line-height:1}
+.resumo-tabela .mini b{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.05}
 .resumo-tabela .mini.vaga{background:none;border:2px dashed rgba(255,255,255,.5);animation:miniEntra .35s ease both, vagaPisca 1.2s ease-in-out infinite;
   animation-delay:var(--d,0ms), calc(var(--d,0ms) + .35s)}
 .resumo-tabela .mini.encaixou{animation:none;box-shadow:0 0 0 3px rgba(62,224,138,.6),0 0 22px rgba(46,204,113,.6)}
@@ -5890,7 +5896,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v75.1';
+const VERSAO = 'v75.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28304,7 +28310,8 @@ const RESUMO_ITENS_2 = [
                                                                               op:['28', '29', '30'], cartas:true, tabela:27, resp:'Ni, 28',
     resumo:'Montada a tabela até o cobalto (Co, 27), o próximo elemento é o Ni, 28.' },
   /* (a 6 continua com a tabela da 5, já com o Ni: é nela que se acha o cloro, que acende no acerto) */
-  { txt:'Ainda segundo esses critérios, um elemento quimicamente semelhante ao flúor é o',
+  /* (v75.4) no texto, o símbolo do flúor com o número atômico no canto inferior esquerdo: ₉F */
+  { txt:'Ainda segundo esses critérios, um elemento quimicamente semelhante ao flúor (₉F) é o',
                                                                               op:['cloro', 'oxigênio', 'neônio'], mantemTabela:true, marca:17,
     resumo:'Um elemento quimicamente semelhante ao flúor (mesma coluna) é o cloro.' }
 ];
@@ -28417,7 +28424,7 @@ const RESUMO = {
   },
   /* a tabela da questão, montada até ao 'ate', com a vaga do seguinte */
   montaTabela(ate){
-    const t = this.q('.resumo-tabela'), P = 46;
+    const t = this.q('.resumo-tabela'), P = 54;
     const cel = (z, cls, d) => { const p = posDe(z);
       return '<div class="mini' + cls + '" data-z="' + z + '" style="left:' + (p.col - 1) * P + 'px;top:' + (p.row - 1) * P + 'px;' +
         '--cor:var(--cat-' + familiaDoZ(z) + ');--d:' + d + 'ms">' + (cls ? '' : '<i>' + z + '</i><b>' + SIMBOLOS[z-1] + '</b>') + '</div>'; };
@@ -28435,6 +28442,9 @@ const RESUMO = {
     this.el.classList.toggle('sem-nome', !!item.card && this.passo <= 6);
     this.el.classList.toggle('com-tabela', !!(item.tabela || item.mantemTabela));
     if (item.tabela) this.montaTabela(item.tabela);
+    /* (v75.4) a tabela mantida da questão anterior: o Ni encaixado volta ao
+       normal (sem o brilho verde do acerto) */
+    if (item.mantemTabela) this.el.querySelectorAll('.resumo-tabela .mini.encaixou').forEach(m => m.classList.remove('encaixou'));
     const txt = this.q('.resumo-frase .txt'), resp = this.q('.resumo-frase .resp'), cur = this.q('.resumo-frase .cursor');
     txt.textContent = ''; resp.textContent = ''; resp.className = 'resp';
     cur.classList.remove('pisca');
@@ -28484,10 +28494,12 @@ const RESUMO = {
     b.style.transform = 'translate(' + ((r2.left + r2.width/2 - r1.left - r1.width/2) / s).toFixed(1) + 'px,' +
       ((r2.top + r2.height/2 - r1.top - r1.height/2) / s).toFixed(1) + 'px) scale(' + (r2.width / r1.width).toFixed(3) + ')';
     tocaEfeito('flipcard');
-    const z = +vaga.dataset.z, g = this.g;
+    const z = +vaga.dataset.z, g = this.g, passo = this.passo;
     setTimeout(() => {
       if (g !== this.g) return;
-      vaga.className = 'mini encaixou';
+      /* (v75.4) o brilho do acerto só se a questão ainda é esta: na seguinte
+         o Ni já está no normal */
+      vaga.className = this.passo === passo ? 'mini encaixou' : 'mini';
       vaga.innerHTML = '<i>' + z + '</i><b>' + SIMBOLOS[z-1] + '</b>';
       b.style.visibility = 'hidden';
     }, 720);
