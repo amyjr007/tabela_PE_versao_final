@@ -4758,6 +4758,22 @@ html.celular .mesa.cel-compacta:not(.com-massa) .pc:not(.eleito) .face b{padding
   transition:transform .25s var(--e-salto),box-shadow .25s,color .2s,border-color .2s;
 }
 #som:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(32,28,66,.26)}
+/* (v72.5) ↺ OUVIR DE NOVO A ÚLTIMA NARRAÇÃO (como na Fábrica de
+   Moléculas): um círculo menor à esquerda do play, no estilo dele; sem o
+   play em cena (a tela que pede o toque, as perguntas), fica no lugar
+   dele. O lugar e o tamanho são escritos pelo REPETE a cada tique. */
+#repete{position:absolute;z-index:13;display:grid;place-items:center;padding:0;cursor:pointer;
+  width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.92);border:1px solid var(--ouro-dim);color:var(--ouro);
+  box-shadow:0 8px 22px rgba(32,28,66,.2);opacity:1;
+  transition:opacity .5s ease, transform .15s ease}
+#repete[hidden]{display:none}
+#repete svg{width:46%;height:46%}
+#repete:hover{transform:translate(-50%,-50%) scale(1.06)}
+#repete:active{transform:translate(-50%,-50%) scale(.92)}
+#repete.entrando,#repete.espera{opacity:0;pointer-events:none}
+#stage.na-capa.capa-nova #repete{display:none}
+
 /* (v72.3) enquanto toca a abertura do capítulo, o play (e o "Tocar a
    narração") ficam escondidos; depois entram em fade in */
 #som, #som-dica{transition-property:transform,box-shadow,color,border-color,opacity;transition-duration:.25s,.25s,.2s,.2s,.7s}
@@ -5646,6 +5662,9 @@ html.celular #versao{font-size:21.6px;left:52px}
     <div id="coord" aria-hidden="true"></div>
 
     <div id="som-dica">tocar a narração</div>
+    <button id="repete" type="button" hidden title="Ouvir de novo a última narração" aria-label="Ouvir de novo a última narração">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+    </button>
     <button id="som" type="button" data-mont="som" title="Tocar a narração (espaço)" aria-label="Tocar a narração">
       <svg class="anel" viewBox="0 0 58 58" aria-hidden="true">
         <circle class="trilho" cx="29" cy="29" r="26"/>
@@ -5835,7 +5854,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v72.4';
+const VERSAO = 'v72.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -29017,6 +29036,8 @@ function go(i, dir){
 
   atual = i;
   atualizaCabecalho();
+  /* (v72.5) outro slide: o ↺ esquece a última narração (e cala a voz dela) */
+  try { REPETE.ultima = null; REPETE.calaVoz(); } catch (_) {}
   /* (v72.2) o botão de play e as outras peças do palco saem já do lugar
      da capa — não são do slide, e não há voo a meio para medir. Antes
      esperavam os 880 ms da passagem: no tópico 1 o play aparecia onde
@@ -30851,6 +30872,7 @@ function irPara(i, variante){
 /* o slide recomeça no lugar, como se o aluno acabasse de chegar a ele: é o
    que o go() faz, e ele não faz nada quando o destino é o slide atual */
 function recomecaSlide(i){
+  REPETE.ultima = null; REPETE.calaVoz();   /* (v72.5) o slide recomeça: não há "última" */
   som.pause();
   mostraPausa(false);
   VIDA.desliga();
@@ -30970,6 +30992,120 @@ function tocaDesde(id, t, g){
     if (g === NAV.geracao && trilhaAtual === id && id in QUIZ_NA_HORA) SEQ.abreQuiz(id);
   }, { once:true });
 }
+
+/* ============================================================
+   (v72.5) ↺ OUVIR DE NOVO A ÚLTIMA NARRAÇÃO — como na Fábrica de
+   Moléculas. Por enquanto nos tópicos 1 a 3.
+   · A narração ainda não acabou (tocando, ou pausada a meio): volta ao
+     começo dela e toca. Tudo o que anima é função do tempo do áudio,
+     e por isso a cena volta junto.
+   · Já acabou: o que o fim dela fez (a tela que pede o toque, a espera
+     da escolha, o botão do jogo) é desfeito, e ela toca do começo
+     (DESFAZ). Nas que deixam a tela a meio de uma tarefa do aluno (o
+     encaixe, o Entendi, as perguntas do tópico 3), só a VOZ volta: a
+     tela fica como está. Nas que acabam num quiz, o ↺ sai.
+   ============================================================ */
+const REPETE = {
+  el: document.getElementById('repete'),
+  TRILHAS: new Set(['1','1.1','1.2','1.3A','1.3B','1.4','1.jogo',
+                    '2','2.1','2.2','2.3','2.4','2.5','2.5A',
+                    '3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
+  DESFAZ: {
+    '1'(){ SEQ.aguardaToque = false; veu.classList.remove('pede-toque'); toqueHint.classList.remove('on'); },
+    /* (escolhido o elemento, a "1.1" já não volta: a escolha é uma só) */
+    '1.1'(){ if (SEQ.eleito) return false; SEQ.escolhendo = false; dicaEscolha(false); },
+    '1.2'(){},
+    '1.jogo'(){ viraJogo(false); },
+    '2'(){ REPETE.desfazToque2(); },
+    '2.3'(){ REPETE.desfazToque2(); }
+  },
+  VOZ: new Set(['2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
+  desfazToque2(){
+    SEQ.aguardaToque2 = false;
+    if (veu2){ veu2.classList.remove('pede-toque'); toque2.classList.remove('on'); }
+    stage.classList.remove('em-toque');
+  },
+  ultima:null, src:'', slide:-1, acabou:false, voz:null, caixa:null,
+  calaVoz(){
+    if (!this.voz) return;
+    this.voz.pause(); EFEITOS.delete(this.voz); this.voz = null;
+  },
+  pode(){
+    const id = this.ultima;
+    if (!id || this.slide !== atual || naMontagem()) return false;
+    const st = stage.classList;
+    if (st.contains('na-capa') || st.contains('na-abertura') || st.contains('em-jogo') || st.contains('ajustando')) return false;
+    if (st.contains('em-quiz') && !/^3\.[3-7]$/.test(id)) return false;
+    if (this.voz) return true;
+    if (!this.acabou) return trilhaAtual === id;
+    if (id === '1.1' && SEQ.eleito) return false;
+    return id in this.DESFAZ || this.VOZ.has(id);
+  },
+  /* a cada tique: aparece, some, e fica à esquerda do play (ou no lugar dele) */
+  tique(){
+    const pode = this.pode();
+    if (!pode){ if (!this.el.hidden) this.el.hidden = true; return; }
+    const b = somBtn, rs = stage.getBoundingClientRect();
+    const cs = getComputedStyle(b);
+    /* o play em cena (mesmo a meio de um fade): o ↺ à esquerda dele. Fora
+       de cena (display none: a tela que pede o toque, as perguntas), o ↺
+       fica no lugar onde ele estava */
+    const visivel = cs.display !== 'none' && cs.visibility !== 'hidden' && b.offsetWidth > 0;
+    if (visivel){
+      const r = b.getBoundingClientRect();
+      this.caixa = { x:(r.left - rs.left)/fitScale, y:(r.top - rs.top)/fitScale, w:r.width/fitScale, h:r.height/fitScale };
+    }
+    const c = this.caixa || { x:1178, y:640, w:70, h:70 };
+    /* e some com ele, no segundo em que ele dá licença (o play que estoura) */
+    this.el.classList.toggle('espera', stage.classList.contains('play-espera'));
+    const lado = Math.round(c.h * 0.64);
+    const x = visivel ? c.x - 16 - lado/2 : c.x + c.w/2, y = c.y + c.h/2;
+    const st = this.el.style;
+    st.width = st.height = lado + 'px';
+    st.left = x.toFixed(1) + 'px'; st.top = y.toFixed(1) + 'px';
+    if (this.el.hidden){
+      this.el.classList.add('entrando'); this.el.hidden = false;
+      void this.el.offsetWidth; this.el.classList.remove('entrando');
+    }
+  },
+  clique(){
+    const id = this.ultima;
+    if (!id) return;
+    this.calaVoz();
+    if (!this.acabou){
+      if (trilhaAtual !== id) return;
+      zeraRoteiro(id);
+      som.currentTime = 0;
+      som.play().catch(avisaSeNaoTocou);
+      return;
+    }
+    if (id in this.DESFAZ){
+      if (this.DESFAZ[id]() === false) return;
+      this.acabou = false;
+      tocaDesde(id, 0, NAV.geracao);
+      return;
+    }
+    if (this.VOZ.has(id)){
+      const a = new Audio(this.src);
+      Velocidade.aplicar(a);
+      EFEITOS.add(a);
+      this.voz = a;
+      const fim = () => { if (this.voz === a) this.calaVoz(); };
+      a.addEventListener('ended', fim);
+      a.addEventListener('error', fim);
+      a.play().catch(fim);
+    }
+  }
+};
+REPETE.el.addEventListener('click', ev => { ev.stopPropagation(); REPETE.clique(); });
+som.addEventListener('play', () => {
+  REPETE.calaVoz();
+  if (REPETE.TRILHAS.has(trilhaAtual)){
+    REPETE.ultima = trilhaAtual; REPETE.src = som.src; REPETE.slide = atual; REPETE.acabou = false;
+  } else REPETE.ultima = null;
+});
+som.addEventListener('ended', () => { if (REPETE.ultima) REPETE.acabou = true; });
+setInterval(() => REPETE.tique(), 120);
 
 /* o tópico 11 (o quiz geral): o índice dele no sumário, e se a aula está nele agora */
 function indiceDo11(){ return NAV_TOPICOS.findIndex(t => t.cap11); }
