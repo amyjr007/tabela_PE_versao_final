@@ -5890,7 +5890,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v75.0';
+const VERSAO = 'v75.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28295,7 +28295,7 @@ const RESUMO_ITENS = [
    a tabela montada até ao 27 (as cartas entram uma a uma, como no tópico)
    e as opções são cards: o certo voa para a vaga do 28 */
 const RESUMO_ITENS_2 = [
-  { txt:'O autor dos critérios que organizam a tabela moderna é o inglês',    op:['Henry Moseley', 'Dmitri Mendeleev', 'John Dalton'], de:1.2 },
+  { txt:'O autor dos critérios que organizam a tabela moderna é o inglês',    op:['Henry Moseley', 'Dmitri Mendeleev', 'John Dalton'], de:1.12 },
   { txt:'Segundo Moseley, a tabela moderna organiza os elementos em',         op:['ordem crescente de número atômico', 'ordem alfabética', 'ordem crescente de massa'] },
   { txt:'E numa mesma coluna, todos os elementos são quimicamente',           op:['semelhantes', 'diferentes', 'iguais'] },
   { txt:'Ao organizar os 118 elementos segundo esses dois critérios, teremos um total de',
@@ -28330,7 +28330,7 @@ const RESUMO_ITENS_8 = [
 const RESUMOS = {
   1: { slide:1, itens:RESUMO_ITENS,   audio:'resumo_1.', sufixo:'_v2', chave:'q1-r', segue:'Continuar →',
        depois(){ tocaTrilha('1.jogo'); } },
-  2: { slide:2, itens:RESUMO_ITENS_2, audio:'resumo_2.', chave:'q2-r', segue:'Quiz →', fim:'...?!',
+  2: { slide:2, itens:RESUMO_ITENS_2, audio:'resumo_2.', sufixo:'_v2', chave:'q2-r', segue:'Quiz →', fim:'...?!',
        aoNota:'audio_tabela_2.5A1',
        /* o quiz guardado: o mesmo de antes, como se o botão Quiz fosse tocado */
        depois(){ viraQuiz(true); QUIZ3.abre(); } },
