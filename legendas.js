@@ -1360,6 +1360,10 @@ var LEGENDAS = {
   "quiz1": [
     [0,1.94,"Certo, vamos pra primeira questão."]
   ],
+  "quiz2_refazer": [
+    [0,2.12,"Tá bom, vou mudar as questões."],
+    [2.32,3.36,"Lá vai a primeira."]
+  ],
   "Audio_tabela_4Ax": [
     [0,2.98,"Você sabia que o mercúrio, por ser o único metal líquido"],
     [2.98,5.96,"em condições ambientes e se dilatar de forma"],
