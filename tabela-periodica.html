@@ -110,14 +110,15 @@ body{
 }
 
 /* (v72.4) A MARCA D'ÁGUA DA AMAZÔNIA — só traço, quase transparente,
-   por baixo de tudo: as frondes de açaizeiro nos cantos (embaixo à
-   esquerda, em cima à direita), o rio sinuoso e as vitórias-régias no
-   rodapé. O desenho (amazonia.svg) é uma máscara: a cor e a força vêm
+   por baixo de tudo: os açaizeiros (v72.6: a touceira à esquerda e um à
+   direita, com os folíolos pendentes e os cachos), o rio e as
+   vitórias-régias, e rente ao pé a faixa marajoara (a grega em espiral
+   e os triângulos em degrau). O desenho (amazonia_v2.svg) é uma máscara: a cor e a força vêm
    daqui — verde-escuro no papel claro, dourado na capa escura. */
 #amazonia{position:absolute;inset:0;z-index:0;pointer-events:none;
   background:rgba(38,104,72,.11);
-  -webkit-mask:url(amazonia.svg) center/100% 100% no-repeat;
-          mask:url(amazonia.svg) center/100% 100% no-repeat;
+  -webkit-mask:url(amazonia_v2.svg) center/100% 100% no-repeat;
+          mask:url(amazonia_v2.svg) center/100% 100% no-repeat;
   transition:background-color .6s ease}
 #stage.na-capa.capa-nova #amazonia{background:rgba(201,161,91,.10)}
 
@@ -4895,6 +4896,13 @@ html.celular #stage .solto#som.iniciar:hover{transform:translate(calc(-100% + 38
              rgba(20,17,46,.95) 0%, rgba(11,9,30,.985) 62%, rgba(7,6,22,.995) 100%);
 }
 .memoria.on{opacity:1}
+/* (v72.9) a Amazônia também no jogo: ao fundo, a mesma marca d'água da
+   capa (os açaizeiros, o rio e a faixa marajoara), em dourado apagado,
+   por baixo das cartas */
+.memoria::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(201,161,91,.10);
+  -webkit-mask:url(amazonia_v2.svg) center/100% 100% no-repeat;
+          mask:url(amazonia_v2.svg) center/100% 100% no-repeat}
 .mem-titulo{margin:26px 0 0;font-family:var(--display);font-weight:700;font-size:32px;
   letter-spacing:-.01em;color:#F4F2F8}
 .mem-topo{
@@ -4932,9 +4940,11 @@ html.celular #stage .solto#som.iniciar:hover{transform:translate(calc(-100% + 38
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   box-shadow:0 8px 22px rgba(6,5,26,.5), inset 0 1px 0 rgba(255,255,255,.18);
 }
-/* o verso: o átomo, na cor da estrutura */
+/* o verso: o átomo, na cor da estrutura (v72.9: numa moldura marajoara —
+   as gregas em cima e embaixo, e os losangos escalonados dos lados) */
 .mem-carta .costas{
-  background:linear-gradient(150deg,#3A3270,#221D4C 60%,#171338);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 168 126' fill='none' stroke='%23D9AE5F' stroke-opacity='.42' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M8 8H160V118H8Z' stroke-width='1.0'/%3E%3Cpath d='M12 12H156V114H12Z' stroke-width='0.8'/%3E%3Cpath d='M16 26V15H36V23H22V18H30' stroke-width='1.1'/%3E%3Cpath d='M39 26L41 18L43 26' stroke-width='0.9'/%3E%3Cpath d='M63 15V26H43V18H57V23H49' stroke-width='1.1'/%3E%3Cpath d='M66 26L68 18L70 26' stroke-width='0.9'/%3E%3Cpath d='M70 26V15H90V23H76V18H84' stroke-width='1.1'/%3E%3Cpath d='M93 26L95 18L97 26' stroke-width='0.9'/%3E%3Cpath d='M117 15V26H97V18H111V23H103' stroke-width='1.1'/%3E%3Cpath d='M120 26L122 18L124 26' stroke-width='0.9'/%3E%3Cpath d='M124 26V15H144V23H130V18H138' stroke-width='1.1'/%3E%3Cpath d='M147 26L149 18L151 26' stroke-width='0.9'/%3E%3Cpath d='M36 100V111H16V103H30V108H22' stroke-width='1.1'/%3E%3Cpath d='M39 111L41 103L43 111' stroke-width='0.9'/%3E%3Cpath d='M43 111V100H63V108H49V103H57' stroke-width='1.1'/%3E%3Cpath d='M66 111L68 103L70 111' stroke-width='0.9'/%3E%3Cpath d='M90 100V111H70V103H84V108H76' stroke-width='1.1'/%3E%3Cpath d='M93 111L95 103L97 111' stroke-width='0.9'/%3E%3Cpath d='M97 111V100H117V108H103V103H111' stroke-width='1.1'/%3E%3Cpath d='M120 111L122 103L124 111' stroke-width='0.9'/%3E%3Cpath d='M144 100V111H124V103H138V108H130' stroke-width='1.1'/%3E%3Cpath d='M147 111L149 103L151 111' stroke-width='0.9'/%3E%3Cpath d='M12 29H156' stroke-width='0.8'/%3E%3Cpath d='M12 97H156' stroke-width='0.8'/%3E%3Cpath d='M22 51L29 63L22 75L15 63Z' stroke-width='0.9'/%3E%3Cpath d='M22 57L25 63L22 69L18 63Z' stroke-width='0.8'/%3E%3Cpath d='M146 51L153 63L146 75L139 63Z' stroke-width='0.9'/%3E%3Cpath d='M146 57L149 63L146 69L142 63Z' stroke-width='0.8'/%3E%3C/svg%3E") center/100% 100% no-repeat,
+             linear-gradient(150deg,#3A3270,#221D4C 60%,#171338);
   border:1px solid rgba(207,198,245,.26);
   font-size:44px;color:rgba(207,198,245,.5);
 }
@@ -5662,7 +5672,7 @@ html.celular #versao{font-size:21.6px;left:52px}
     <div id="coord" aria-hidden="true"></div>
 
     <div id="som-dica">tocar a narração</div>
-    <button id="repete" type="button" hidden title="Ouvir de novo a última narração" aria-label="Ouvir de novo a última narração">
+    <button id="repete" type="button" data-mont="repete" hidden title="Ouvir de novo a última narração" aria-label="Ouvir de novo a última narração">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
     </button>
     <button id="som" type="button" data-mont="som" title="Tocar a narração (espaço)" aria-label="Tocar a narração">
@@ -5854,7 +5864,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v72.5';
+const VERSAO = 'v73.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28629,6 +28639,24 @@ function falaDoJogo(){
   a.addEventListener('error', fim);
   a.play().catch(fim);
 }
+/* A FALA DO PAR: formado um par, toca a curiosidade daquele elemento
+   (Audios/mem_<símbolo>.mp3), no mesmo lugar da fala do jogo — uma corta
+   a outra, e fechar o jogo cala-a. 'depois' corre quando ela acaba. */
+function falaDoPar(sym, depois){
+  calaFalaDoJogo();
+  const a = new Audio('Audios/mem_' + sym + '.mp3');
+  Velocidade.aplicar(a);
+  EFEITOS.add(a);
+  FALA_JOGO = a;
+  let feito = false;
+  const fim = () => {
+    EFEITOS.delete(a); if (FALA_JOGO === a) FALA_JOGO = null;
+    if (!feito){ feito = true; if (depois) depois(); }
+  };
+  a.addEventListener('ended', fim);
+  a.addEventListener('error', fim);
+  a.play().catch(fim);
+}
 function calaFalaDoJogo(){
   if (!FALA_JOGO) return;
   FALA_JOGO.pause();
@@ -28680,12 +28708,20 @@ function conferePar(){
     memPontos += pts; memPares++;
     placarMemoria();
     tocaEfeito('right');
+    const ultimo = memPares === MEM_PARES.length;
+    const sym = (MEM_PARES.find(d => d.z === z) || {}).sym;
+    /* o último par: o cartão do fim espera a curiosidade acabar */
+    let falou = false, casou = false;
+    const fecha = () => { if (falou && casou && g === memGeracao) setTimeout(() => { if (g === memGeracao) fimDaMemoria(); }, 500); };
+    if (sym) setTimeout(() => { if (g === memGeracao) falaDoPar(sym, () => { falou = true; if (ultimo) fecha(); }); }, 450);
+    else falou = true;
     setTimeout(() => {
       if (g !== memGeracao) return;
       a.classList.remove('virada'); a.classList.add('casada');
       b.classList.remove('virada'); b.classList.add('casada');
       memViradas = []; memConferindo = false;
-      if (memPares === MEM_PARES.length) setTimeout(() => { if (g === memGeracao) fimDaMemoria(); }, 700);
+      casou = true;
+      if (ultimo) fecha();
     }, 420);
   } else {
     memErros++; memPontos = Math.max(0, memPontos - 2); memUltimoG = null;
@@ -29507,6 +29543,10 @@ function pecasDe(sl){
     if (!velBtn.hidden) lista.push(velBtn);
     if (!somBtn.hidden) lista.push(somBtn);
     if (!somDica.hidden) lista.push(somDica);   /* o "Tocar a narração" */
+    /* (v72.6) e o ↺, nos slides em que ele existe (1 a 3): aparece para
+       ser posto no lugar, mesmo sem narração para repetir */
+    const iSl = [...slides].indexOf(sl);
+    if (iSl >= 1 && iSl <= 3){ try { REPETE.tique(true); lista.push(REPETE.el); } catch (_) {} }
   }
   /* e o botão do carrossel, no canto de cima, que está em todos */
   lista.push(document.getElementById('ver-slides'));
@@ -29655,7 +29695,7 @@ function aplicaLayout(i){
    senão ficariam para sempre onde a capa os deixou. */
 function arrumaPecasDoPalco(){
   if (atual === 0) return;
-  ['tabela','som','som-dica','ver-slides'].forEach(id => {
+  ['tabela','som','som-dica','ver-slides','repete'].forEach(id => {
     const el = document.getElementById(id);
     if (!el || !el.classList.contains('solto')) return;
     /* (v72.2) sem transição: solto, o centro dele era o ponto (o
@@ -29719,9 +29759,10 @@ function reancora(el, g){
 const naMontagem = () => document.body.classList.contains('montagem');
 function pecaDe(ev){
   const sl = slides[atual];
-  const el = ev.target.closest(MOVEIS + ', #tabela, #vel, #ver-slides, #som-dica');
+  /* (v72.7: e o ↺, que mora no palco como o play) */
+  const el = ev.target.closest(MOVEIS + ', #tabela, #vel, #ver-slides, #som-dica, #repete');
   if (!el) return null;
-  if (['vel', 'ver-slides', 'som', 'som-dica'].includes(el.id)) return pecasDe(sl).includes(el) ? el : null;
+  if (['vel', 'ver-slides', 'som', 'som-dica', 'repete'].includes(el.id)) return pecasDe(sl).includes(el) ? el : null;
   return (sl.contains(el) || el.id === 'tabela') ? el : null;
 }
 /* o rótulo que diz onde a peça está, enquanto ela anda */
@@ -31026,6 +31067,7 @@ const REPETE = {
     stage.classList.remove('em-toque');
   },
   ultima:null, src:'', slide:-1, acabou:false, voz:null, caixa:null,
+  DX:-56, DY:18,
   calaVoz(){
     if (!this.voz) return;
     this.voz.pause(); EFEITOS.delete(this.voz); this.voz = null;
@@ -31042,8 +31084,15 @@ const REPETE = {
     return id in this.DESFAZ || this.VOZ.has(id);
   },
   /* a cada tique: aparece, some, e fica à esquerda do play (ou no lugar dele) */
-  tique(){
-    const pode = this.pode();
+  tique(forca){
+    /* solto (na montagem), o lugar é dela: aqui não se mexe */
+    if (this.el.classList.contains('solto')){
+      /* (forca: a montagem mede-o, também na cópia das posições ao fechar) */
+      if (forca) this.el.hidden = false;
+      else if (!naMontagem()) this.el.hidden = !this.pode();
+      return;
+    }
+    const pode = forca || this.pode();
     if (!pode){ if (!this.el.hidden) this.el.hidden = true; return; }
     const b = somBtn, rs = stage.getBoundingClientRect();
     const cs = getComputedStyle(b);
@@ -31056,10 +31105,17 @@ const REPETE = {
       this.caixa = { x:(r.left - rs.left)/fitScale, y:(r.top - rs.top)/fitScale, w:r.width/fitScale, h:r.height/fitScale };
     }
     const c = this.caixa || { x:1178, y:640, w:70, h:70 };
+    void visivel;
     /* e some com ele, no segundo em que ele dá licença (o play que estoura) */
     this.el.classList.toggle('espera', stage.classList.contains('play-espera'));
     const lado = Math.round(c.h * 0.64);
-    const x = visivel ? c.x - 16 - lado/2 : c.x + c.w/2, y = c.y + c.h/2;
+    /* (v72.8) o lugar que o professor deu na montagem: o centro em
+       1157 × 693 no PC, com o play em 1213 × 675 — isto é, 56 px à
+       esquerda e 18 px abaixo do centro do play (na escala do play: no
+       celular ele é maior e vai para o canto, e o ↺ vai junto). Com o
+       play fora de cena, fica no mesmo lugar. */
+    const k = c.h / 70;
+    const x = c.x + c.w/2 + REPETE.DX*k, y = c.y + c.h/2 + REPETE.DY*k;
     const st = this.el.style;
     st.width = st.height = lado + 'px';
     st.left = x.toFixed(1) + 'px'; st.top = y.toFixed(1) + 'px';
