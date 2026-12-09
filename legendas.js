@@ -602,10 +602,10 @@ var LEGENDAS = {
   "audio_tabela_2.2": [
     [0,3.32,"Agora clique no 2, 3 e 4 pra continuar."]
   ],
-  "audio_tabela_2.3_v2": [
-    [0,1.52,"Pára aí, rapidinho!"],
-    [1.52,4.0,"Já dá pra gente falar do 2º critério:"],
-    [4.0,8.08,"Os elementos quimicamente semelhantes ficarão numa mesma coluna."]
+  "audio_tabela_2.3_v3": [
+    [0,1.6,"Pára aí, rapidinho!"],
+    [1.6,4.08,"Já dá pra gente falar do 2º critério:"],
+    [4.08,8.0,"Os elementos quimicamente semelhantes ficarão numa mesma coluna."]
   ],
   "audio_tabela_2.3": [
     [0,3.6,"Pára aí, rapidinho. Já dá pra gente falar do segundo critério."],
