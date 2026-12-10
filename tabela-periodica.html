@@ -1342,7 +1342,7 @@ body.montagem .alerta4E{opacity:1!important;animation:none!important;pointer-eve
 .pc.realceAm{z-index:30}
 /* na vez de um estado físico, os outros ametais apagam (a transição de
    opacidade do anda4 faz o fade, na ida e na volta) */
-.mesa.tipos[data-luz] .pc.apagaAm{opacity:.25}
+.mesa.tipos[data-luz] .pc.apagaAm{opacity:.04}   /* (v76.6: era .25, depois .1; ainda se lia) */
 /* "Ametais", acima da grade, quando o último pousa: entra de um desfoque,
    como o "Metais" — mas fosco, no verde claro do bloco, sem o reflexo
    que corre pelas letras de metal */
@@ -5962,7 +5962,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v76.3';
+const VERSAO = 'v76.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -29935,10 +29935,11 @@ function pecasDe(sl){
     if (!velBtn.hidden) lista.push(velBtn);
     if (!somBtn.hidden) lista.push(somBtn);
     if (!somDica.hidden) lista.push(somDica);   /* o "Tocar a narração" */
-    /* (v72.6) e o ↺, nos slides em que ele existe (1 a 3): aparece para
-       ser posto no lugar, mesmo sem narração para repetir */
+    /* (v72.6) e o ↺, nos slides em que ele existe (v76.4: do 1 ao 10, os
+       que têm narração): aparece para ser posto no lugar, mesmo sem
+       narração para repetir */
     const iSl = [...slides].indexOf(sl);
-    if (iSl >= 1 && iSl <= 3){ try { REPETE.tique(true); lista.push(REPETE.el); } catch (_) {} }
+    if (iSl >= 1 && iSl < TRILHA_DO_SLIDE.length){ try { REPETE.tique(true); lista.push(REPETE.el); } catch (_) {} }
   }
   /* e o botão do carrossel, no canto de cima, que está em todos */
   lista.push(document.getElementById('ver-slides'));
@@ -31428,7 +31429,8 @@ function tocaDesde(id, t, g){
 
 /* ============================================================
    (v72.5) ↺ OUVIR DE NOVO A ÚLTIMA NARRAÇÃO — como na Fábrica de
-   Moléculas. Por enquanto nos tópicos 1 a 3.
+   Moléculas. Nos tópicos 1 a 3 desde a v72.5; (v76.4) em todos os
+   outros também (do 4 ao 10, as narrações todas da TRILHAS).
    · A narração ainda não acabou (tocando, ou pausada a meio): volta ao
      começo dela e toca. Tudo o que anima é função do tempo do áudio,
      e por isso a cena volta junto.
@@ -31437,6 +31439,8 @@ function tocaDesde(id, t, g){
      (DESFAZ). Nas que deixam a tela a meio de uma tarefa do aluno (o
      encaixe, o Entendi, as perguntas do tópico 3), só a VOZ volta: a
      tela fica como está. Nas que acabam num quiz, o ↺ sai.
+   · (v76.4) Do tópico 4 em diante, acabada a narração, só a VOZ volta
+     (a tela fica como está: o toque, o Saquei, o botão que ela deixou).
    ============================================================ */
 const REPETE = {
   el: document.getElementById('repete'),
@@ -31453,6 +31457,12 @@ const REPETE = {
     '2.3'(){ REPETE.desfazToque2(); }
   },
   VOZ: new Set(['2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
+  /* (v76.4) a narração é de um tópico do 4 em diante? (o número antes do
+     ponto ou da letra: '4A5f' é do 4, '10.7.1A' do 10) */
+  doQuatroEmDiante(id){ return parseInt(id, 10) >= 4; },
+  /* a trilha tem ↺? as dos tópicos 1 a 3 que a lista diz, e todas do 4 em diante */
+  tem(id){ return this.TRILHAS.has(id) || (id in TRILHAS && this.doQuatroEmDiante(id)); },
+  soVoz(id){ return this.VOZ.has(id) || this.doQuatroEmDiante(id); },
   desfazToque2(){
     SEQ.aguardaToque2 = false;
     if (veu2){ veu2.classList.remove('pede-toque'); toque2.classList.remove('on'); }
@@ -31476,7 +31486,7 @@ const REPETE = {
     if (this.voz) return true;
     if (!this.acabou) return trilhaAtual === id;
     if (id === '1.1' && SEQ.eleito) return false;
-    return id in this.DESFAZ || this.VOZ.has(id);
+    return id in this.DESFAZ || this.soVoz(id);
   },
   /* a cada tique: aparece, some, e fica à esquerda do play (ou no lugar dele) */
   tique(forca){
@@ -31536,7 +31546,7 @@ const REPETE = {
       tocaDesde(id, 0, NAV.geracao);
       return;
     }
-    if (this.VOZ.has(id)){
+    if (this.soVoz(id)){
       const a = new Audio(this.src);
       Velocidade.aplicar(a);
       EFEITOS.add(a);
@@ -31551,7 +31561,7 @@ const REPETE = {
 REPETE.el.addEventListener('click', ev => { ev.stopPropagation(); REPETE.clique(); });
 som.addEventListener('play', () => {
   REPETE.calaVoz();
-  if (REPETE.TRILHAS.has(trilhaAtual)){
+  if (REPETE.tem(trilhaAtual)){
     REPETE.ultima = trilhaAtual; REPETE.src = som.src; REPETE.slide = atual; REPETE.acabou = false;
   } else REPETE.ultima = null;
 });
