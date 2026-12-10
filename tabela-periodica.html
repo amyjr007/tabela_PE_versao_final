@@ -5996,7 +5996,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v78.5';
+const VERSAO = 'v78.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -10433,7 +10433,7 @@ const FRASES_4D = [
 /* na "4A4": a maleabilidade, no lugar da ductilidade */
 const FRASES_4E = [
   { de:2.0, ate:2.8, txt:'Maleabilidade:' },
-  { de:5.0, ate:12.5, txt:'É a capacidade do metal de se deformar até formar lâminas ultrafinas, sem se quebrar' }
+  { de:5.0, ate:12.5, txt:'É a capacidade do metal de se deformar até formar lâminas ultrafinas, sem se quebrar.' }
 ];
 /* na "4A1", no lugar da propriedade 1 (que sai no começo dela) */
 const FRASES_4B = [ { de:4.0, ate:5.6, txt:'2. Os metais têm um brilho característico' } ];
@@ -11716,9 +11716,10 @@ const EV4 = {
     al.className = 'toque4 alerta4E';
     al.dataset.mont = 'aviso-ligue-a-maquina';
     al.textContent = 'Ligue a máquina';
-    /* no alto do quadro, acima da máquina (220, 50 na face de 440) */
-    al.style.left = C.cx + 'px';
-    al.style.top  = (C.cy + (50 - 220) * C.esc).toFixed(1) + 'px';
+    /* (v78.6) o lugar da montagem do professor: o centro em x 875, y 319 do
+       palco (a mesa deste slide coincide com o palco: escala 1, sem desvio) */
+    al.style.left = '875px';
+    al.style.top  = '319px';
     m.appendChild(al);
     this.alerta4E = al;
   },
