@@ -1306,6 +1306,11 @@ body.montagem .alerta4E{opacity:1!important;animation:none!important;pointer-eve
 .choque4 .lampejo{position:absolute;inset:0;pointer-events:none;opacity:0;
   background:radial-gradient(ellipse 70% 50% at var(--lx,50%) var(--ly,42%),
     rgba(198,238,255,.5) 0%, rgba(96,168,255,.22) 40%, rgba(30,60,140,0) 72%)}
+.circ5 .circ-txt{font-family:var(--display);font-weight:700;fill:#1A1206}
+.circ5 .circ-luz{opacity:0;transition:opacity .18s ease}
+.circ5 .circ-fil{transition:stroke .18s ease}
+.choque4.acesa .circ-luz{opacity:1}
+.choque4.acesa .circ-fil{stroke:#FFF8DC;filter:drop-shadow(0 0 3px #FFE38A)}
 .choque4.chocando .lampejo{animation:lampeja4 .16s steps(2,end) infinite}
 @keyframes lampeja4{0%{opacity:.25} 50%{opacity:1} 100%{opacity:.45}}
 .cubo4C.chocando{animation:balanca4 .34s linear infinite}
@@ -5962,7 +5967,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v76.9';
+const VERSAO = 'v77.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -12003,7 +12008,10 @@ const EV4 = {
   /* o estado do choque do grafite (o mesmo formato do E4 dos metais) */
   E5:{ bx:220, by:330, pega:null, raf:0, quadros:0, fagulhas:[] },
   sujaAm2:false, digAm2:null, propAm2:null, cuboAm2:null, alertaAm2:null, curtoGr:false,
-  chGr(){ return { cb:this.cuboAm2, E:this.E5, curto:() => this.curtoGrafite() }; },
+  /* (v77.0) o grafite fecha o circuito quando, deitado, passa por cima das
+     duas pontas (o grafite vai de bx − 75 a bx + 76, na altura by − 2) */
+  chGr(){ return { cb:this.cuboAm2, E:this.E5, curto:() => this.curtoGrafite(), lampada:true,
+                   encosta:E => E.bx - 75 < GR_X1 - 6 && E.bx + 76 > GR_X2 + 6 && Math.abs(E.by - 2 - GR_Y) < 13 }; },
   /* em21: na "4B2.1" (tudo parado no fim da "4B2", e o choque vivo) */
   cenaAm2(m, t, acabou, em21){
     const X = this.AM2;
@@ -12062,7 +12070,7 @@ const EV4 = {
     cb.style.setProperty('--esc', X.esc);
     cb.innerHTML = '<div class="gira4">' +
       '<div class="face4C frente">' + lapisSVG() + '</div>' +
-      '<div class="face4C lado"><div class="choque4">' + fio4SVG('el5') +
+      '<div class="face4C lado"><div class="choque4">' + circuitoGrSVG() +
         '<span class="lampejo"></span><div class="barra4">' + barraGrafiteSVG() + '</div></div></div></div>';
     m.appendChild(cb);
     this.cuboAm2 = cb;
@@ -12070,10 +12078,10 @@ const EV4 = {
     const al = document.createElement('div');
     al.className = 'toque4 alertaAm2';
     al.dataset.mont = 'aviso-toque-o-grafite-no-fio';
-    al.textContent = 'Toque o grafite no fio';
-    /* logo acima do cobre nu, como o aviso da "4A2" */
-    al.style.left = (X.cx + ((NU4_X1 + NU4_X2) / 2 - 220) * X.esc).toFixed(1) + 'px';
-    al.style.top  = (X.cy + (FIO4_Y - 40 - 220) * X.esc).toFixed(1) + 'px';
+    al.textContent = 'Encoste o grafite nas duas pontas do fio';
+    /* (v77.0) logo acima do vão entre as duas pontas desencapadas */
+    al.style.left = (X.cx + ((GR_X1 + GR_X2) / 2 - 220) * X.esc).toFixed(1) + 'px';
+    al.style.top  = (X.cy + (GR_Y - 40 - 220) * X.esc).toFixed(1) + 'px';
     m.appendChild(al);
     this.alertaAm2 = al;
   },
@@ -12685,11 +12693,19 @@ const EV4 = {
     if (ch.E.raf) return;
     const E = ch.E, cb = ch.cb, cx = cb.querySelector('.choque4');
     const barra = cx.querySelector('.barra4'), gArco = cx.querySelector('.arco'), gFag = cx.querySelector('.fagulhas');
-    const encosta = () => E.bx + BARRA4_W/2 > NU4_X1 && E.bx - BARRA4_W/2 < NU4_X2 &&
+    const encosta = ch.encosta ? () => ch.encosta(E) : () => E.bx + BARRA4_W/2 > NU4_X1 && E.bx - BARRA4_W/2 < NU4_X2 &&
                           E.by - BARRA4_H/2 < FIO4_Y + 14 && E.by + BARRA4_H/2 > FIO4_Y - 14;
     const passo = () => {
       E.quadros++;
       const toca = encosta();
+      /* (v77.0) o circuito do grafite: a lâmpada acende, sem estalo nem faísca
+         (é uma pilha de 1,5 V) */
+      if (ch.lampada){
+        cx.classList.toggle('acesa', toca);
+        if (toca) ch.curto();
+        E.raf = requestAnimationFrame(passo);
+        return;
+      }
       this.estala(E, toca);
       cx.classList.toggle('chocando', toca);
       barra.classList.toggle('viva', toca);
@@ -12740,7 +12756,7 @@ const EV4 = {
     if (!ch.cb) return;
     ch.cb.classList.remove('chocando');
     const cx = ch.cb.querySelector('.choque4');
-    cx.classList.remove('chocando', 'pegando');
+    cx.classList.remove('chocando', 'pegando', 'acesa');
     cx.querySelector('.barra4').classList.remove('viva');
     cx.querySelector('.arco').innerHTML = '';
     cx.querySelector('.fagulhas').innerHTML = '';
@@ -14610,6 +14626,80 @@ function barra4SVG(){
     '<path d="M102,27 Q112,26.6 116,20.5 Q120,16 128,16 L132,16 L132,44.6 L128,44.6 Q120,44.6 116,38.5 Q112,31.8 102,31.4 Z" fill="url(#b4-aco)"/>' +
     dentes +
     '<path d="M118,20 Q122,17.2 128,17.2" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>' +
+  '</svg>';
+}
+/* (v77.0) O CIRCUITO DO GRAFITE (a "4B2"): o teste de condutividade da aula
+   de laboratório, no lugar do cabo com o cobre nu da "4A2". Uma pilha de
+   1,5 V (à esquerda, em pé), uma lâmpada de lanterna no soquete (no alto),
+   os fios — o vermelho do + ao soquete, os pretos do − e do soquete até às
+   duas PONTAS DESENCAPADAS, frente a frente, com um vão entre elas. O
+   grafite deitado sobre as duas fecha o circuito, e a lâmpada acende
+   (EV4.chGr: encostaGr). Numa mesa de corte de laboratório, quadriculada. */
+const GR_Y = 232, GR_X1 = 175, GR_X2 = 265;
+function circuitoGrSVG(){
+  const fio = (d, cor, luz) =>
+    '<path d="' + d + '" stroke="#07080C" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55" transform="translate(1.5 3)"/>' +
+    '<path d="' + d + '" stroke="' + cor + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + d + '" stroke="' + luz + '" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55" transform="translate(-.6 -1.6)"/>';
+  /* a ponta desencapada: cinco pernas de cobre, abertas na ponta, e a boca da capa */
+  const ponta = (xa, xb) => {
+    const d = xb > xa ? 1 : -1;
+    let p = '';
+    for (let i = 0; i < 5; i++){
+      const y0 = GR_Y - 4 + i * 2, y1 = GR_Y - 6 + i * 3;
+      p += '<path d="M' + xa + ',' + y0 + ' L' + (xb - d * 10) + ',' + y0 + ' L' + xb + ',' + y1 + '" stroke="url(#gr5-cobre)" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
+    }
+    return p + '<ellipse cx="' + xa + '" cy="' + GR_Y + '" rx="2.4" ry="4.6" fill="#05060A"/>';
+  };
+  return '<svg class="eletro4 circ5" viewBox="0 0 440 440" aria-hidden="true">' +
+    '<defs>' +
+      '<pattern id="gr5-grade" width="20" height="20" patternUnits="userSpaceOnUse">' +
+        '<path d="M20,0 L0,0 0,20" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1"/></pattern>' +
+      '<linearGradient id="gr5-pilha" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#14161B"/><stop offset=".3" stop-color="#4C525C"/>' +
+        '<stop offset=".45" stop-color="#2A2E35"/><stop offset="1" stop-color="#0E1014"/></linearGradient>' +
+      '<linearGradient id="gr5-ouro" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#6E4A12"/><stop offset=".3" stop-color="#E8B54A"/>' +
+        '<stop offset=".5" stop-color="#9C6E1E"/><stop offset="1" stop-color="#4A300A"/></linearGradient>' +
+      '<linearGradient id="gr5-prata" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#5E6670"/><stop offset=".35" stop-color="#EEF1F4"/>' +
+        '<stop offset=".6" stop-color="#9AA3AD"/><stop offset="1" stop-color="#4A525B"/></linearGradient>' +
+      '<linearGradient id="gr5-cobre" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#B8622C"/><stop offset=".5" stop-color="#FFD2A6"/><stop offset="1" stop-color="#C8682C"/></linearGradient>' +
+      '<radialGradient id="gr5-vidro" cx=".38" cy=".32" r=".75">' +
+        '<stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".55" stop-color="#C9D6E6" stop-opacity=".08"/>' +
+        '<stop offset="1" stop-color="#C9D6E6" stop-opacity=".18"/></radialGradient>' +
+      '<radialGradient id="gr5-luz" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset=".25" stop-color="#FFD966" stop-opacity=".55"/>' +
+        '<stop offset="1" stop-color="#FFB830" stop-opacity="0"/></radialGradient>' +
+    '</defs>' +
+    /* a mesa de corte, quadriculada */
+    '<rect x="18" y="34" width="404" height="380" rx="18" fill="#22202F" stroke="#3A3650" stroke-width="1.5"/>' +
+    '<rect x="18" y="34" width="404" height="380" rx="18" fill="url(#gr5-grade)"/>' +
+    /* a luz da lâmpada (acesa, por trás de tudo) */
+    '<circle class="circ-luz" cx="220" cy="80" r="120" fill="url(#gr5-luz)"/>' +
+    /* os fios: o vermelho do + ao soquete; os pretos até às pontas */
+    fio('M78,112 C78,40 186,58 205,139', '#B8322A', '#FF8A78') +
+    fio('M78,266 C78,312 96,' + GR_Y + ' 128,' + GR_Y, '#1E2230', '#6A7390') +
+    fio('M235,139 C300,128 372,' + GR_Y + ' 312,' + GR_Y, '#1E2230', '#6A7390') +
+    ponta(128, GR_X1) + ponta(312, GR_X2) +
+    /* a pilha, em pé: o + em cima */
+    '<rect x="71" y="108" width="14" height="12" rx="3" fill="url(#gr5-prata)"/>' +
+    '<rect x="60" y="118" width="36" height="148" rx="7" fill="url(#gr5-pilha)"/>' +
+    '<rect x="60" y="118" width="36" height="46" rx="7" fill="url(#gr5-ouro)"/>' +
+    '<rect x="60" y="158" width="36" height="6" fill="url(#gr5-ouro)"/>' +
+    '<rect x="60" y="258" width="36" height="9" rx="3" fill="url(#gr5-prata)"/>' +
+    '<text x="78" y="148" text-anchor="middle" class="circ-txt" font-size="20">+</text>' +
+    '<text x="78" y="214" text-anchor="middle" class="circ-txt" font-size="12" transform="rotate(-90 78 214)">1,5 V</text>' +
+    /* a lâmpada: o vidro, o filamento, a rosca e o soquete com os dois bornes */
+    '<path d="M206,112 C206,104 188,98 188,78 A32,32 0 1 1 252,78 C252,98 234,104 234,112 Z" fill="url(#gr5-vidro)" stroke="#E6EEF8" stroke-opacity=".45" stroke-width="1.4"/>' +
+    '<path d="M213,112 L213,82 M227,112 L227,82" stroke="#8C949E" stroke-width="1.2" fill="none"/>' +
+    '<path class="circ-fil" d="M213,82 l1.75,-5 l1.75,5 l1.75,-5 l1.75,5 l1.75,-5 l1.75,5 l1.75,-5 l1.75,5" stroke="#6E5A48" stroke-width="1.6" fill="none" stroke-linejoin="round"/>' +
+    '<rect x="205" y="111" width="30" height="20" rx="2" fill="url(#gr5-prata)"/>' +
+    '<path d="M205,116 L235,114 M205,121 L235,119 M205,126 L235,124" stroke="#3C434B" stroke-width="1.2"/>' +
+    '<rect x="194" y="130" width="52" height="16" rx="4" fill="#2C2A36" stroke="#45425A" stroke-width="1"/>' +
+    '<circle cx="205" cy="139" r="4.2" fill="url(#gr5-prata)"/><circle cx="235" cy="139" r="4.2" fill="url(#gr5-prata)"/>' +
+    '<g class="arco"></g><g class="fagulhas"></g>' +
   '</svg>';
 }
 /* o GRAFITE (a "4B2"): (v76.9) um grafite de lapiseira — o cilindro fino e
