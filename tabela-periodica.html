@@ -5967,7 +5967,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.0';
+const VERSAO = 'v77.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -31574,7 +31574,15 @@ const REPETE = {
     '1.2'(){},
     '1.jogo'(){ viraJogo(false); },
     '2'(){ REPETE.desfazToque2(); },
-    '2.3'(){ REPETE.desfazToque2(); }
+    '2.3'(){ REPETE.desfazToque2(); },
+    /* (v77.1) a "4B3" (quebradiços): o Saquei sai, o fósforo volta inteiro, e
+       a narração toca do começo, com a cena (o cubo do lápis, o giro, e só
+       então o fósforo apanha outra vez) */
+    '4B3'(){
+      FRAG4.zera();
+      if (EV4.verdeAm3){ EV4.verdeAm3 = false; EV4.saquei4(false); }
+      EV4.acabouAm3 = false;
+    }
   },
   VOZ: new Set(['2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
   /* (v76.4) a narração é de um tópico do 4 em diante? (o número antes do
