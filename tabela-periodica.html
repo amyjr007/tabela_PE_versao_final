@@ -4330,6 +4330,9 @@ body.montagem .foto5{opacity:1;pointer-events:auto}
 .quiz3.q4 .q3-msg.audio{color:#F3F0FB;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .dica-quiz{position:absolute;z-index:14;transform:translate(-50%,-50%)}
 #stage:not(.em-quiz) > .dica-quiz{display:none}
+/* (v75.7) com o botão da dica à vista, o ↺ da narração sai: o rótulo
+   "ouvir de novo" ficava por trás dele */
+#stage.em-quiz:has(> .dica-quiz) #repete{display:none}
 .dica-quiz button{width:100%;height:100%;border-radius:50%;padding:0;cursor:default;display:grid;place-items:center;
   background:rgba(255,255,255,.92);border:1px solid var(--ouro-dim);color:var(--ouro);
   box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .25s var(--e-salto), box-shadow .25s}
@@ -5916,7 +5919,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v75.6';
+const VERSAO = 'v75.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
