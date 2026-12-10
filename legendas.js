@@ -704,31 +704,41 @@ var LEGENDAS = {
     [0,5.76,"O chumbo agora, ele tá no sexto período, no grupo 14."],
     [5.76,6.54,"Pegou?"]
   ],
-  "audio_tabela_3.3": [
-    [0,1.6,"Tá, vamos ver se você entendeu."],
-    [1.6,5.48,"Toque no elemento que tá no quarto período, grupo 8."]
+  "audio_tabela_3.3_A": [
+    [0,1.84,"Tá, vamos ver se você entendeu."],
+    [2.4,5.92,"Toque no elemento que tá no quarto período, grupo 8."]
   ],
-  "audio_tabela_3.4": [
-    [0,4.84,"Agora toque no elemento que tá no terceiro período, grupo 17."]
+  "audio_tabela_3.3_B": [
+    [0,1.76,"Tá, vamos ver se você entendeu."],
+    [2.32,5.68,"Toque no elemento que tá no quinto período, grupo 11."]
   ],
-  "audio_tabela_3.5": [
-    [0,5.1,"Mais um. Toque no elemento que tá no sétimo período, grupo 2."]
+  "audio_tabela_3.4_A": [
+    [0,4.48,"Agora toque no elemento que tá no terceiro período, grupo 17."]
   ],
-  "audio_tabela_3.6": [
-    [0,4,"Muito bem, agora vamos fazer assim: eu te dou o elemento e"],
-    [4,8,"você seleciona o período e a família dele na tela, tá bom?"],
-    [8,10.53,"Vai ser rapidinho, lá vai o primeiro."]
+  "audio_tabela_3.4_B": [
+    [0,4.08,"Agora toque no elemento que tá no segundo período, grupo 15."]
   ],
-  "audio_tabela_3.7": [
-    [0,1.64,"Certo, agora vai ser assim."],
-    [1.64,5.82,"Eu te dou um elemento, você vai clicar nele na tabela e depois vai"],
-    [5.82,10.32,"clicar nos números correspondentes ao período e à família dele, tá bom?"],
-    [10.32,11.9,"Vamos começar."]
+  "audio_tabela_3.5_A": [
+    [0,4.4,"Mais um. Toque no elemento que tá no sétimo período, grupo 2."]
   ],
-  "audio_tabela_3.7B": [
-    [0,2.9,"Tá, sobre a localização de um elemento é isso."],
-    [2.9,6.29,"Você pode refazer o quiz com questões novas ou clicar"],
-    [6.29,9.24,"em Continuar pra ir direto pro próximo tópico."]
+  "audio_tabela_3.5_B": [
+    [0,4.32,"Mais um. Toque no elemento que tá no sexto período, grupo 10."]
+  ],
+  "audio_tabela_3.6_v2": [
+    [0,3.68,"Muito bem, agora vamos fazer assim: eu te dou o elemento e"],
+    [3.68,6.88,"você seleciona o período e a família dele na tela, tá bom?"],
+    [7.28,9.36,"Vai ser rapidinho, lá vai o primeiro."]
+  ],
+  "audio_tabela_3.7_v2": [
+    [0,1.84,"Certo, agora vai ser assim."],
+    [2.24,6.16,"Eu te dou um elemento, você vai clicar nele na tabela e depois"],
+    [6.2,10.64,"vai clicar nos números correspondentes ao período e à família dele, tá bom?"],
+    [10.72,11.6,"Vamos começar."]
+  ],
+  "audio_tabela_3.7B_v2": [
+    [0,3.12,"Tá, sobre a localização de um elemento é isso."],
+    [3.24,5.68,"Você pode refazer o quiz com questões novas"],
+    [5.76,9.2,"ou clicar em Continuar pra ir direto pro próximo tópico."]
   ],
   "audio_tabela_3": [
     [0,2.72,"Agora, a gente vai aprender a dar a localização"],

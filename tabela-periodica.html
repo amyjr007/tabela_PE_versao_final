@@ -5916,7 +5916,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v75.5';
+const VERSAO = 'v75.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7171,11 +7171,13 @@ const TRILHAS = {
   '3':    'Audios/audio_tabela_3.mp3',     /* o slide 4: as coordenadas */
   '3.1':  'Audios/audio_tabela_3.1.mp3',   /* depois do Entendi: o Mn */
   '3.2':  'Audios/audio_tabela_3.2.mp3',   /* o Pb */
-  '3.3':  'Audios/audio_tabela_3.3.mp3',   /* questão 01: o 4.º período, grupo 8 */
-  '3.4':  'Audios/audio_tabela_3.4.mp3',   /* questão 02: o 3.º período, grupo 17 */
-  '3.5':  'Audios/audio_tabela_3.5.mp3',   /* questão 03: o 7.º período, grupo 2 */
-  '3.6':  'Audios/audio_tabela_3.6.mp3',   /* questão 04: o carrossel */
-  '3.7':  'Audios/audio_tabela_3.7.mp3',   /* as questões 08 a 10: tocar no período e na família */
+  /* (v75.6) as questões 01 a 03 têm duas versões, A e B (voz 2): o
+     arquivo de cada uma é posto por versaoQ4 */
+  '3.3':  'Audios/audio_tabela_3.3_A.mp3', /* questão 01 */
+  '3.4':  'Audios/audio_tabela_3.4_A.mp3', /* questão 02 */
+  '3.5':  'Audios/audio_tabela_3.5_A.mp3', /* questão 03 */
+  '3.6':  'Audios/audio_tabela_3.6_v2.mp3',   /* questão 04: o carrossel (voz 2) */
+  '3.7':  'Audios/audio_tabela_3.7_v2.mp3',   /* as questões 08 a 10: tocar no período e na família */
   '4':    'Audios/audio_tabela_4.mp3',     /* o slide 5: os tipos — as três classes */
   '4A':   'Audios/audio_tabela_4A.mp3',    /* escolhidos os metais */
   '4Ax':   'Audios/Audio_tabela_4Ax.mp3',    /* depois do toque no mercúrio: o termômetro e o garimpo */
@@ -7827,7 +7829,7 @@ const LEGENDA = {
     [/^audio_tabela_1$/, /instrumento de|consulta e não foi feita/],
     [/^audio_tabela_2$/, /Critério 1|organizados em linhas|^em ordem crescente/],
     [/^audio_tabela_2\.3$/, /Critério 2/],
-    [/^audio_tabela_3\.[345]$/, /Toque no elemento/]
+    [/^audio_tabela_3\.[345](_[AB])?$/, /Toque no elemento/]
   ],
   naTela(chave, txt){ return this.NA_TELA.some(([a, f]) => a.test(chave) && f.test(txt)); },
   texto: '',
@@ -19649,14 +19651,41 @@ let EIXOS_Q8 = [12, 30, 53];
    resposta nas questões 01 a 03 (o Fe, o Cl e o Ra). A cada abertura do
    quiz — ao abrir o app e em cada Refazer — sai um sorteio novo. */
 function sorteiaQ4(){
-  const fora = new Set([26, 17, 88]);
+  /* (fora as respostas das duas versões das questões 01 a 03) */
+  const fora = new Set([26, 17, 88, 47, 7, 78, 34, 15]);
   const pool = [];
   for (let z = 1; z <= 118; z++) if (naMesa(z) && !fora.has(z)) pool.push(z);
-  const quatro = embaralha(pool).slice(0, CARROSSEL_Q4.length);
+  /* (v75.6) a questão 04 é fixa, com a dica narrada: o Se (versão A) ou o
+     P (versão B); as 05 a 07 seguem sorteadas */
+  const quatro = [QUIZ4.versao === 'B' ? 15 : 34, ...embaralha(pool).slice(0, CARROSSEL_Q4.length - 1)];
   CARROSSEL_Q4.forEach((q, i) => { q.z = quatro[i]; });
   /* as do Quiz 3 (08 a 10): nunca da família 1 (o H e os alcalinos), a
      pedido do professor */
   EIXOS_Q8 = embaralha(pool.filter(z => !quatro.includes(z) && posDe(z).col !== 1)).slice(0, 3);
+}
+/* (v75.6) AS DUAS VERSÕES FIXAS DAS QUESTÕES 01 A 03 (o Quiz 1): cada uma
+   com a pergunta narrada (voz 2), digitada no relógio da fala, e a dica
+   narrada do erro (Audios/quiz3_erro_<nº><versão>.mp3). A primeira vez
+   sai uma ao acaso; o Refazer traz a outra. */
+const VERSOES_Q4 = {
+  A:[ { z:26, txt:'Toque no elemento que tá no 4º período, grupo', fim:' 8', digita:{ de:2.4, ate:5.1, num:5.28 } },
+      { z:17, txt:'Toque no elemento que tá no terceiro período, grupo', fim:' 17.', digita:{ de:0.48, ate:3.3, num:3.44 } },
+      { z:88, txt:'Toque no elemento que tá no sétimo período, grupo', fim:' 2.', digita:{ de:0.96, ate:3.6, num:3.76 } } ],
+  B:[ { z:47, txt:'Toque no elemento que tá no 5º período, grupo', fim:' 11', digita:{ de:2.32, ate:4.9, num:5.04 } },
+      { z:7,  txt:'Toque no elemento que tá no segundo período, grupo', fim:' 15.', digita:{ de:0.48, ate:3.2, num:3.36 } },
+      { z:78, txt:'Toque no elemento que tá no sexto período, grupo', fim:' 10.', digita:{ de:0.96, ate:3.55, num:3.68 } } ]
+};
+function versaoQ4(v){
+  QUIZ4.versao = v;
+  VERSOES_Q4[v].forEach((q, i) => {
+    const it = QUIZ4.itens[i];
+    Object.assign(it, q);
+    TRILHAS[it.id] = 'Audios/audio_tabela_' + it.id + '_' + v + '.mp3';
+    it.audioErro = 'Audios/quiz3_erro_' + (i + 1) + v + '.mp3';
+    /* (a Prata e a Platina: femininas) */
+    const art = ['Prata', 'Platina'].includes(NOMES[q.z-1]) ? 'a' : 'o';
+    it.certo = 'O correto é o ' + q.z + ', ' + art + ' ' + NOMES[q.z-1] + ' (' + SIMBOLOS[q.z-1] + ').';
+  });
 }
 const QUIZ4 = {
   trilhas:['3.3', '3.4', '3.5', '3.6', '3.7'],
@@ -19732,6 +19761,7 @@ const QUIZ4 = {
   /* a pergunta i: a da "3.3" entra no relógio (digitada); as outras, já */
   poe(i){
     this.passo = i; this.tropecos = 0; this.aceita = false; this.sub = 0;
+    DICA.tira();
     const it = this.itens[i];
     /* mudada a parte, o título transforma-se: "Quiz 1" → "Quiz 2" → "Quiz 3" */
     const tit = this.sl().querySelector('.tira .title'), nome = this.nomeDaParte(it.id);
@@ -19842,7 +19872,7 @@ const QUIZ4 = {
     if (z !== it.z){
       const alvo = this.carta(it.z);
       this.erra(c, 'Ache a linha ' + alvo.dataset.periodo + ' e siga pela coluna ' + alvo.dataset.grupo +
-                   ':<br>o elemento está no cruzamento das duas.');
+                   ':<br>o elemento está no cruzamento das duas.', it);
       /* passado o tremor e o som do erro, a linha e a coluna do errado se
          apagam: a tabela volta ao que era, para tentar de novo */
       const g = this.g, passo = this.passo;
@@ -19851,7 +19881,7 @@ const QUIZ4 = {
       }, 1100);
       return;
     }
-    this.acerta(c, 'É o ' + NOMES[z-1] + ' (' + SIMBOLOS[z-1] + ').', false, () => this.seguinte());
+    this.acerta(c, 'É ' + (['Prata', 'Platina'].includes(NOMES[z-1]) ? 'a ' : 'o ') + NOMES[z-1] + ' (' + SIMBOLOS[z-1] + ').', false, () => this.seguinte());
   },
   /* a pergunta seguinte: a narração dela, e o quadro com ela */
   seguinte(){
@@ -19862,13 +19892,22 @@ const QUIZ4 = {
   },
   /* O ERRO: balança em vermelho, a tela treme, error; a dica debaixo da
      pergunta; no segundo erro da mesma pergunta, a resposta pulsa */
-  erra(el, dica){
+  erra(el, dica, falada){
     this.erros++; this.tropecos++;
     el.classList.remove('errada3'); void el.offsetWidth; el.classList.add('errada3');
     clearTimeout(el._erroT);
     el._erroT = setTimeout(() => el.classList.remove('errada3'), 700);
     const msg = this.msg();
-    if (msg){ msg.innerHTML = dica; msg.className = 'q3-msg dica'; }
+    /* (v75.6) com a dica narrada (questões 01 a 03): nada de texto
+       vermelho — o botão do áudio no lugar do play; do 2º erro em diante,
+       a resposta escrita */
+    if (falada && falada.audioErro){
+      DICA.cala();
+      if (msg){ msg.innerHTML = this.tropecos >= 2 ? falada.certo : ''; msg.className = 'q3-msg audio'; }
+      const passo0 = this.passo;
+      DICA.mostra(this.tropecos === 1, () => this.ativo && !this.travado && this.passo === passo0);
+      if (this.tropecos === 1) DICA.url = falada.audioErro;
+    } else if (msg){ msg.innerHTML = dica; msg.className = 'q3-msg dica'; }
     if (this.tropecos >= 2){
       const it = this.itens[this.passo];
       const z = it.carrossel ? CARROSSEL_Q4[this.sub].z : it.z;
@@ -19879,13 +19918,16 @@ const QUIZ4 = {
     /* a voz de ânimo, só se a mesma pergunta ainda estiver por responder
        (acertada logo a seguir, ela tocaria por cima da festa) */
     if (this.tropecos === 1) e.then(() => {
-      if (g === this.g && this.ativo && !this.travado && this.passo === passo && this.sub === sub) tocaEfeito(vozDoErro());
+      if (g === this.g && this.ativo && !this.travado && this.passo === passo && this.sub === sub){
+        if (falada && falada.audioErro) DICA.toca(falada.audioErro); else tocaEfeito(vozDoErro());
+      }
     });
   },
   /* O ACERTO: o card cresce, à frente, e acende; confetes, fanfarra,
      aplausos e a voz; e depois, o que vem a seguir */
   async acerta(c, frase, ultima, depois){
     this.travado = true; this.aceita = false;
+    DICA.tira();
     const g = this.g;
     this.mesa().querySelectorAll('.pista3').forEach(x => x.classList.remove('pista3'));
     c.classList.add('certa3');
@@ -20076,15 +20118,34 @@ const QUIZ4 = {
          segundo erro o elemento pisca na tabela; a partir do terceiro, a
          linha e a coluna dele acendem */
       const okP = p === +c.dataset.periodo, okG = g === +c.dataset.grupo;
-      let dica = !okP && !okG ? 'Ache o ' + sym + ' na tabela. O período é o nº da linha dele (à esquerda); o grupo, o da coluna (em cima).'
+      const gg = this.g, sub = this.sub, msg = this.msg();
+      /* (v75.6) a questão 04: a dica narrada no 1º erro (o botão do áudio no
+         lugar do play, sem texto); do 2º em diante, a resposta escrita, o
+         elemento a piscar e a linha e a coluna dele acesas */
+      if (sub === 0){
+        DICA.cala();
+        if (msg){
+          msg.innerHTML = this.tropecos >= 2 ? 'O correto é o ' + c.dataset.periodo + 'º período, grupo ' + c.dataset.grupo + '.' : '';
+          msg.className = 'rd-msg audio';
+        }
+        DICA.mostra(this.tropecos === 1, () => this.ativo && !this.travado && this.g === gg && this.sub === sub && !!this.roda);
+        if (this.tropecos === 1) DICA.url = 'Audios/quiz3_erro_4' + (this.versao || 'A') + '.mp3';
+        if (this.tropecos >= 2){ c.classList.add('pista3'); EV3.poeCruz(this.mesa(), c, true, true); }
+        tremeVermelho();
+        const e1 = tocaEfeito('error');
+        if (this.tropecos === 1) e1.then(() => {
+          if (gg === this.g && this.ativo && !this.travado && this.sub === sub) DICA.toca(DICA.url);
+        });
+        return;
+      }
+      let dica =!okP && !okG ? 'Ache o ' + sym + ' na tabela. O período é o nº da linha dele (à esquerda); o grupo, o da coluna (em cima).'
                : !okP ? 'O grupo está certo. Confira o período: o nº da linha do ' + sym + ', à esquerda.'
                       : 'O período está certo. Confira o grupo: o nº da coluna do ' + sym + ', em cima.';
       if (this.tropecos >= 2){ c.classList.add('pista3'); dica += ' Olhe: ele está piscando na tabela.'; }
       if (this.tropecos >= 3) EV3.poeCruz(this.mesa(), c, true, true);
-      const msg = this.msg();
       if (msg){ msg.textContent = dica; msg.className = 'rd-msg dica'; }
       tremeVermelho();
-      const gg = this.g, sub = this.sub, e = tocaEfeito('error');
+      const e = tocaEfeito('error');
       if (this.tropecos === 1) e.then(() => {
         if (gg === this.g && this.ativo && !this.travado && this.sub === sub) tocaEfeito(vozDoErro());
       });
@@ -20131,7 +20192,7 @@ const QUIZ4 = {
        9 s     e toca-o: só aqui o acerto — o Ti cresce de certo, os
                confetes e o "right"
        10 s    a tabela toda volta ao normal (a mão sai, o play volta) */
-  k37:0, ex37:{ z:22, ficha:2.5, verde:4.0, periodo:6.0, grupo:7.0, confirma:8.5, clica:9.0, normal:10.0 },
+  k37:0, ex37:{ z:22, ficha:3.0, verde:4.4, periodo:6.4, grupo:7.4, confirma:8.9, clica:9.4, normal:10.7 },
   demo37(t){
     const e = this.ex37, m = this.mesa(), c = this.carta(e.z);
     if (!m || !c) return;
@@ -20381,14 +20442,15 @@ const QUIZ4 = {
     cartaoDoResultado(Math.round(Math.max(0, n - e) / n * 100) / 10,
       n + ' questões · <em class="erro">' + e + '</em> ' + (e === 1 ? 'erro' : 'erros'),
       /* depois do "statistics", a fala do fim (3.7B); o Refazer volta ao Quiz 1 */
-      this.sl(), () => { this.fecha(); tocaTrilha('3.3'); }, () => { this.fecha(); go(4); },
-      'Audios/audio_tabela_3.7B.mp3');
+      this.sl(), () => { this.fecha(); versaoQ4(this.versao === 'A' ? 'B' : 'A'); tocaTrilha('3.3'); }, () => { this.fecha(); go(4); },
+      'Audios/audio_tabela_3.7B_v2.mp3');
   },
   fecha(){
     const sl = this.sl();
     if (!sl) return;
     this.limpa37();
     if (BOTAO_VERDE.txt === 'Confirmar') botaoVerde(null);
+    DICA.tira();
     if (this.ativo) stage.classList.remove('em-quiz');
     this.g++;
     this.ativo = false; this.passo = -1; this.aceita = false; this.travado = false; this.sub = 0;
@@ -20414,6 +20476,8 @@ const QUIZ4 = {
     }
   }
 };
+/* a primeira versão das questões 01 a 03, ao acaso */
+versaoQ4(Math.random() < .5 ? 'A' : 'B');
 
 /* ============================================================
    O QUIZ DO SLIDE 3 — as cinco perguntas do slide 2 do app do professor
@@ -20529,6 +20593,108 @@ function perguntasDoCriterio(versao){
   return perg;
 }
 
+/* (v75.5–75.6) A DICA NARRADA DOS QUIZZES: o botão do áudio no lugar do
+   play — as barras no ritmo da fala e "dica"; acabada, o ↺ e "ouvir de
+   novo" (tocado, repete, se o dono ainda deixar). Usada no quiz do tópico 2
+   (QUIZ3) e no Quiz 1 do tópico 3 (QUIZ4). */
+const DICA = {
+  feedback:null, url:null, pode:null,
+  cala(){ if (this.feedback){ this.feedback.pause(); this.feedback.dispatchEvent(new Event('ended')); this.feedback = null; } },
+  mostra(falando, pode){
+    this.pode = pode;
+    let d = stage.querySelector(':scope > .dica-quiz');
+    if (!d){
+      d = document.createElement('div');
+      d.className = 'dica-quiz';
+      d.innerHTML = '<span class="rotulo"></span><button type="button">'
+        + '<span class="barras"><i></i><i></i><i></i><i></i></span>'
+        + '<svg class="volta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>';
+      d.querySelector('button').addEventListener('click', e => {
+        e.stopPropagation();
+        if (d.classList.contains('repete') && this.url && (!this.pode || this.pode())) this.toca(this.url);
+      });
+      stage.appendChild(d);
+    }
+    /* o lugar e o tamanho do play (escondido no quiz): mede-se mostrando-o
+       por um instante, sem pintar */
+    somBtn.style.setProperty('display', 'grid', 'important');
+    const rs = somBtn.getBoundingClientRect(), rp = stage.getBoundingClientRect();
+    const lado = somBtn.offsetWidth;
+    somBtn.style.removeProperty('display');
+    const k = rp.width / stage.offsetWidth || 1;
+    if (rs.width){
+      d.style.left = ((rs.left + rs.width / 2 - rp.left) / k) + 'px';
+      d.style.top  = ((rs.top + rs.height / 2 - rp.top) / k) + 'px';
+      d.style.width = d.style.height = lado + 'px';
+    }
+    this.estado(falando);
+    return d;
+  },
+  estado(falando){
+    const d = stage.querySelector(':scope > .dica-quiz');
+    if (!d) return;
+    d.classList.toggle('repete', !falando);
+    d.querySelector('.rotulo').textContent = falando ? 'dica' : 'ouvir de novo';
+    d.querySelector('button').setAttribute('aria-label', falando ? 'Dica' : 'Ouvir a dica de novo');
+    if (!falando) d.querySelectorAll('.barras i').forEach(i => i.style.removeProperty('--v'));
+  },
+  tira(){ this.cala(); this.url = null; this.pode = null; const d = stage.querySelector(':scope > .dica-quiz'); if (d) d.remove(); },
+  /* o ritmo da fala: o volume de cada pedacinho de 40 ms do áudio,
+     medido uma vez por arquivo (sem ele, as barras dançam ao acaso) */
+  envelopes:{},
+  envelope(url){
+    if (!this.envelopes[url]) this.envelopes[url] = fetch(encodeURI(url))
+      .then(r => r.arrayBuffer())
+      .then(buf => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100).decodeAudioData(buf))
+      .then(ab => {
+        const d = ab.getChannelData(0), passo = Math.round(ab.sampleRate * .04), env = [];
+        for (let i = 0; i < d.length; i += passo){
+          let q = 0; const f = Math.min(d.length, i + passo);
+          for (let j = i; j < f; j++) q += d[j] * d[j];
+          env.push(Math.sqrt(q / (f - i)));
+        }
+        const max = Math.max(...env) || 1;
+        return env.map(v => v / max);
+      })
+      .catch(() => null);
+    return this.envelopes[url];
+  },
+  toca(url){
+    this.url = url;
+    this.cala();
+    const a = new Audio(encodeURI(url));
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    this.feedback = a;
+    const botao = () => stage.querySelector(':scope > .dica-quiz');
+    this.estado(true);
+    let env = null, raf = 0;
+    this.envelope(url).then(e => { env = e; });
+    const PESO = [.75, 1, .9, .6];
+    const anda = () => {
+      const b = botao();
+      if (b && this.feedback === a){
+        const k = Math.floor(a.currentTime / .04);
+        const nivel = env ? (env[k] || 0) : (a.paused ? 0 : .35 + .35 * Math.random());
+        b.querySelectorAll('.barras i').forEach((i, n) => {
+          const v = Math.min(1, .18 + nivel * PESO[n] * (.75 + .5 * Math.random()));
+          i.style.setProperty('--v', v.toFixed(2));
+        });
+      }
+      if (this.feedback === a) raf = requestAnimationFrame(anda);
+    };
+    raf = requestAnimationFrame(anda);
+    const fim = () => {
+      EFEITOS.delete(a); cancelAnimationFrame(raf);
+      if (this.feedback === a) this.feedback = null;
+      if (this.feedback === null) this.estado(false);
+    };
+    a.addEventListener('ended', fim);
+    a.addEventListener('error', fim);
+    a.play().catch(fim);
+  }
+};
+
 const QUIZ3 = {
   aberto:false, passo:0, itens:[], acertos:0, travado:false, g:0,
   /* a caixa em cena: a que ainda não está a sair */
@@ -20640,7 +20806,7 @@ const QUIZ3 = {
   apresenta(g){
     if (g !== this.g) return;
     const p = this.itens[this.passo];
-    this.tropecos = 0; this.dicaUrl = null;
+    this.tropecos = 0; DICA.url = null;
     /* a tabela gira só na TROCA: a primeira questão não substitui ninguém */
     if (this.despede()) this.giraTabela();
     const cx = document.createElement('div');
@@ -20674,106 +20840,12 @@ const QUIZ3 = {
       if (n >= plano.length){ clearInterval(this.digT); q.innerHTML = p.q; cx.classList.remove('digitando'); this.travado = false; }
     }, 40);
   },
-  /* o áudio do feedback do erro: cala-se no toque seguinte */
-  feedback:null,
-  calaFeedback(){ if (this.feedback){ this.feedback.pause(); this.feedback.dispatchEvent(new Event('ended')); this.feedback = null; } },
-  /* o botão da dica narrada, no lugar do play: as barras e "dica"
-     enquanto fala; o ↺ e "ouvir de novo" quando acaba (tocado, repete) */
-  botaoDica(p, falando){
-    let d = stage.querySelector(':scope > .dica-quiz');
-    if (!d){
-      d = document.createElement('div');
-      d.className = 'dica-quiz';
-      d.innerHTML = '<span class="rotulo"></span><button type="button">'
-        + '<span class="barras"><i></i><i></i><i></i><i></i></span>'
-        + '<svg class="volta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>';
-      d.querySelector('button').addEventListener('click', e => {
-        e.stopPropagation();
-        const q = this.itens[this.passo];
-        if (d.classList.contains('repete') && this.aberto && q && q.audioErro) this.tocaDica(q, this.dicaUrl);
-      });
-      stage.appendChild(d);
-    }
-    /* o lugar e o tamanho do play (escondido no quiz): mede-se mostrando-o
-       por um instante, sem pintar */
-    somBtn.style.setProperty('display', 'grid', 'important');
-    const rs = somBtn.getBoundingClientRect(), rp = stage.getBoundingClientRect();
-    const lado = somBtn.offsetWidth;
-    somBtn.style.removeProperty('display');
-    const k = rp.width / stage.offsetWidth || 1;
-    if (rs.width){
-      d.style.left = ((rs.left + rs.width / 2 - rp.left) / k) + 'px';
-      d.style.top  = ((rs.top + rs.height / 2 - rp.top) / k) + 'px';
-      d.style.width = d.style.height = lado + 'px';
-    }
-    this.estadoDica(falando);
-    return d;
-  },
-  estadoDica(falando){
-    const d = stage.querySelector(':scope > .dica-quiz');
-    if (!d) return;
-    d.classList.toggle('repete', !falando);
-    d.querySelector('.rotulo').textContent = falando ? 'dica' : 'ouvir de novo';
-    const b = d.querySelector('button');
-    b.setAttribute('aria-label', falando ? 'Dica' : 'Ouvir a dica de novo');
-    if (!falando) d.querySelectorAll('.barras i').forEach(i => i.style.removeProperty('--v'));
-  },
-  tiraDica(){ const d = stage.querySelector(':scope > .dica-quiz'); if (d) d.remove(); },
-  /* o ritmo da fala: o volume de cada pedacinho de 40 ms do áudio,
-     medido uma vez por arquivo (sem ele, as barras dançam ao acaso) */
-  envelopes:{},
-  envelope(url){
-    if (!this.envelopes[url]) this.envelopes[url] = fetch(encodeURI(url))
-      .then(r => r.arrayBuffer())
-      .then(buf => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100).decodeAudioData(buf))
-      .then(ab => {
-        const d = ab.getChannelData(0), passo = Math.round(ab.sampleRate * .04), env = [];
-        for (let i = 0; i < d.length; i += passo){
-          let q = 0; const f = Math.min(d.length, i + passo);
-          for (let j = i; j < f; j++) q += d[j] * d[j];
-          env.push(Math.sqrt(q / (f - i)));
-        }
-        const max = Math.max(...env) || 1;
-        return env.map(v => v / max);
-      })
-      .catch(() => null);
-    return this.envelopes[url];
-  },
-  tocaDica(p, url){
-    url = url || this.dicaUrl || p.audioErro;
-    this.dicaUrl = url;
-    this.calaFeedback();
-    const a = new Audio(encodeURI(url));
-    Velocidade.aplicar(a);
-    EFEITOS.add(a);
-    this.feedback = a;
-    const botao = () => stage.querySelector(':scope > .dica-quiz');
-    this.estadoDica(true);
-    let env = null, raf = 0;
-    this.envelope(url).then(e => { env = e; });
-    const PESO = [.75, 1, .9, .6];
-    const anda = () => {
-      const b = botao();
-      if (b && this.feedback === a){
-        const k = Math.floor(a.currentTime / .04);
-        const nivel = env ? (env[k] || 0) : (a.paused ? 0 : .35 + .35 * Math.random());
-        b.querySelectorAll('.barras i').forEach((i, n) => {
-          const v = Math.min(1, .18 + nivel * PESO[n] * (.75 + .5 * Math.random()));
-          i.style.setProperty('--v', v.toFixed(2));
-        });
-      }
-      if (this.feedback === a) raf = requestAnimationFrame(anda);
-    };
-    raf = requestAnimationFrame(anda);
-    const fim = () => {
-      EFEITOS.delete(a); cancelAnimationFrame(raf);
-      if (this.feedback === a) this.feedback = null;
-      if (this.feedback === null) this.estadoDica(false);
-    };
-    a.addEventListener('ended', fim);
-    a.addEventListener('error', fim);
-    a.play().catch(fim);
-  },
+  /* (v75.6) a dica narrada é a do DICA (a mesma do quiz do tópico 3) */
+  calaFeedback(){ DICA.cala(); },
+  botaoDica(p, falando){ return DICA.mostra(falando, () => this.aberto && this.itens[this.passo] === p); },
+  estadoDica(falando){ DICA.estado(falando); },
+  tiraDica(){ DICA.tira(); },
+  tocaDica(p, url){ DICA.toca(url || DICA.url || p.audioErro); },
   /* a resposta: o toque num card da tabela */
   async toca(c){
     if (!this.aberto || this.travado) return;
@@ -29033,7 +29105,7 @@ function calaFalaDoFim(){
 const RECADOS_BONS   = ['Você está aprendendo bem!', 'Ótimo resultado!', 'Muito bem! Continue assim!'];
 const RECADOS_FRACOS = ['Continue praticando!', 'Quase lá, não desista!', 'Pratique mais um pouco!'];
 const PULSOS_DA_FALA = {
-  'Audios/audio_tabela_3.7B.mp3': [ { t:3.5, botao:'.refaz' }, { t:6.5, botao:'.segue' } ],
+  'Audios/audio_tabela_3.7B_v2.mp3': [ { t:3.7, botao:'.refaz' }, { t:6.6, botao:'.segue' } ],
   /* na 5.2: "refazer o quiz" e "passar para o tópico 6" */
   'Audios/audio_tabela_5.2.mp3': [ { t:5.2, botao:'.refaz' }, { t:8.8, botao:'.segue' } ],
   /* na 9.3.10 (o fim do quiz do tópico 9): o Refazer aos 15,5 s e o Continuar aos 18,6 s */
@@ -29081,7 +29153,7 @@ function cartaoDoResultado(nota, contaHTML, onde, refazer, seguir, fala){
     Velocidade.aplicar(a);
     a.addEventListener('ended', () => { EFEITOS.delete(a); if (FALA_FIM === a) FALA_FIM = null; });
     /* os botões que a fala aponta pulsam duas vezes, no relógio dela
-       (PULSOS_DA_FALA: na 3.7B, o Refazer aos 3,5 s e o Continuar aos 6,5 s) */
+       (PULSOS_DA_FALA: na 3.7B, o Refazer aos 3,7 s e o Continuar aos 6,6 s) */
     const pulsos = (PULSOS_DA_FALA[fala] || []).map(p => Object.assign({ feito:false }, p));
     if (pulsos.length) a.addEventListener('timeupdate', () => {
       pulsos.forEach(p => {
@@ -31871,6 +31943,9 @@ addEventListener('keydown', ev => {
   }
   if (k === 'o' || k === 'O'){ mostraOverview(true); ev.preventDefault(); return; }
   if ((k === 'n' || k === 'N') && atual >= 1 && !naMontagem()){ alternaNav(); ev.preventDefault(); return; }
+  /* (v75.6) no quiz, ← e → (e PageUp/PageDown) não trocam o slide: um
+     toque sem querer tiraria o aluno do meio das perguntas */
+  if (stage.classList.contains('em-quiz') && /^(ArrowRight|ArrowLeft|PageDown|PageUp)$/.test(k)){ ev.preventDefault(); return; }
   if (k === 'ArrowRight' || k === 'PageDown'){ go(atual+1); ev.preventDefault(); }
   else if (k === 'ArrowLeft' || k === 'PageUp'){ go(atual-1); ev.preventDefault(); }
   else if (k === ' '){ tocaOuPara(); ev.preventDefault(); }
