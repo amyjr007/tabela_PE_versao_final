@@ -862,17 +862,27 @@ var LEGENDAS = {
     [19.11,24.76,"O fósforo vermelho não reluz e o carbono grafite tem um tom preto acinzentado."],
     [24.76,28.32,"São, portanto, visualmente mais discretos que os metais."]
   ],
-  "audio_tabela_4B2": [
-    [0,3.74,"Sobre a condutividade térmica e elétrica que vimos nos metais,"],
-    [3.74,6.86,"os ametais se comportam de forma oposta,"],
-    [6.86,11,"ou seja, não conduzem bem o calor nem a eletricidade."],
-    [11,12.28,"Mas atenção!"],
-    [12.28,17.18,"Existe uma famosa e clássica exceção quanto à condutibilidade elétrica,"],
-    [17.18,19.76,"o carbono na forma de grafite."],
-    [19.76,22.66,"Sim, é o mesmo grafite do seu lápis."],
-    [22.66,25.38,"Ele é um excelente condutor elétrico, sabia?"],
-    [25.38,26.62,"Quer testar?"],
-    [26.62,29.96,"Encoste o grafite aí no fio desencapado pra você ver."]
+  "audio_tabela_4B2A": [
+    [0,4.08,"Sobre a condutividade térmica e elétrica que vimos nos metais,"],
+    [4.08,7,"os ametais se comportam de forma oposta:"],
+    [7,11.5,"ou seja, não conduzem bem o calor nem a eletricidade."],
+    [11.5,15.84,"Mas atenção: existe uma famosa e clássica exceção!"],
+    [15.84,18.16,"O carbono na forma de grafite..."],
+    [18.16,20.96,"Sim, é o mesmo grafite do seu lápis."],
+    [20.96,25,"Ele é um excelente condutor elétrico, apesar de ser um ametal."],
+    [25,26.12,"Quer testar?"],
+    [26.12,28.88,"Encoste o grafite aí no fio desencapado pra você ver."]
+  ],
+  "audio_tabela_4B2B": [
+    [0,4.32,"Sobre a condutividade térmica e elétrica que é comum nos metais,"],
+    [4.32,7.16,"os ametais se comportam de forma oposta:"],
+    [7.16,11.66,"ou seja, não conduzem bem o calor nem a eletricidade."],
+    [11.66,15.88,"Mas atenção: existe uma famosa e clássica exceção!"],
+    [15.88,18.16,"O carbono na forma de grafite..."],
+    [18.16,20.96,"Sim, é o mesmo grafite do seu lápis."],
+    [20.96,25,"Ele é um excelente condutor elétrico apesar de ser um ametal."],
+    [25,26.12,"Quer testar?"],
+    [26.12,28.96,"Encoste o grafite aí no fio desencapado pra você ver."]
   ],
   "audio_tabela_4B2.1": [
     [0,5.1,"Perfeito! Viu como o carbono é um ótimo condutor elétrico, apesar de ser um ametal?"],

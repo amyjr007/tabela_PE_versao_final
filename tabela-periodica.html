@@ -5962,7 +5962,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v76.7';
+const VERSAO = 'v76.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7234,7 +7234,9 @@ const TRILHAS = {
   '4A5':  'Audios/audio_tabela_4A5.mp3',   /* laminada a barra: o fim dos metais */
   '4B':   'Audios/audio_tabela_4B.mp3',    /* escolhidos os ametais */
   '4B1':  'Audios/audio_tabela_4B1_v2.mp3',   /* depois do Saquei: opacos e foscos (v76.7: regravada) */
-  '4B2':  'Audios/audio_tabela_4B2.mp3',   /* depois do Saquei: não conduzem (menos o grafite) */
+  /* (v76.8) duas versões: a A ("que vimos nos metais") se os metais já foram
+     vistos, a B ("que é comum nos metais") se os ametais vieram antes — urlDa4B2 */
+  '4B2':  'Audios/audio_tabela_4B2A.mp3',   /* depois do Saquei: não conduzem (menos o grafite) */
   '4B2.1':'Audios/audio_tabela_4B2.1.mp3', /* o grafite encostou no fio */
   '4B3':  'Audios/audio_tabela_4B3.mp3',   /* depois do Saquei: quebradiços */
   '4B4':  'Audios/audio_tabela_4B4.mp3',   /* depois do Saquei: o fim dos ametais */
@@ -7963,6 +7965,12 @@ function urlDa12(){
   const s = sym12();
   return VARIANTES_12.includes(s) ? 'Audios/1.2_' + s + '_v2.mp3' : TRILHAS['1.2'];
 }
+/* (v76.8) a "4B2" tem duas versões: com os metais já vistos (a A, "que vimos
+   nos metais"), ou com os ametais escolhidos antes deles (a B, "que é comum
+   nos metais"). A cena corre nos segundos da A; a B é levada a eles (MAPA_4B2B) */
+function urlDa4B2(){
+  return EV4.feitas.has('metais') ? TRILHAS['4B2'] : 'Audios/audio_tabela_4B2B.mp3';
+}
 function carregaTrilha(i){
   if (trilhaAtual === i) return;
   trilhaAtual = i;
@@ -7972,7 +7980,7 @@ function carregaTrilha(i){
   viraQuiz(false);
   som.pause();
   som.removeAttribute('src');
-  const url = i === '1.2' ? urlDa12() : TRILHAS[i];
+  const url = i === '1.2' ? urlDa12() : i === '4B2' ? urlDa4B2() : TRILHAS[i];
   mostraBotaoSom(!!url);
   if (!url){ marcaSemSom(); return; }
   som.src = url;
@@ -10403,9 +10411,12 @@ const FRASES_AM = [
 /* (v76.7, a 4B1 regravada: de "ametais", aos 6,08 s, a "foscos", que acaba aos 11,36 s) */
 const FRASES_AM1 = [ { de:6.0, ate:11.3, txt:'2. Os ametais puros são opacos e foscos' } ];
 /* na "4B2": a propriedade 3 (em duas linhas) e a exceção dela */
+/* (v76.8, a 4B2 regravada em duas versões: os tempos são os da A — "não
+   conduzem" aos 7,92 s, "eletricidade" aos 9,92 s; "carbono" aos 16,16 s,
+   "grafite" acaba aos 17,68 s) */
 const FRASES_AM2 = [
-  { de:8.0, ate:10.0, txt:'3. Ametais são péssimos condutores de calor e eletricidade.' },
-  { de:17.5, ate:20.2, txt:'A exceção é o carbono grafite' }
+  { de:7.9, ate:9.9, txt:'3. Ametais são péssimos condutores de calor e eletricidade.' },
+  { de:16.1, ate:18.1, txt:'A exceção é o carbono grafite' }
 ];
 /* na "4B3": as propriedades mecânicas, no lugar da 3 */
 const FRASES_AM3 = [
@@ -10444,6 +10455,9 @@ const ENTRE_4 = (pts) => t => {
   const [a, b] = pts[pts.length - 1];
   return b + (t - a);
 };
+/* (v76.8) a versão B da "4B2" levada aos segundos da A, pelas mesmas palavras */
+const MAPA_4B2B = ENTRE_4([[0, 0], [8.08, 7.92], [10.16, 9.92], [16.0, 16.16], [17.68, 17.68],
+                           [19.36, 19.36], [25.24, 25.28], [28.96, 28.88]]);
 const FINAIS_4 = {
   '4A5f':{ de:'4A5', quiz:27.5,
            mapa:ENTRE_4([[0, 0], [6.66, 6.76], [9.28, 11.0], [9.78, 11.6], [10.29, 12.1], [12.4, 22.24],
@@ -10639,7 +10653,7 @@ const EV4 = {
     else if (this.sujaAm1) this.desfazAm1(m);
     /* na "4B2.1" a da "4B2" fica parada no fim dela, com o choque vivo; na
        "4B3", sai */
-    if (tr === '4B2') this.cenaAm2(m, t, acabou);
+    if (tr === '4B2') this.cenaAm2(m, /4B2B/.test(som.src) ? MAPA_4B2B(t) : t, acabou);
     else if (tr === '4B2.1') this.cenaAm2(m, 1e3, true, true);
     else if (tr === '4B3' || (tr === '4B4' && !fimAm)) this.saiAm2(m);
     else if (this.sujaAm2) this.desfazAm2(m);
@@ -11970,12 +11984,14 @@ const EV4 = {
   },
   /* ---- A "4B2": OS AMETAIS NÃO CONDUZEM (menos o grafite) ----
      0 s          a propriedade 2 e o cubo dos pós saem em fade (o título fica)
-     8 → 10 s     "3. Ametais são péssimos condutores de calor e
-                  eletricidade.", em duas linhas
-     17,5 → 20,2 s  embaixo, prateado e para dentro, "A exceção é o carbono
-                  grafite"
-     21 s         um cubo com o LÁPIS, a ponta de grafite em destaque
-     26 s         ele vira, e a face nova é o FIO DESENCAPADO da "4A2" (o
+     (v76.8: os tempos da versão A regravada; a B vem pelo MAPA_4B2B)
+     7,9 → 9,9 s  "3. Ametais são péssimos condutores de calor e
+                  eletricidade.", em duas linhas ("não conduzem…")
+     16,1 → 18,1 s  embaixo, prateado e para dentro, "A exceção é o carbono
+                  grafite" ("o carbono na forma de grafite")
+     19,3 s       no "mesmo grafite do seu lápis": um cubo com o LÁPIS, a
+                  ponta de grafite em destaque
+     25,3 s       no "Quer testar?": ele vira, e a face nova é o FIO DESENCAPADO da "4A2" (o
                   mesmo choque), com uma BARRA DE GRAFITE no lugar da de
                   metal: arrastada até ao cobre nu, fecha o circuito — o
                   arco, as fagulhas, o clarão
@@ -11983,7 +11999,7 @@ const EV4 = {
                   curto (e acabada a narração), toca a "4B2.1"
      4B2.1        o cubo fica, e o choque também; no fim, o Saquei (a "4B3")
      O texto e o giro são função do relógio da narração; a barra, do dedo. */
-  AM2:{ cubo:21, gira:26, giraDura:0.9, cx:330, cy:500, esc:0.72 },
+  AM2:{ cubo:19.3, gira:25.3, giraDura:0.9, cx:330, cy:500, esc:0.72 },
   /* o estado do choque do grafite (o mesmo formato do E4 dos metais) */
   E5:{ bx:220, by:330, pega:null, raf:0, quadros:0, fagulhas:[] },
   sujaAm2:false, digAm2:null, propAm2:null, cuboAm2:null, alertaAm2:null, curtoGr:false,
