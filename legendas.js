@@ -853,14 +853,14 @@ var LEGENDAS = {
     [50.12,55.4,"Se quiser ver sem pressa o estado físico de cada elemento nas condições ambientes,"],
     [55.4,57.74,"use os botões ali do lado do texto."]
   ],
-  "audio_tabela_4B1": [
-    [0,1.64,"Sobre os aspectos visuais."],
-    [1.64,5.62,"Se os metais chamam a atenção pelo reflexo reluzente,"],
-    [5.62,10.94,"os ametais puros são, como regra geral, opacos e sem brilho metálico."],
-    [10.94,14.34,"Eles não espelham a luz da mesma forma que os metais."],
-    [14.34,17.76,"O pó de enxofre, por exemplo, é amarelo fosco."],
-    [17.76,24.08,"O fósforo vermelho não reluz e o carbono grafite tem um tom preto acinzentado."],
-    [24.08,28.1,"São, portanto, visualmente mais discretos que os metais."]
+  "audio_tabela_4B1_v2": [
+    [0,2.4,"Sobre os aspectos visuais."],
+    [2.4,5.92,"Se os metais chamam a atenção pelo reflexo reluzente,"],
+    [5.92,11.76,"os ametais puros, quando sólidos, são, como regra geral, opacos e foscos."],
+    [11.76,15.4,"Eles não espelham a luz da mesma forma que os metais:"],
+    [15.4,19.11,"o pó de enxofre, por exemplo, é amarelo fosco."],
+    [19.11,24.76,"O fósforo vermelho não reluz e o carbono grafite tem um tom preto acinzentado."],
+    [24.76,28.32,"São, portanto, visualmente mais discretos que os metais."]
   ],
   "audio_tabela_4B2": [
     [0,3.74,"Sobre a condutividade térmica e elétrica que vimos nos metais,"],

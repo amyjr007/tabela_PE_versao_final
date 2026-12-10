@@ -5962,7 +5962,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v76.6';
+const VERSAO = 'v76.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7233,7 +7233,7 @@ const TRILHAS = {
   '4A4':   'Audios/audio_tabela_4A4.mp3',    /* depois do Saquei: a maleabilidade e o laminador */
   '4A5':  'Audios/audio_tabela_4A5.mp3',   /* laminada a barra: o fim dos metais */
   '4B':   'Audios/audio_tabela_4B.mp3',    /* escolhidos os ametais */
-  '4B1':  'Audios/audio_tabela_4B1.mp3',   /* depois do Saquei: opacos e foscos */
+  '4B1':  'Audios/audio_tabela_4B1_v2.mp3',   /* depois do Saquei: opacos e foscos (v76.7: regravada) */
   '4B2':  'Audios/audio_tabela_4B2.mp3',   /* depois do Saquei: não conduzem (menos o grafite) */
   '4B2.1':'Audios/audio_tabela_4B2.1.mp3', /* o grafite encostou no fio */
   '4B3':  'Audios/audio_tabela_4B3.mp3',   /* depois do Saquei: quebradiços */
@@ -10400,7 +10400,8 @@ const FRASES_AM = [
 ];
 /* na "4B1": os itens da 4B saem (o título fica), e a propriedade 2 vem
    no lugar da 1 */
-const FRASES_AM1 = [ { de:6.0, ate:10.0, txt:'2. Os ametais puros são opacos e foscos' } ];
+/* (v76.7, a 4B1 regravada: de "ametais", aos 6,08 s, a "foscos", que acaba aos 11,36 s) */
+const FRASES_AM1 = [ { de:6.0, ate:11.3, txt:'2. Os ametais puros são opacos e foscos' } ];
 /* na "4B2": a propriedade 3 (em duas linhas) e a exceção dela */
 const FRASES_AM2 = [
   { de:8.0, ate:10.0, txt:'3. Ametais são péssimos condutores de calor e eletricidade.' },
@@ -11793,15 +11794,16 @@ const EV4 = {
 
   /* ---- A "4B1": O ASPECTO DOS AMETAIS ----
      0 s          os itens da 4B saem em fade (o título e a grade ficam)
-     6 → 10 s     "2. Os ametais puros são opacos foscos", no lugar da 1
-     15 s         à esquerda, embaixo do texto, um cubo com o pó de enxofre,
-                  em fade
-     18,5 s       ele vira, e a face nova é o fósforo vermelho
-     21 s         vira outra vez: o pó de grafite
+     (v76.7: os tempos da 4B1 regravada, cada um na palavra dele)
+     6 → 11,3 s   "2. Os ametais puros são opacos e foscos", no lugar da 1
+     15,5 s       no "pó de enxofre": à esquerda, embaixo do texto, um cubo
+                  com o pó de enxofre, em fade
+     19,2 s       no "fósforo": ele vira, e a face nova é o fósforo vermelho
+     21,4 s       no "carbono grafite": vira outra vez, o pó de grafite
      fim          as setas, à direita da propriedade 2: o aluno gira o cubo
                   para um lado ou para o outro, sem fim (PASSEIO)
      Tudo função do relógio da narração, menos o passeio. */
-  AM1:{ cubo:15, gira:18.5, gira2:21, giraDura:0.9, cx:330, cy:470, esc:0.68 },
+  AM1:{ cubo:15.5, gira:19.2, gira2:21.4, giraDura:0.9, cx:330, cy:470, esc:0.68 },
   sujaAm1:false, digAm1:null, propAm1:null, cuboAm:null,
   /* O PASSEIO: o cubo tem quatro faces e as imagens são três. O passo k
      (−90° cada) mostra a face k mod 4 com a imagem k mod 3: antes de cada
@@ -15011,7 +15013,7 @@ function chapasSVG(){
   '</svg>';
 }
 
-/* OS PÓS DOS AMETAIS (a "4B1", aos 15, 18,5 e 21 s): um montinho de pó
+/* OS PÓS DOS AMETAIS (a "4B1", aos 15,5, 19,2 e 21,4 s): um montinho de pó
    numa bancada escura, e os grãos soltos em volta. O pó é luz de verdade
    sobre um relevo de ruído fino (feDiffuseLighting): cada grão tem o lado
    claro e o escuro, e o todo é fosco — sem o brilho especular dos metais.
