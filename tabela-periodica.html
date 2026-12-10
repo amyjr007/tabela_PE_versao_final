@@ -1281,6 +1281,10 @@ html.celular .titulo4A{font-size:36px;margin-top:9px}
 .prop4E .frase .cursor.pisca{animation:piscaCursor 1.05s steps(1) infinite}
 .face4C svg{display:block;width:100%;height:100%}
 .lam4{position:absolute;inset:0}
+/* (v78.3) o laminador da 4A4 20% maior, em volta do meio dele (a cópia do quiz, .lam5, fica);
+   a face deixa ver o que passa da borda */
+.cubo4E .lam4{transform:scale(1.2);transform-origin:50% 50%}
+.cubo4E .face4C:has(> .lam4){overflow:visible}
 .cubo4E.virou .lam4{pointer-events:auto}
 .lam4 .lm-bt{cursor:pointer}
 /* a máquina vazia, e o metal (a barra, a cunha, a folha e o rolo dela)
@@ -5990,7 +5994,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v78.2';
+const VERSAO = 'v78.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
