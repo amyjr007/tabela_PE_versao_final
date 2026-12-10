@@ -5962,7 +5962,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v76.2';
+const VERSAO = 'v76.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -20047,12 +20047,20 @@ const QUIZ4 = {
     const b = document.createElement('div');
     /* (v75.9) compacta, no vão entre o comando e os grupos B: acima do
        3B e do 4B (ali não há elemento nenhum para tapar) */
-    b.className = 'roda4 compacta';
     b.dataset.mont = 'carrossel-quiz-2';   /* na montagem (G), peça: move e cresce */
-    /* (v76.2) o lugar da montagem do professor: o centro em x 360, y 231
-       do palco (a mesa do quiz está a 0,97: 73 px da mesa ≈ 71 do palco) */
-    b.style.left = (xDaColuna(3) - LADO / 2 + 73.1) + 'px';
-    b.style.top  = (TAB_TOPO - 29.3) + 'px';
+    if (ehCelular()){
+      /* (v76.3) no celular, a caixa de antes (a grande, para o dedo): do
+         lado oposto ao do elemento, a meio da altura da tabela */
+      b.className = 'roda4';
+      b.style.left = (+c.dataset.grupo <= 9 ? xDaColuna(14.5) : xDaColuna(4.5)) + 'px';
+      b.style.top  = (TAB_TOPO + 3.5 * PASSO + 10 - 136) + 'px';
+    } else {
+      b.className = 'roda4 compacta';
+      /* (v76.2) o lugar da montagem do professor: o centro em x 360, y 231
+         do palco (a mesa do quiz está a 0,97: 73 px da mesa ≈ 71 do palco) */
+      b.style.left = (xDaColuna(3) - LADO / 2 + 73.1) + 'px';
+      b.style.top  = (TAB_TOPO - 29.3) + 'px';
+    }
     const lista = n => '<div class="rd-pad"></div>' +
       Array.from({ length:n }, (_, i) => '<div class="rd-v">' + (i + 1) + '</div>').join('') +
       '<div class="rd-pad"></div>';
