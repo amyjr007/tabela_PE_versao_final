@@ -5969,7 +5969,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.6';
+const VERSAO = 'v77.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -10902,6 +10902,10 @@ const EV4 = {
           começo delas, no alto do lado direito) */
        cols:8, passo:58, esc:0.76, hgX:866, hgY:410, escHg:3, textoX:600, textoY:174 },
   metais4:null, suja4A:false, dig4A:null, liq4:null, tit4A:null, toque4:null,
+  /* (v77.7) o "Toque no metal" já cumpriu o papel (o aluno tocou no mercúrio,
+     ou o cubo da "4Ax" entrou no lugar da poça): não volta mais, nem com o ↺.
+     Só a escolha dos metais (outra vez) ou o slide recomeçado o trazem */
+  avisoPocaFeito:false,
   /* a vaga k da grade, na mesa */
   vaga4(k){
     const A = this.A4, meia = LADO * A.esc / 2;
@@ -10942,7 +10946,7 @@ const EV4 = {
         this.vfxPoca(m, !emB && t >= A.poca - .15 && t < A.poca + 1.6);
         /* "Toque no metal", quando a poça está formada, até ao primeiro toque */
         this.prepara4A(m);
-        this.toque4.classList.toggle('on', !emB && pp >= 1 && !POCA4.tocou);
+        this.toque4.classList.toggle('on', !emB && pp >= 1 && !POCA4.tocou && !this.avisoPocaFeito);
         /* acabada a narração, o play sai: quem faz a aula seguir é o toque na poça */
         stage.classList.toggle('espera-poca', trilhaAtual === '4A' && acabou && !emB && !POCA4.tocou);
       }
@@ -11164,6 +11168,7 @@ const EV4 = {
     /* aos 9,5 s a poça de verdade e o "Metal líquido" saem; a cópia dela,
        tirada nesse instante, fica na frente do cubo, que entra */
     const cubo = t >= X.cubo;
+    if (cubo) this.avisoPocaFeito = true;   /* (v77.7) a poça saiu: o aviso também */
     if (cubo && !this.fotoAx){ this.fotoAx = true; this.fotoPoca(); }
     if (!cubo) this.fotoAx = false;
     cb.classList.toggle('on', cubo);
@@ -12816,6 +12821,7 @@ const EV4 = {
   escolhe(k){
     if (!this.emEscolha || atual !== 4) return;
     this.escolhida = k;
+    if (k === 'metais') this.avisoPocaFeito = false;   /* (v77.7) uma visita nova aos metais */
     tocaEfeito('right');
     /* o bloco inteiro afunda, como um botão, e brilha em verde */
     const m = this.mesa();
@@ -12849,6 +12855,7 @@ const EV4 = {
   zera(){
     this.real = null; this.conta = 0; this.saco = []; this.recentes = [];
     this.escolhida = null; this.emEscolha = false; this.hOn = false;
+    this.avisoPocaFeito = false;
     /* o primeiro destaque espera a mesa pousar */
     this.desde = performance.now() + 1600;
     stage.classList.remove('em-classes');
@@ -14422,6 +14429,7 @@ const POCA4 = {
       /* o aluno tocou: o convite sai; e, acabada a "4A", vem o Saquei */
       if (!this.tocou){
         this.tocou = true;
+        EV4.avisoPocaFeito = true;   /* (v77.7) */
         stage.classList.remove('espera-poca');
         if (EV4.acabou4A()) EV4.tocaAx();
       }
