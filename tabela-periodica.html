@@ -5919,7 +5919,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v75.7';
+const VERSAO = 'v75.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -19653,14 +19653,18 @@ let EIXOS_Q8 = [12, 30, 53];
    slide (sem as séries, que não estão nela), e nenhum dos que já foram
    resposta nas questões 01 a 03 (o Fe, o Cl e o Ra). A cada abertura do
    quiz — ao abrir o app e em cada Refazer — sai um sorteio novo. */
+/* as questões 04, 05 e 06 de cada versão: A, o Se, o Sn e o Ba; B, o P,
+   o Zn e o I (as dicas em Audios/quiz3_erro_<4 a 6><versão>.mp3) */
+const FIXOS_Q4 = { A:[34, 50, 56], B:[15, 30, 53] };
 function sorteiaQ4(){
   /* (fora as respostas das duas versões das questões 01 a 03) */
-  const fora = new Set([26, 17, 88, 47, 7, 78, 34, 15]);
+  const fora = new Set([26, 17, 88, 47, 7, 78, ...FIXOS_Q4.A, ...FIXOS_Q4.B]);
   const pool = [];
   for (let z = 1; z <= 118; z++) if (naMesa(z) && !fora.has(z)) pool.push(z);
-  /* (v75.6) a questão 04 é fixa, com a dica narrada: o Se (versão A) ou o
-     P (versão B); as 05 a 07 seguem sorteadas */
-  const quatro = [QUIZ4.versao === 'B' ? 15 : 34, ...embaralha(pool).slice(0, CARROSSEL_Q4.length - 1)];
+  /* (v75.8) as questões 04 a 06 são fixas, com a dica narrada (FIXOS_Q4,
+     pela versão do quiz); a 07 segue sorteada */
+  const fixos = FIXOS_Q4[QUIZ4.versao === 'B' ? 'B' : 'A'];
+  const quatro = [...fixos, ...embaralha(pool).slice(0, CARROSSEL_Q4.length - fixos.length)];
   CARROSSEL_Q4.forEach((q, i) => { q.z = quatro[i]; });
   /* as do Quiz 3 (08 a 10): nunca da família 1 (o H e os alcalinos), a
      pedido do professor */
@@ -20122,17 +20126,17 @@ const QUIZ4 = {
          linha e a coluna dele acendem */
       const okP = p === +c.dataset.periodo, okG = g === +c.dataset.grupo;
       const gg = this.g, sub = this.sub, msg = this.msg();
-      /* (v75.6) a questão 04: a dica narrada no 1º erro (o botão do áudio no
+      /* (v75.6) as questões 04 a 06: a dica narrada no 1º erro (o botão do áudio no
          lugar do play, sem texto); do 2º em diante, a resposta escrita, o
          elemento a piscar e a linha e a coluna dele acesas */
-      if (sub === 0){
+      if (sub < FIXOS_Q4.A.length){
         DICA.cala();
         if (msg){
           msg.innerHTML = this.tropecos >= 2 ? 'O correto é o ' + c.dataset.periodo + 'º período, grupo ' + c.dataset.grupo + '.' : '';
           msg.className = 'rd-msg audio';
         }
         DICA.mostra(this.tropecos === 1, () => this.ativo && !this.travado && this.g === gg && this.sub === sub && !!this.roda);
-        if (this.tropecos === 1) DICA.url = 'Audios/quiz3_erro_4' + (this.versao || 'A') + '.mp3';
+        if (this.tropecos === 1) DICA.url = 'Audios/quiz3_erro_' + (4 + sub) + (this.versao || 'A') + '.mp3';
         if (this.tropecos >= 2){ c.classList.add('pista3'); EV3.poeCruz(this.mesa(), c, true, true); }
         tremeVermelho();
         const e1 = tocaEfeito('error');
