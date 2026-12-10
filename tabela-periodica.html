@@ -5996,7 +5996,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v78.6';
+const VERSAO = 'v78.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -11630,7 +11630,7 @@ const EV4 = {
      fim da 4A4     "Ligue a máquina", até ser ligada; laminada a barra (e
                     acabada a narração), toca a "4A5"
      4A5 · 2 s      o cubo vira: o papel alumínio pronto
-     4A5 · 9,5 s    vira outra vez: a chapa de cobre; 10,3 s zinco; 11 s ferro
+     4A5 · 10 s     vira outra vez: a chapa de cobre; 11 s zinco; 12 s ferro
      4A5 · 20 s     a mão pega a aba do sumário e dá três puxadinhas (a
                     gaveta espreita e volta; marcas do roteiro)
      4A5 · 23,5 s   tudo sai, e a tabela volta ao estado de começo — os
@@ -11639,7 +11639,8 @@ const EV4 = {
   E4E:{ titulo:2, texto:5, cubo:14.5, gira:21, giraDura:0.9, metal:22.4,
         /* (a 4A5 regravada, de 35 s: as chapas no "cobre, zinco, ferro", e a
            volta da tabela logo depois do "No mais") */
-        pronto:2, chapas:11.0, zinco:11.6, ferro:12.1, reorg:32.26 },
+        /* (v78.7) as chapas nos tempos do professor: cobre aos 10 s, zinco aos 11 s, ferro aos 12 s */
+        pronto:2, chapas:10.0, zinco:11.0, ferro:12.0, reorg:32.26 },
   suja4E:false, dig4E:null, prop4E:null, cubo4E:null, alerta4E:null, metaisOk:false,
   cena4E(m, t, acabou, tr){
     const E = this.E4E;
