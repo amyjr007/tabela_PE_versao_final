@@ -5967,7 +5967,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.1';
+const VERSAO = 'v77.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -31582,7 +31582,13 @@ const REPETE = {
       FRAG4.zera();
       if (EV4.verdeAm3){ EV4.verdeAm3 = false; EV4.saquei4(false); }
       EV4.acabouAm3 = false;
-    }
+    },
+    /* (v77.2) as do tópico 4 que acabam no Saquei: ele sai, e a narração
+       toca do começo, com os eventos dela (as cenas são função do tempo) */
+    '4Ax'(){ EV4.saquei4(false); }, '4A1'(){ EV4.saquei4(false); },
+    '4B'(){ EV4.saquei4(false); },  '4B1'(){ EV4.saquei4(false); },
+    '4B2.1'(){ EV4.saquei4(false); },
+    '4C'(){ EV4.saquei4(false); },  '4C2'(){ EV4.saquei4(false); }
   },
   VOZ: new Set(['2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
   /* (v76.4) a narração é de um tópico do 4 em diante? (o número antes do
