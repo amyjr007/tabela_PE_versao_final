@@ -5985,7 +5985,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.9';
+const VERSAO = 'v78.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -11168,14 +11168,17 @@ const EV4 = {
                   (videos/mercurio.mp4, sem som; v77.5: no lugar da foto do
                   garimpo), que toca no relógio da narração (videoAx): do
                   quadro 2,00 s aos 25,3 s ao 4,47 s aos 32,5 s e ao 6,58 s aos
-                  38 s, e fica parado nele até o fim (VIDEO_AX)
+                  38 s; daí segue na velocidade normal até o último quadro,
+                  que fica parado até o fim (VIDEO_AX)
      fim          o Saquei, que leva à "4A1"
      Tudo função do relógio da narração. */
   /* (v77.9) VIDEO_AX: [segundo da narração, segundo do vídeo] — os quadros que
      o professor escolheu (no painel da tecla V). Entre dois pontos o vídeo
      toca na velocidade que o leva de um ao outro; antes do primeiro fica no
      quadro dele, depois do último fica parado no último */
-  VIDEO_AX:[[25.3, 2.00], [32.5, 4.47], [38.0, 6.58]],
+  /* (v78.0) depois do 6,58 s aos 38 s, o resto do vídeo na velocidade normal:
+     o último quadro (10,03 s) chega aos 41,45 s e fica até o fim */
+  VIDEO_AX:[[25.3, 2.00], [32.5, 4.47], [38.0, 6.58], [41.45, 10.03]],
   AX:{ para:8.5, cubo:9, gira:9.5, gira2:17.6, gira3:25.3, video:25.3, giraDura:0.9, cx:866, cy:440, esc:0.74 },
   sujaAx:false, cuboAx:null, fotoAx:false,
   cenaAx(m, t){
