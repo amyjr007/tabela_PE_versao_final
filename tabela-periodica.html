@@ -1293,6 +1293,8 @@ html.celular .titulo4A{font-size:36px;margin-top:9px}
 .lam4.metal :is(.lm-metal,.lm-bob){opacity:1}
 .lam4:not(.metal) .lm-bt{cursor:default}
 .lam4.rodando .lm-bt,.lam4.feito .lm-bt{cursor:default}
+/* (v78.5) antes do fim da narração da 4A4 o LIGAR fica apagado e não responde */
+.lam4.cedo .lm-bt{opacity:.45;cursor:not-allowed}
 .lam4 .lm-bt-txt{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;fill:#E6ECF2}
 .lam4 .lm-nome{font-family:var(--display);font-weight:600;font-size:24px;fill:#F4F2F8}
 /* o botão chama, até ser ligado */
@@ -5994,7 +5996,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v78.4';
+const VERSAO = 'v78.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -11654,6 +11656,8 @@ const EV4 = {
       /* virada a face, a máquina vazia; o metal entra aos 22,4 s */
       LAM4.el.classList.toggle('metal', t >= E.metal || LAM4.feito || LAM4.rodando);
       this.alerta4E.classList.toggle('on', acabou && !LAM4.feito && !LAM4.rodando);
+      /* (v78.5) a máquina só liga depois da narração */
+      LAM4.el.classList.toggle('cedo', !acabou && !LAM4.feito && !LAM4.rodando);
       /* acabada a narração, o play sai: quem faz a aula seguir é a folha
          sair toda da máquina */
       stage.classList.toggle('espera-fio', acabou && !LAM4.feito);
@@ -16185,8 +16189,9 @@ const LAM4 = {
     this.el = el;
     el.querySelector('.lm-bt').addEventListener('click', ev => {
       ev.stopPropagation();
-      /* virada a face, e com o metal já na mesa */
-      if (!el.closest('.cubo4E').classList.contains('virou') || !el.classList.contains('metal')) return;
+      /* virada a face, e com o metal já na mesa; (v78.5) e só acabada a
+         narração da "4A4": antes dela o botão fica apagado (.cedo) */
+      if (!el.closest('.cubo4E').classList.contains('virou') || !el.classList.contains('metal') || el.classList.contains('cedo')) return;
       this.liga();
     });
     el.addEventListener('pointerdown', ev => ev.stopPropagation());
@@ -16213,6 +16218,7 @@ const LAM4 = {
       this.feito = true;
       this.el.classList.remove('rodando');
       this.el.classList.add('feito');
+      this.desenha();   /* (v78.5) o botão passa a PRONTO */
       /* a folha saiu toda: a máquina cala, e a festa */
       this.roda(false);
       /* (uma cópia da máquina, a do quiz, faz a festa dela) */
