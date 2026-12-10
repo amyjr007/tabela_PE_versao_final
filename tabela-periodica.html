@@ -5967,7 +5967,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.4';
+const VERSAO = 'v77.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -11142,11 +11142,12 @@ const EV4 = {
                   poça, como ficou, na face da frente
      9,5 s        no "termômetros": o cubo vira, o TERMÔMETRO DE MERCÚRIO
      17,6 s       no "digitais": vira de novo, o TERMÔMETRO DIGITAL
-     25,3 s       no "garimpo": vira outra vez, a foto do GARIMPO
-                  (Imagens/garimpo.jpeg)
+     25,3 s       no "garimpo": vira outra vez, e na face o VÍDEO do mercúrio
+                  (videos/mercurio.mp4, sem som; v77.5: no lugar da foto do
+                  garimpo), que toca no relógio da narração (videoAx)
      fim          o Saquei, que leva à "4A1"
      Tudo função do relógio da narração. */
-  AX:{ para:8.5, cubo:9, gira:9.5, gira2:17.6, gira3:25.3, giraDura:0.9, cx:866, cy:440, esc:0.74 },
+  AX:{ para:8.5, cubo:9, gira:9.5, gira2:17.6, gira3:25.3, video:25.3, giraDura:0.9, cx:866, cy:440, esc:0.74 },
   sujaAx:false, cuboAx:null, fotoAx:false,
   cenaAx(m, t){
     const X = this.AX;
@@ -11174,7 +11175,27 @@ const EV4 = {
     cb.classList.toggle('virou3', p3 >= 1);
     /* a coluna de mercúrio sobe quando o termômetro chega */
     cb.classList.toggle('mede', t >= X.gira + X.giraDura);
+    this.videoAx(t);
     this.sujaAx = true;
+  },
+  /* (v77.5) O VÍDEO DO MERCÚRIO, na face do garimpo: o segundo dele é o da
+     narração menos AX.video. Com a narração a tocar, ele toca (e é puxado
+     de volta se escorregar mais de 0,3 s); pausada, ou fora do trecho, fica
+     parado no quadro daquele segundo. Sem som (muted) */
+  videoAx(t){
+    const v = this.vidAx;
+    if (!v) return;
+    const vt = t - this.AX.video, dur = v.duration || 0;
+    const dentro = dur > 0 && vt >= 0 && vt < dur;
+    if (dentro && !som.paused && trilhaAtual === '4Ax'){
+      v.playbackRate = som.playbackRate || 1;
+      if (Math.abs(v.currentTime - vt) > 0.3) v.currentTime = vt;
+      if (v.paused) v.play().catch(() => {});
+    } else {
+      if (!v.paused) v.pause();
+      const alvo = Math.max(0, Math.min(dur, vt));
+      if (dur > 0 && Math.abs(v.currentTime - alvo) > 0.05) v.currentTime = alvo;
+    }
   },
   /* a poça, como ela está agora, copiada para a face da frente (os ids do
      desenho trocados, para a cópia ter os filtros dela) */
@@ -11202,12 +11223,15 @@ const EV4 = {
       '<div class="face4C frente"><div class="ax-poca"></div><div class="ax-nome">Mercúrio</div></div>' +
       '<div class="face4C lado">' + termometroSVG() + '</div>' +
       '<div class="face4C tras">' + termometroDigitalSVG() + '</div>' +
-      '<div class="face4C esq"><img class="ax-foto" src="Imagens/garimpo.jpeg" alt="Garimpo de ouro"><div class="ax-nome ax-sobre">Garimpo</div></div>' +
+      '<div class="face4C esq"><video class="ax-foto" src="videos/mercurio.mp4" muted playsinline preload="auto" aria-label="Vídeo do mercúrio no garimpo"></video><div class="ax-nome ax-sobre">Garimpo</div></div>' +
       '</div>';
     m.appendChild(cb);
     this.cuboAx = cb;
+    this.vidAx = cb.querySelector('video');
+    this.vidAx.muted = true;
   },
   desfazAx(m){
+    if (this.vidAx && !this.vidAx.paused) this.vidAx.pause();
     if (this.cuboAx){
       /* (o cubo esmaece parado na face em que estava — o garimpo —, e só
          depois volta ao começo: voltar já mostrava a poça durante o fade) */
@@ -12809,6 +12833,7 @@ const EV4 = {
     if (this.real) this.soltaRealce();
     if (this.E4.raf) this.paraEletro();
     if (this.E5.raf) this.paraEletro(this.chGr());
+    if (this.vidAx && !this.vidAx.paused) this.vidAx.pause();   /* (v77.5) o vídeo do mercúrio */
     if (ESTANTE4.raf){ cancelAnimationFrame(ESTANTE4.raf); ESTANTE4.raf = 0; }
     ESTANTE4.zumbe(false);
     LAM4.roda(false);
