@@ -5962,7 +5962,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v76.8';
+const VERSAO = 'v76.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -14612,28 +14612,40 @@ function barra4SVG(){
     '<path d="M118,20 Q122,17.2 128,17.2" stroke="#fff" stroke-width="1" opacity=".7" fill="none"/>' +
   '</svg>';
 }
-/* a barra de GRAFITE (a "4B2"): a mesma forma da de metal, no cinza-chumbo
-   do grafite — escuro, acetinado (um brilho largo e baixo, sem o espelho
-   do aço) e com o grão fino dele */
+/* o GRAFITE (a "4B2"): (v76.9) um grafite de lapiseira — o cilindro fino e
+   comprido, deitado, no cinza-chumbo acetinado (um brilho largo e baixo, sem
+   o espelho do aço), com o grão fino dele, a ponta gasta à direita (a que
+   encosta no fio) e o corte reto à esquerda. Na mesma caixa de 170 × 56 da
+   barra de antes, para o toque no cobre ser o mesmo */
 function barraGrafiteSVG(){
-  return '<svg viewBox="0 0 170 56" aria-label="Barra de grafite" role="img">' +
+  const y = 26, r = 5.5, x0 = 10, x1 = 150;
+  return '<svg viewBox="0 0 170 56" aria-label="Grafite de lapiseira" role="img">' +
     '<defs>' +
-      '<linearGradient id="bg4-t" x1="0" y1="0" x2=".4" y2="1">' +
-        '<stop offset="0" stop-color="#8C9199"/><stop offset=".4" stop-color="#5B6068"/><stop offset="1" stop-color="#33373D"/></linearGradient>' +
-      '<linearGradient id="bg4-f" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#16181B"/><stop offset=".3" stop-color="#2E3237"/>' +
-        '<stop offset=".45" stop-color="#6A7077"/><stop offset=".6" stop-color="#3A3E44"/><stop offset="1" stop-color="#1B1D21"/></linearGradient>' +
+      '<linearGradient id="bg4-c" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#2A2D32"/><stop offset=".22" stop-color="#7C828A"/>' +
+        '<stop offset=".38" stop-color="#A3A9B0"/><stop offset=".55" stop-color="#4A4F56"/>' +
+        '<stop offset="1" stop-color="#15171A"/></linearGradient>' +
+      '<linearGradient id="bg4-p" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="#5A5F66"/><stop offset="1" stop-color="#2A2D32"/></linearGradient>' +
       '<filter id="bg4-grao" x="0" y="0" width="100%" height="100%">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/>' +
-        '<feColorMatrix values="0 0 0 0 .8  0 0 0 0 .82  0 0 0 0 .86  .9 0 0 0 -.45"/>' +
+        '<feTurbulence type="fractalNoise" baseFrequency="1.4 .6" numOctaves="2" seed="4"/>' +
+        '<feColorMatrix values="0 0 0 0 .8  0 0 0 0 .82  0 0 0 0 .86  .9 0 0 0 -.5"/>' +
         '<feComposite in2="SourceGraphic" operator="in"/></filter>' +
+      '<filter id="bg4-sombra" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="2"/></filter>' +
     '</defs>' +
-    '<polygon points="16,14 140,6 162,20 40,30" fill="url(#bg4-t)"/>' +
-    '<polygon points="40,30 162,20 162,42 40,52" fill="url(#bg4-f)"/>' +
-    '<polygon points="16,14 40,30 40,52 16,36" fill="#1E2024"/>' +
-    '<polygon points="16,14 140,6 162,20 40,30 40,52 162,42 162,20 140,6" fill="#fff" filter="url(#bg4-grao)" opacity=".35"/>' +
-    '<path d="M40,30 L162,20" stroke="#A9AFB6" stroke-width="1" opacity=".5" fill="none"/>' +
-    '<text class="bg-nome" x="100" y="40" text-anchor="middle" transform="rotate(-4.7 100 40)">GRAFITE</text>' +
+    /* a sombra no chão */
+    '<ellipse cx="' + ((x0 + x1) / 2 + 4) + '" cy="' + (y + r + 5) + '" rx="' + ((x1 - x0) / 2 + 6) + '" ry="2.6" fill="#000" opacity=".5" filter="url(#bg4-sombra)"/>' +
+    /* o corpo, e a ponta gasta (um cone curto e arredondado) */
+    '<rect x="' + x0 + '" y="' + (y - r) + '" width="' + (x1 - x0) + '" height="' + (2 * r) + '" fill="url(#bg4-c)"/>' +
+    '<path d="M' + x1 + ',' + (y - r) + ' Q' + (x1 + 8) + ',' + (y - r + 1) + ' ' + (x1 + 11) + ',' + (y - 1.2) +
+      ' Q' + (x1 + 12) + ',' + y + ' ' + (x1 + 11) + ',' + (y + 1.2) + ' Q' + (x1 + 8) + ',' + (y + r - 1) + ' ' + x1 + ',' + (y + r) + ' Z" fill="url(#bg4-c)"/>' +
+    /* o grão, por cima de tudo */
+    '<rect x="' + x0 + '" y="' + (y - r) + '" width="' + (x1 + 12 - x0) + '" height="' + (2 * r) + '" fill="#fff" filter="url(#bg4-grao)" opacity=".3"/>' +
+    /* o corte reto da esquerda: a seção do cilindro */
+    '<ellipse cx="' + x0 + '" cy="' + y + '" rx="1.8" ry="' + r + '" fill="url(#bg4-p)"/>' +
+    /* o brilho acetinado, largo e baixo, ao longo */
+    '<path d="M' + (x0 + 4) + ',' + (y - 2.6) + ' L' + (x1 + 2) + ',' + (y - 2.6) + '" stroke="#D4D9DE" stroke-width="1.1" opacity=".45" stroke-linecap="round"/>' +
+    '<text class="bg-nome" x="' + ((x0 + x1) / 2) + '" y="' + (y + r + 15) + '" text-anchor="middle">GRAFITE</text>' +
   '</svg>';
 }
 /* a linha quebrada do arco, sorteada de novo a cada vez */
