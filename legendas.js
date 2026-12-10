@@ -784,6 +784,15 @@ var LEGENDAS = {
     [22.85,25.56,"o mercúrio, que é um metal líquido."],
     [26.38,31.24,"Aliás, parece estranha a expressão metal líquido, mas é isso mesmo."]
   ],
+  "audio_tabela_4A_de_novo": [
+    [0,3.51,"Muito bem, você quer relembrar os metais."],
+    [3.51,8.48,"Vamo lá: os metais formam a maior parte dos elementos da tabela periódica"],
+    [8.48,11.16,"e são facilmente reconhecidos por um conjunto"],
+    [11.16,14.72,"de propriedades físicas e químicas bem marcantes."],
+    [14.72,18.48,"Por exemplo, nas condições padrão de temperatura e pressão,"],
+    [18.48,22.27,"os metais são todos sólidos, com uma única e famosa exceção:"],
+    [22.27,25.76,"o mercúrio. Que é um metal líquido."]
+  ],
   "audio_tabela_4A1": [
     [0,3.55,"Outra característica facilmente reconhecível dos metais"],
     [3.55,5.88,"é o que chamamos de brilho metálico."],

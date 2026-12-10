@@ -5967,7 +5967,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.3';
+const VERSAO = 'v77.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7230,7 +7230,7 @@ const TRILHAS = {
   '3.6':  'Audios/audio_tabela_3.6_v2.mp3',   /* questão 04: o carrossel (voz 2) */
   '3.7':  'Audios/audio_tabela_3.7_v2.mp3',   /* as questões 08 a 10: tocar no período e na família */
   '4':    'Audios/audio_tabela_4.mp3',     /* o slide 5: os tipos — as três classes */
-  '4A':   'Audios/audio_tabela_4A.mp3',    /* escolhidos os metais */
+  '4A':   'Audios/audio_tabela_4A.mp3',    /* escolhidos os metais (v77.4: escolhidos de novo, já vistos, a audio_tabela_4A_de_novo — urlDa4A) */
   '4Ax':   'Audios/Audio_tabela_4Ax_v2.mp3',    /* depois do toque no mercúrio: o termômetro e o garimpo (v77.3: regravada, 49 s) */
   '4A1':   'Audios/audio_tabela_4A1.mp3',    /* depois do Saquei: o brilho metálico */
   '4A2':   'Audios/audio_tabela_4A2.mp3',    /* depois do Saquei: o calor e a eletricidade */
@@ -7976,6 +7976,12 @@ function urlDa12(){
 function urlDa4B2(){
   return EV4.feitas.has('metais') ? TRILHAS['4B2'] : 'Audios/audio_tabela_4B2B.mp3';
 }
+/* (v77.4) a "4A" escolhida de novo, com os metais já vistos: "Muito bem, você
+   quer relembrar os metais…". A cena corre nos segundos da "4A" de sempre
+   (MAPA_4A_DE_NOVO) */
+function urlDa4A(){
+  return EV4.feitas.has('metais') ? 'Audios/audio_tabela_4A_de_novo.mp3' : TRILHAS['4A'];
+}
 function carregaTrilha(i){
   if (trilhaAtual === i) return;
   trilhaAtual = i;
@@ -7985,7 +7991,7 @@ function carregaTrilha(i){
   viraQuiz(false);
   som.pause();
   som.removeAttribute('src');
-  const url = i === '1.2' ? urlDa12() : i === '4B2' ? urlDa4B2() : TRILHAS[i];
+  const url = i === '1.2' ? urlDa12() : i === '4B2' ? urlDa4B2() : i === '4A' ? urlDa4A() : TRILHAS[i];
   mostraBotaoSom(!!url);
   if (!url){ marcaSemSom(); return; }
   som.src = url;
@@ -10463,6 +10469,12 @@ const ENTRE_4 = (pts) => t => {
 /* (v76.8) a versão B da "4B2" levada aos segundos da A, pelas mesmas palavras */
 const MAPA_4B2B = ENTRE_4([[0, 0], [8.08, 7.92], [10.16, 9.92], [16.0, 16.16], [17.68, 17.68],
                            [19.36, 19.36], [25.24, 25.28], [28.96, 28.88]]);
+/* (v77.4) a "4A" de novo levada aos segundos da de sempre, pelas mesmas
+   palavras: "Os metais formam", "propriedades", "Por exemplo", "os metais
+   são", "o mercúrio" (o Hg cresce), "Que" (a poça já surgiu), e "metal
+   líquido", que é digitado enquanto é dito (na de sempre, aos 29 s) */
+const MAPA_4A_DE_NOVO = ENTRE_4([[0, 0], [4.40, 3.32], [11.28, 11.38], [14.72, 14.48], [18.48, 18.32],
+                                 [23.16, 23.0], [24.24, 25.6], [24.64, 29.0], [25.47, 29.9], [25.76, 31.3]]);
 const FINAIS_4 = {
   '4A5f':{ de:'4A5', quiz:27.5,
            mapa:ENTRE_4([[0, 0], [6.66, 6.76], [9.28, 11.0], [9.78, 11.6], [10.29, 12.1], [12.4, 22.24],
@@ -10609,6 +10621,7 @@ const EV4 = {
     if (['4C4', '4C4f'].includes(tr)) this.feitas.add('nobres');
     const final = FINAIS_4[tr];
     if (final){ tr = final.de; t = final.mapa ? final.mapa(t) : t; }
+    if (tr === '4A' && /4A_de_novo/.test(som.src)) t = MAPA_4A_DE_NOVO(t);
     if (tr === '4'){
       const l = this.luzes.find(x => t >= x.de && t < x.ate);
       if (l) luz = l.luz;
