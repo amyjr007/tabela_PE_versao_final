@@ -1384,22 +1384,20 @@ var LEGENDAS = {
     [0,2.12,"Tá bom, vou mudar as questões."],
     [2.32,3.36,"Lá vai a primeira."]
   ],
-  "Audio_tabela_4Ax": [
-    [0,2.98,"Você sabia que o mercúrio, por ser o único metal líquido"],
-    [2.98,5.96,"em condições ambientes e se dilatar de forma"],
-    [5.96,8.93,"muito uniforme com o calor, era usado antigamente"],
-    [8.93,11.41,"naqueles termômetros analógicos de vidro?"],
-    [11.91,14.89,"Pois é, mas por ser altamente"],
-    [14.89,17.87,"tóxico para o nosso organismo, ele acabou sendo substituído"],
-    [17.87,20.85,"por modelos digitais, com tecnologias mais modernas."],
-    [20.85,23.82,"Outra curiosidade é que o mercúrio"],
-    [23.82,26.8,"é utilizado em garimpos para a extração de ouro,"],
-    [26.8,29.78,"graças à sua capacidade de se misturar e"],
-    [29.78,32.76,"formar uma liga metálica especial chamada amálgama."],
-    [32.76,35.74,"Trata-se de uma prática perigosa"],
-    [35.74,38.71,"e hoje proibida, devido aos graves danos"],
-    [38.71,41.69,"que os seus vapores e resíduos causam"],
-    [41.69,43.73,"à nossa saúde e ao meio ambiente."]
+  "Audio_tabela_4Ax_v2": [
+    [0,4.72,"Você sabia que o mercúrio, por ser o único metal líquido em condições ambientes"],
+    [4.72,9.04,"e se dilatar de forma muito uniforme com o calor, era usado antigamente"],
+    [9.04,12.07,"naqueles termômetros analógicos de vidro?"],
+    [12.07,15.44,"Pois é... Mas por ser tóxico pro nosso organismo"],
+    [15.44,18.56,"ele acabou sendo substituído por modelos digitais"],
+    [18.56,21.42,"que usam tecnologias mais modernas."],
+    [21.42,25.12,"Aqui na Amazônia, o mercúrio tem uma história bem mais séria."],
+    [25.12,28.88,"No garimpo, ele é misturado à terra pra \"agarrar\" o ouro"],
+    [28.88,31.6,"e formar uma liga chamada amálgama."],
+    [31.6,36.55,"Depois, a liga é aquecida, o mercúrio evapora e o ouro fica."],
+    [36.55,40.8,"O problema é que esse mercúrio vai parar nos rios e nos peixes."],
+    [40.8,45.32,"E quem mais sofre são os povos indígenas e as comunidades ribeirinhas,"],
+    [45.32,49.28,"que têm o peixe como base da alimentação, como no rio Tapajós."]
   ],
   "congratsHg": [
     [0,2.98,"Caramba! Você lembrou que o mercúrio é o único"],

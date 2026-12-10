@@ -5967,7 +5967,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.2';
+const VERSAO = 'v77.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7231,7 +7231,7 @@ const TRILHAS = {
   '3.7':  'Audios/audio_tabela_3.7_v2.mp3',   /* as questões 08 a 10: tocar no período e na família */
   '4':    'Audios/audio_tabela_4.mp3',     /* o slide 5: os tipos — as três classes */
   '4A':   'Audios/audio_tabela_4A.mp3',    /* escolhidos os metais */
-  '4Ax':   'Audios/Audio_tabela_4Ax.mp3',    /* depois do toque no mercúrio: o termômetro e o garimpo */
+  '4Ax':   'Audios/Audio_tabela_4Ax_v2.mp3',    /* depois do toque no mercúrio: o termômetro e o garimpo (v77.3: regravada, 49 s) */
   '4A1':   'Audios/audio_tabela_4A1.mp3',    /* depois do Saquei: o brilho metálico */
   '4A2':   'Audios/audio_tabela_4A2.mp3',    /* depois do Saquei: o calor e a eletricidade */
   '4A3':   'Audios/audio_tabela_4A3.mp3',    /* depois do Saquei: a ductilidade e a fieira */
@@ -11122,16 +11122,18 @@ const EV4 = {
   /* ---- A "4Ax": O MERCÚRIO NO DIA A DIA (depois do toque na poça) ----
      0 s          a cena da "4A" fica parada no fim dela, e a poça continua
                   a se deixar mexer
-     9 s          a poça volta à forma dela (o dedo solto) e não pega mais
+     (v77.3: os tempos da 4Ax regravada, cada um na palavra dele)
+     8,5 s        a poça volta à forma dela (o dedo solto) e não pega mais
                   o dedo
-     9,5 s        no lugar dela (e do "Metal líquido") entra um cubo, com a
+     9 s          no lugar dela (e do "Metal líquido") entra um cubo, com a
                   poça, como ficou, na face da frente
-     10 s         o cubo vira: o TERMÔMETRO DE MERCÚRIO, de vidro
-     19 s         vira de novo: o TERMÔMETRO DIGITAL
-     25 s         vira outra vez: a foto do GARIMPO (Imagens/garimpo.jpeg)
+     9,5 s        no "termômetros": o cubo vira, o TERMÔMETRO DE MERCÚRIO
+     17,6 s       no "digitais": vira de novo, o TERMÔMETRO DIGITAL
+     25,3 s       no "garimpo": vira outra vez, a foto do GARIMPO
+                  (Imagens/garimpo.jpeg)
      fim          o Saquei, que leva à "4A1"
      Tudo função do relógio da narração. */
-  AX:{ para:9, cubo:9.5, gira:10, gira2:19, gira3:25, giraDura:0.9, cx:866, cy:440, esc:0.74 },
+  AX:{ para:8.5, cubo:9, gira:9.5, gira2:17.6, gira3:25.3, giraDura:0.9, cx:866, cy:440, esc:0.74 },
   sujaAx:false, cuboAx:null, fotoAx:false,
   cenaAx(m, t){
     const X = this.AX;
