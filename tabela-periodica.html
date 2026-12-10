@@ -5985,7 +5985,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.8';
+const VERSAO = 'v77.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -11166,9 +11166,16 @@ const EV4 = {
      17,6 s       no "digitais": vira de novo, o TERMÔMETRO DIGITAL
      25,3 s       no "garimpo": vira outra vez, e na face o VÍDEO do mercúrio
                   (videos/mercurio.mp4, sem som; v77.5: no lugar da foto do
-                  garimpo), que toca no relógio da narração (videoAx)
+                  garimpo), que toca no relógio da narração (videoAx): do
+                  quadro 2,00 s aos 25,3 s ao 4,47 s aos 32,5 s e ao 6,58 s aos
+                  38 s, e fica parado nele até o fim (VIDEO_AX)
      fim          o Saquei, que leva à "4A1"
      Tudo função do relógio da narração. */
+  /* (v77.9) VIDEO_AX: [segundo da narração, segundo do vídeo] — os quadros que
+     o professor escolheu (no painel da tecla V). Entre dois pontos o vídeo
+     toca na velocidade que o leva de um ao outro; antes do primeiro fica no
+     quadro dele, depois do último fica parado no último */
+  VIDEO_AX:[[25.3, 2.00], [32.5, 4.47], [38.0, 6.58]],
   AX:{ para:8.5, cubo:9, gira:9.5, gira2:17.6, gira3:25.3, video:25.3, giraDura:0.9, cx:866, cy:440, esc:0.74 },
   sujaAx:false, cuboAx:null, fotoAx:false,
   cenaAx(m, t){
@@ -11208,16 +11215,26 @@ const EV4 = {
   videoAx(t){
     const v = this.vidAx;
     if (!v) return;
-    const vt = t - this.AX.video, dur = v.duration || 0;
-    const dentro = dur > 0 && vt >= 0 && vt < dur;
-    if (dentro && !som.paused && trilhaAtual === '4Ax'){
-      v.playbackRate = som.playbackRate || 1;
-      if (Math.abs(v.currentTime - vt) > 0.3) v.currentTime = vt;
+    /* (v77.9) o segundo do vídeo e a velocidade dele, pelos pontos do VIDEO_AX */
+    const P = this.VIDEO_AX, n = P.length;
+    let vt, ritmo = 0;
+    if (t <= P[0][0]) vt = P[0][1];
+    else if (t >= P[n - 1][0]) vt = P[n - 1][1];
+    else for (let i = 0; i < n - 1; i++){
+      const [a0, b0] = P[i], [a1, b1] = P[i + 1];
+      if (t < a1){ ritmo = (b1 - b0) / (a1 - a0); vt = b0 + (t - a0) * ritmo; break; }
+    }
+    const dur = v.duration || 0;
+    if (dur > 0) vt = Math.min(vt, dur - 0.02);
+    if (ritmo > 0 && !som.paused && trilhaAtual === '4Ax'){
+      /* tocando: na velocidade do trecho (e na da narração), puxado de volta
+         se escorregar mais de 0,15 s */
+      v.playbackRate = Math.max(0.0625, ritmo * (som.playbackRate || 1));
+      if (Math.abs(v.currentTime - vt) > 0.15) v.currentTime = vt;
       if (v.paused) v.play().catch(() => {});
     } else {
       if (!v.paused) v.pause();
-      const alvo = Math.max(0, Math.min(dur, vt));
-      if (dur > 0 && Math.abs(v.currentTime - alvo) > 0.05) v.currentTime = alvo;
+      if (dur > 0 && Math.abs(v.currentTime - vt) > 0.04) v.currentTime = vt;
     }
   },
   /* a poça, como ela está agora, copiada para a face da frente (os ids do
