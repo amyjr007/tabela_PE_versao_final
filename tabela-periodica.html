@@ -1202,6 +1202,22 @@ html.celular .titulo4A{font-size:36px;margin-top:9px}
 .cuboAx .ax-nome{position:absolute;left:0;right:0;bottom:34px;text-align:center;
   font:600 30px var(--display);color:#F4F2F8;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .cuboAx .ax-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* (v77.8) O PAINEL DO VÍDEO (tecla V, para o professor): o vídeo grande, a
+   barra para passar as cenas e os segundos exatos, para a sincronia */
+#painel-video{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:9999;width:min(640px,94vw);
+  padding:14px 16px 12px;border-radius:16px;background:rgba(14,13,22,.94);color:#EEF0F6;
+  box-shadow:0 18px 50px rgba(0,0,0,.55);font:14px var(--display),system-ui,sans-serif}
+#painel-video[hidden]{display:none}
+#painel-video video{display:block;width:100%;border-radius:10px;background:#000}
+#painel-video input[type=range]{width:100%;margin:12px 0 6px;accent-color:#E8B54A;cursor:pointer}
+#painel-video .pv-linha{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#painel-video .pv-tempo{font:700 18px ui-monospace,Consolas,monospace;color:#FFE3A0;min-width:9.5em}
+#painel-video .pv-narr{font:13px ui-monospace,Consolas,monospace;color:#AEB4C4;flex:1}
+#painel-video button{padding:6px 10px;border:0;border-radius:8px;background:#2C2A3E;color:#EEF0F6;cursor:pointer;font:inherit}
+#painel-video button:hover{background:#3C3954}
+#painel-video .pv-copia{background:#2F7A4A}
+#painel-video .pv-fecha{position:absolute;top:22px;right:24px;z-index:2;background:rgba(0,0,0,.6)}
+#painel-video .pv-ajuda{margin-top:6px;font-size:12px;color:#8C92A4}
 /* (v77.6) o vídeo do mercúrio, inteiro na face (é 16:9: sobram faixas escuras em cima e embaixo) */
 .cuboAx video.ax-foto{object-fit:contain;background:#0B0A12}
 .cuboAx .ax-sobre{bottom:0;padding:70px 0 26px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
@@ -5969,7 +5985,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v77.7';
+const VERSAO = 'v77.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -32151,8 +32167,109 @@ montaAjuste();
 /* a tela gira ou muda de tamanho: o celular pode deixar de o ser */
 addEventListener('resize', ajusteNoSlide);
 
+/* (v77.8) O PAINEL DO VÍDEO — ferramenta do professor, aberta com a tecla V no
+   slide dos tipos (o tópico 4). Uma cópia grande do vídeo do mercúrio, com uma
+   barra para passar as cenas, os botões de quadro a quadro, o segundo exato
+   do vídeo e o da narração, e o Copiar. Não mexe no vídeo da cena. Com ele
+   aberto, as teclas são dele: ← → um quadro, Shift+← → um segundo, espaço
+   toca/pausa, C copia, V ou Esc fecha. */
+const PAINEL_VIDEO = {
+  el:null, v:null, barra:null, txt:null, narr:null, raf:0, QUADRO:1 / 30,
+  aberto(){ return !!this.el && !this.el.hidden; },
+  cria(){
+    if (this.el) return;
+    const el = document.createElement('div');
+    el.id = 'painel-video';
+    el.hidden = true;
+    el.innerHTML = '<video src="videos/mercurio.mp4" muted playsinline preload="auto"></video>' +
+      '<input type="range" min="0" max="10" step="0.01" value="0" aria-label="Segundo do vídeo">' +
+      '<div class="pv-linha">' +
+        '<button type="button" data-p="-1">−1 s</button><button type="button" data-p="-q">◀ quadro</button>' +
+        '<button type="button" data-p="toca">▶ / ❚❚</button>' +
+        '<button type="button" data-p="q">quadro ▶</button><button type="button" data-p="1">+1 s</button>' +
+        '<span class="pv-tempo"></span>' +
+        '<button type="button" class="pv-copia" data-p="copia">Copiar</button>' +
+        '</div>' +
+      '<button type="button" class="pv-fecha" data-p="fecha" aria-label="Fechar">✕</button>' +
+      '<div class="pv-linha"><span class="pv-narr"></span></div>' +
+      '<div class="pv-ajuda">← → um quadro · Shift+← → um segundo · espaço toca/pausa · C copia · V ou Esc fecha</div>';
+    document.body.appendChild(el);
+    this.el = el; this.v = el.querySelector('video'); this.barra = el.querySelector('input');
+    this.txt = el.querySelector('.pv-tempo'); this.narr = el.querySelector('.pv-narr');
+    this.v.muted = true;
+    this.v.addEventListener('loadedmetadata', () => { this.barra.max = this.v.duration.toFixed(2); this.mostra(); });
+    this.barra.addEventListener('input', () => { this.v.pause(); this.v.currentTime = +this.barra.value; this.mostra(); });
+    el.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const b = ev.target.closest('button');
+      if (b) this.faz(b.dataset.p);
+    });
+    el.addEventListener('pointerdown', ev => ev.stopPropagation());
+  },
+  faz(p){
+    const v = this.v, d = v.duration || 0;
+    const vai = x => { v.pause(); v.currentTime = Math.max(0, Math.min(d, x)); };
+    if (p === 'toca'){ if (v.paused) v.play().catch(() => {}); else v.pause(); }
+    else if (p === 'q') vai(v.currentTime + this.QUADRO);
+    else if (p === '-q') vai(v.currentTime - this.QUADRO);
+    else if (p === '1') vai(v.currentTime + 1);
+    else if (p === '-1') vai(v.currentTime - 1);
+    else if (p === 'copia') this.copia();
+    else if (p === 'fecha') this.abre(false);
+    this.mostra();
+  },
+  seg(x){ return x.toFixed(2).replace('.', ','); },
+  texto(){
+    const n = trilhaAtual === '4Ax' ? '  |  narração 4Ax ' + this.seg(som.currentTime) + ' s' : '';
+    return 'vídeo ' + this.seg(this.v.currentTime) + ' s' + n;
+  },
+  mostra(){
+    if (!this.v) return;
+    this.txt.textContent = 'vídeo ' + this.seg(this.v.currentTime) + ' s';
+    if (document.activeElement !== this.barra) this.barra.value = this.v.currentTime.toFixed(2);
+    else this.barra.value = this.v.currentTime.toFixed(2);
+    this.narr.textContent = trilhaAtual === '4Ax'
+      ? 'narração 4Ax: ' + this.seg(som.currentTime) + ' s  (o vídeo começa aos ' + this.seg(EV4.AX.video) + ' s dela)'
+      : 'narração: ' + (trilhaAtual === -1 ? '—' : trilhaAtual) + ' (a do vídeo é a 4Ax)';
+  },
+  copia(){
+    const t = this.texto();
+    const cai = () => {
+      const a = document.createElement('textarea');
+      a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      a.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(cai); else cai();
+    TP.diz('Copiado: ' + t);
+  },
+  abre(sim){
+    if (sim) this.cria();
+    if (!this.el) return;
+    this.el.hidden = !sim;
+    cancelAnimationFrame(this.raf);
+    if (sim){
+      const roda = () => { this.mostra(); this.raf = requestAnimationFrame(roda); };
+      roda();
+    } else this.v.pause();
+  },
+  tecla(ev){
+    const k = ev.key;
+    if (k === 'v' || k === 'V' || k === 'Escape') this.abre(false);
+    else if (k === 'ArrowRight') this.faz(ev.shiftKey ? '1' : 'q');
+    else if (k === 'ArrowLeft') this.faz(ev.shiftKey ? '-1' : '-q');
+    else if (k === ' ') this.faz('toca');
+    else if (k === 'c' || k === 'C') this.copia();
+    else return false;
+    ev.preventDefault();
+    return true;
+  }
+};
+
 addEventListener('keydown', ev => {
   const k = ev.key;
+  /* (v77.8) o painel do vídeo aberto: o teclado é dele */
+  if (PAINEL_VIDEO.aberto()){ PAINEL_VIDEO.tecla(ev); return; }
   /* com o pop-up do nome aberto, o teclado é da escrita; o Esc segue sem nome */
   if (NOME.aberto()){
     if (k === 'Escape'){ NOME.segue(); ev.preventDefault(); }
@@ -32190,6 +32307,8 @@ addEventListener('keydown', ev => {
   }
   if (k === 'Escape' && !coordsCx.hidden){ coordsCx.hidden = true; ev.preventDefault(); return; }
   if (k === 'g' || k === 'G'){ modoMontagem(); ev.preventDefault(); return; }
+  /* (v77.8) V: o painel do vídeo do mercúrio, no slide dos tipos */
+  if ((k === 'v' || k === 'V') && atual === 4 && !ev.ctrlKey && !ev.metaKey){ PAINEL_VIDEO.abre(true); ev.preventDefault(); return; }
   if (naMontagem() && (k === 'r' || k === 'R')){ refazLayout(); ev.preventDefault(); return; }
   /* com a visão geral aberta, o teclado é só dela: as setas não podem
      trocar o slide por baixo de quem está a escolher um */
