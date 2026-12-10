@@ -4276,6 +4276,10 @@ body.montagem .foto5{opacity:1;pointer-events:auto}
    que a escala se ancora, para o quadro crescer para baixo quando a
    resposta é escrita; vale para todas as perguntas) */
 .quiz3.q4{left:323px;width:640px;top:66px;transform:scale(1.18);transform-origin:50% 0}
+/* (v76.0) a pergunta do quiz do tópico 3 (a única sem .q2), no lugar novo da
+   montagem: o centro em x 622, y 97, 755 de largura, a 1,18 — o alto em
+   97 − 98 × 1,18 / 2 ≈ 39 */
+.quiz3.q4:not(.q2){left:244.5px;width:755px;top:39.2px}
 /* A MESA NO QUIZ do slide 4 (o arranjo da montagem do professor): ela
    desce 12 px e anda 4 px; os números ficam do tamanho do "1" de cima
    (39 px), e os das colunas sobem cada um até ao topo da sua coluna, em
@@ -4497,6 +4501,44 @@ html.celular .slide:is(.quiz10, .quiz10b) .quiz3.q4.q2.q5 .q3-msg{font-size:20px
 .rd-msg{max-width:190px;font-family:var(--display);font-size:13px;font-weight:600;line-height:1.3;text-align:center}
 .rd-msg:empty{display:none}
 .rd-msg.ok{color:#1F9D55}
+/* (v75.9) A CAIXA COMPACTA da questão 04 em diante: no vão acima do 3B e
+   do 4B, presa pela esquerda; o elemento ao lado das duas rodas, o
+   confirmar e a resposta por baixo, de ponta a ponta */
+.roda4.compacta{display:grid;grid-template-columns:auto auto;grid-template-areas:"el col" "ok ok" "msg msg";
+  align-items:center;column-gap:12px;row-gap:6px;padding:8px 12px 9px;border-radius:12px;
+  transform:none;animation-name:rodaEntraC}
+@keyframes rodaEntraC{
+  0%  {transform:scale(.1) rotate(-15deg);opacity:0}
+  55% {transform:scale(1.15) rotate(5deg);opacity:1}
+  80% {transform:scale(.96) rotate(-2deg);opacity:1}
+  100%{transform:none;opacity:1}
+}
+/* pousada, a entrada acaba de vez (senão o fim dela prendia o transform,
+   e na montagem a peça saltava meia caixa) */
+.roda4.compacta.pousada{animation:none}
+.roda4.compacta.treme{animation:rodaTremeC .4s ease}
+@keyframes rodaTremeC{
+  0%,100%{transform:none}
+  20%{transform:translateX(-7px)} 40%{transform:translateX(7px)}
+  60%{transform:translateX(-4px)} 80%{transform:translateX(4px)}
+}
+.roda4.compacta.sai{animation:rodaSaiC .35s ease forwards}
+@keyframes rodaSaiC{to{transform:scale(.6);opacity:0}}
+.roda4.compacta.certa{transform:scale(1.05)}
+.roda4.compacta, .roda4.compacta.treme, .roda4.compacta.sai{transform-origin:50% 50%}
+.roda4.compacta .rd-el{grid-area:el;min-width:58px;gap:2px}
+.roda4.compacta .rd-el span{font-size:12px}
+.roda4.compacta .rd-el b{font-size:32px}
+.roda4.compacta .rd-el em{font-size:11.5px}
+.roda4.compacta .rd-colunas{grid-area:col;gap:8px}
+.roda4.compacta .rd-col{gap:2px}
+.roda4.compacta .rd-tit{font-size:10.5px}
+.roda4.compacta .rd-roda{width:44px;height:84px}
+.roda4.compacta .rd-pad, .roda4.compacta .rd-v{height:28px}
+.roda4.compacta .rd-v{font-size:13px}
+.roda4.compacta .rd-v.atual{font-size:18px}
+.roda4.compacta .rd-ok{grid-area:ok;justify-self:stretch;padding:4px 10px;font-size:13px}
+.roda4.compacta .rd-msg{grid-area:msg;max-width:none;font-size:11.5px;justify-self:center}
 .rd-msg.dica{color:#9A6410;font-weight:500}
 .rd-ok{padding:6px 18px;border:1px solid var(--indigo-dim);border-radius:8px;cursor:pointer;
   font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.04em;
@@ -4583,6 +4625,7 @@ body.montagem .mesa .pc{cursor:move}
 /* e não perde o fundo branco com o realce da montagem (o dourado claro
    do :hover e da peça na mão) */
 body.montagem .quiz3.q4.solto{background:rgba(255,255,255,.96)!important}
+body.montagem .roda4.solto{background:rgba(255,255,255,.97)!important}
 /* e o cabeçalho clareia junto: no escuro, a letra escura some */
 .slide.quiz-escuro .title{color:#F3F0FB}
 .slide.quiz-escuro .subtitle{color:var(--ouro-luz)}
@@ -5919,7 +5962,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v75.8';
+const VERSAO = 'v76.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -20002,11 +20045,12 @@ const QUIZ4 = {
   rodaNova(c){
     const m = this.mesa();
     const b = document.createElement('div');
-    b.className = 'roda4';
-    b.style.left = (+c.dataset.grupo <= 9 ? xDaColuna(14.5) : xDaColuna(4.5)) + 'px';
-    /* presa pelo alto, sempre à mesma altura: a dica, quando vem, cresce
-       para baixo (e não sobe por cima do quadro da pergunta) */
-    b.style.top  = (TAB_TOPO + 3.5 * PASSO + 10 - 136) + 'px';
+    /* (v75.9) compacta, no vão entre o comando e os grupos B: acima do
+       3B e do 4B (ali não há elemento nenhum para tapar) */
+    b.className = 'roda4 compacta';
+    b.dataset.mont = 'carrossel-quiz-2';   /* na montagem (G), peça: move e cresce */
+    b.style.left = (xDaColuna(3) - LADO / 2) + 'px';
+    b.style.top  = (TAB_TOPO - 36) + 'px';
     const lista = n => '<div class="rd-pad"></div>' +
       Array.from({ length:n }, (_, i) => '<div class="rd-v">' + (i + 1) + '</div>').join('') +
       '<div class="rd-pad"></div>';
@@ -20032,7 +20076,7 @@ const QUIZ4 = {
      e se o navegador tomar o gesto para ele, chega o pointercancel e a mão
      larga. */
   giravel(r){
-    const H = 36, vs = [...r.querySelectorAll('.rd-v')];
+    const vs = [...r.querySelectorAll('.rd-v')], H = (vs[0] && vs[0].offsetHeight) || 36;
     const marca = () => {
       const i = Math.max(0, Math.min(vs.length - 1, Math.round(r.scrollTop / H)));
       if (r._alvo !== undefined && r._alvo !== null && i === r._alvo) r._alvo = null;
@@ -20105,7 +20149,8 @@ const QUIZ4 = {
   },
   valor(tipo){
     const r = this.roda.querySelector('.rd-roda[data-tipo="' + tipo + '"]');
-    const alvo = (r._alvo !== undefined && r._alvo !== null) ? r._alvo : Math.round(r.scrollTop / 36);
+    const h = (r.querySelector('.rd-v') || {}).offsetHeight || 36;
+    const alvo = (r._alvo !== undefined && r._alvo !== null) ? r._alvo : Math.round(r.scrollTop / h);
     return alvo + 1;
   },
   /* o confirmar: os dois certos, a festa; senão a caixa treme e fica
