@@ -4276,10 +4276,10 @@ body.montagem .foto5{opacity:1;pointer-events:auto}
    que a escala se ancora, para o quadro crescer para baixo quando a
    resposta é escrita; vale para todas as perguntas) */
 .quiz3.q4{left:323px;width:640px;top:66px;transform:scale(1.18);transform-origin:50% 0}
-/* (v76.0) a pergunta do quiz do tópico 3 (a única sem .q2), no lugar novo da
-   montagem: o centro em x 622, y 97, 755 de largura, a 1,18 — o alto em
-   97 − 98 × 1,18 / 2 ≈ 39 */
-.quiz3.q4:not(.q2){left:244.5px;width:755px;top:39.2px}
+/* (v76.1) a pergunta do quiz do tópico 3 (a única sem .q2), no lugar da
+   montagem: o centro em x 680, y 77, a 1,18 — o alto em
+   77 − 98 × 1,18 / 2 ≈ 19 */
+.quiz3.q4:not(.q2){left:302.5px;width:755px;top:19.2px}
 /* A MESA NO QUIZ do slide 4 (o arranjo da montagem do professor): ela
    desce 12 px e anda 4 px; os números ficam do tamanho do "1" de cima
    (39 px), e os das colunas sobem cada um até ao topo da sua coluna, em
@@ -5962,7 +5962,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v76.0';
+const VERSAO = 'v76.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -20049,8 +20049,10 @@ const QUIZ4 = {
        3B e do 4B (ali não há elemento nenhum para tapar) */
     b.className = 'roda4 compacta';
     b.dataset.mont = 'carrossel-quiz-2';   /* na montagem (G), peça: move e cresce */
-    b.style.left = (xDaColuna(3) - LADO / 2) + 'px';
-    b.style.top  = (TAB_TOPO - 36) + 'px';
+    /* (v76.1) o lugar da montagem do professor: o centro em x 357, y 225
+       do palco (a mesa do quiz está a 0,97: 70 px da mesa ≈ 68 do palco) */
+    b.style.left = (xDaColuna(3) - LADO / 2 + 70) + 'px';
+    b.style.top  = (TAB_TOPO - 35.5) + 'px';
     const lista = n => '<div class="rd-pad"></div>' +
       Array.from({ length:n }, (_, i) => '<div class="rd-v">' + (i + 1) + '</div>').join('') +
       '<div class="rd-pad"></div>';
