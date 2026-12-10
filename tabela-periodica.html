@@ -1218,9 +1218,14 @@ html.celular .titulo4A{font-size:36px;margin-top:9px}
 #painel-video .pv-copia{background:#2F7A4A}
 #painel-video .pv-fecha{position:absolute;top:22px;right:24px;z-index:2;background:rgba(0,0,0,.6)}
 #painel-video .pv-ajuda{margin-top:6px;font-size:12px;color:#8C92A4}
-/* (v77.6) o vídeo do mercúrio, inteiro na face (é 16:9: sobram faixas escuras em cima e embaixo) */
-.cuboAx video.ax-foto{object-fit:contain;background:#0B0A12}
-.cuboAx .ax-sobre{bottom:0;padding:70px 0 26px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+/* (v78.8) o vídeo do mercúrio sem as faixas escuras: uma tela 16:9 da mesma
+   área da face quadrada (586 × 330 em vez de 440 × 440), centrada nela e
+   passando um pouco dos lados; o nome "Garimpo" no pé do próprio vídeo */
+.cuboAx .face4C.esq{overflow:visible}
+.cuboAx video.ax-foto{inset:auto;left:50%;top:50%;width:586px;height:330px;
+  transform:translate(-50%,-50%);object-fit:cover;background:none;border-radius:16px}
+.cuboAx .ax-sobre{left:50%;right:auto;width:586px;transform:translateX(-50%);bottom:55px;
+  padding:60px 0 20px;border-radius:0 0 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 .cuboAx .ax-t{font:600 28px var(--display);fill:#F4F2F8}
 .cuboAx .ax-num{font:700 10px var(--display);fill:#2A2F38}
 .cuboAx .td-num{font:700 19px var(--mono);fill:#1C2A22}
@@ -5996,7 +6001,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v78.7';
+const VERSAO = 'v78.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
