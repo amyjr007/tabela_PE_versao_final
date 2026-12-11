@@ -6061,7 +6061,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.7';
+const VERSAO = 'v84.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22301,7 +22301,9 @@ const EV7 = {
     /* (v84.2) no fim da "7", à espera do toque nos dois bilhetes: o play sai
        e o ↺ fica no lugar dele */
     stage.classList.toggle('espera-7', trilhaAtual === '7' && som.ended && !naMontagem()
-      && !(window.QUIZ7L && QUIZ7L.aberto) && !(SERIES8.aberta.lan && SERIES8.aberta.act));
+      && !(window.QUIZ7L && QUIZ7L.aberto));
+    /* (v84.8) e continua fora enquanto a segunda série desce: só volta
+       quando a "7.1" começa */
     /* (no quiz do tópico 7, a narração está fora: a mesa é do quiz) */
     if (window.QUIZ7L && QUIZ7L.aberto) return;
     const t7 = this.relogio(t), monta = naMontagem();
