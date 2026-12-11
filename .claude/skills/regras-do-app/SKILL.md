@@ -54,3 +54,13 @@ Toda interação nova do aluno (tocar num card que funciona como botão, num bot
 - Use `vibra([ms])`, que já ignora o mouse, a montagem e a aba escondida. Um toque simples leva 6–12 ms; uma confirmação (Ligar, Pronto, Conferir), cerca de 20 ms.
 - O toque genérico já vibra pelo ouvinte global de `pointerdown`, para `button`, `.pc`, `[role="button"]`, `.bt5` e outros. Um elemento novo clicável tem de entrar nesse seletor, ou chamar `vibra` no próprio clique.
 - Acerto, erro e festa já vibram pelos efeitos (`VIBRA`).
+
+## 5. Todo texto gravado vai para o documento do Word
+
+Todo texto gravado ou regravado (narração, versão "de novo", comando ou dica de quiz) tem de constar em `Texto/Tabela_Periódica_textos_NOVA.docx`, no lugar do áudio dele.
+
+- Regravação: troque o texto antigo pelo novo, já com as correções, e marque no rótulo vermelho o arquivo novo (por exemplo "Audio_tabela_7.1 (regravado: audio_tabela_7.1_v2)").
+- Versão nova de um áudio (de novo, A/B): ponha um rótulo vermelho próprio logo depois do áudio original, dizendo quando ela toca.
+- Quiz: uma seção por tópico, com a questão em negrito, o comando e a dica (em roxo) de cada versão.
+- No documento, os números e as siglas ficam como na tela ("grupo 17", "8B"), não por extenso como no texto da voz.
+- Edite o XML (`word/document.xml`) sem refazer o resto do arquivo, e guarde uma cópia do original no scratchpad antes. O .docx não vai para o git (o .gitignore ignora `*.docx`): ele fica só na pasta do OneDrive.
