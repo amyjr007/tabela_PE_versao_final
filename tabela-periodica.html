@@ -6059,7 +6059,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.3';
+const VERSAO = 'v84.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7006,8 +7006,10 @@ const TP = {
 
     /* a faixa da linha atravessa a tabela toda e passa por baixo do
        número do período; a da coluna sobe até acima do número do grupo */
-    const b1 = mesa.querySelector('.banda-linha'),
-          b2 = mesa.querySelector('.banda-col');
+    /* (v84.4) as faixas da cruz: não as das cenas (as da "7" e as do tópico
+       10), que vêm antes delas na mesa e eram levadas para o lugar da cruz */
+    const b1 = mesa.querySelector('.banda-linha:not(.b7):not(.b106)'),
+          b2 = mesa.querySelector('.banda-col:not(.b7):not(.b106)');
     const alt = LADO + 14;
     b1.style.left   = (TAB_ESQ - 32) + 'px';
     b1.style.width  = (TAB_LARG + 64) + 'px';
@@ -7045,7 +7047,7 @@ const TP = {
     const sl = slideDaMesa(), mesa = sl && sl.querySelector('.mesa');
     if (!mesa) return;
     mesa.classList.remove('tem-cruz');
-    mesa.querySelectorAll('.banda').forEach(b => b.classList.remove('on'));
+    mesa.querySelectorAll('.banda:not(.b7)').forEach(b => b.classList.remove('on'));
     mesa.querySelectorAll('.eixo.acesa').forEach(e => e.classList.remove('acesa'));
     mesa.querySelectorAll('.ficha, .coords-el span').forEach(e => e.classList.remove('on'));
     this.todos().forEach(p => p.classList.remove('cruz','escolhido'));
@@ -10348,7 +10350,7 @@ const EV3 = {
     m.classList.toggle('tem-cruz', linha || coluna);
     this.cartas(m).forEach(p => p.classList.toggle('cruz',
       (linha && +p.dataset.linha === lin) || (coluna && +p.dataset.col === col)));
-    const b1 = m.querySelector('.banda-linha'), b2 = m.querySelector('.banda-col');
+    const b1 = m.querySelector('.banda-linha:not(.b7):not(.b106)'), b2 = m.querySelector('.banda-col:not(.b7):not(.b106)');
     if (linha){
       const alt = LADO + 14;
       b1.style.left = (TAB_ESQ - 32) + 'px';
@@ -22099,7 +22101,7 @@ const EV7 = {
     /* as três faixas: a da coluna 3 (da bolinha até à linha 7) e as das linhas 6 e 7 */
     const faixa = (cls, l, t, w, h) => {
       const b = document.createElement('div');
-      b.className = 'banda ' + cls;
+      b.className = 'banda ' + cls + ' b7';
       Object.assign(b.style, { left:l + 'px', top:t + 'px', width:w + 'px', height:h + 'px' });
       /* (por baixo dos cubos, como as da cruz: antes deles na mesa) */
       m.insertBefore(b, m.querySelector('.banda'));
