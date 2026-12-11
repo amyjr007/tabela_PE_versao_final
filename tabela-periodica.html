@@ -6045,7 +6045,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v83.6';
+const VERSAO = 'v83.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18575,7 +18575,7 @@ const QUESTOES_7 = [
         [29, 'O cobre de Carajás é representativo porque é muito usado.', 'nao', 'B'],
         [80, 'O mercúrio do garimpo é de transição, mesmo sendo líquido.', 'sim', 'B'],
         [11, 'O sódio do sal que conserva o pirarucu é de transição.', 'nao', 'A']]);
-      Object.assign(this, { z, julga, bloco, julgado:false });
+      Object.assign(this, { z, julga, bloco, julgado:false, v });
       this.balao = Q.pecaCentro('balao7', '<i>Um colega disse:</i><b>“' + frase + '”</b>', 640, 262, 640);
       this.bts = [['sim', 'Concordo', 520], ['nao', 'Discordo', 760]].map(([k, txt, x]) => {
         const b = Q.botao(txt, x, 370, () => this.julgar(Q, k, b));
@@ -18607,6 +18607,9 @@ const QUESTOES_7 = [
       /* entre as bandejas: à espera do arrasto */
       Q.poe(this.ficha, 640, 640, 1.15);
       this.ficha._casa = { x:640, y:640 };
+      /* (v83.7) "Agora arraste o alumínio / o mercúrio pro bloco correto." (voz 2) */
+      const g = Q.g, passo = Q.passo;
+      setTimeout(() => { if (Q.aberto && Q.g === g && Q.passo === passo) Q.falaUrl('Audios/quiz6_arraste_9' + this.v + '.mp3'); }, 350);
     },
     solta(Q, x, y){
       const b = this.bandejas.find(b => Q.dentro(x, y, b)), c = this.ficha;
@@ -18709,7 +18712,13 @@ const QUIZ7 = Object.assign(Object.create(QUIZ5), {
     const Q = this.itens[this.passo], m = Q && Q.falada && /quiz6_erro_(\d+)([AB]?)(?:_v\d+)?\.mp3/.exec(Q.falada.url);
     if (!m) return;
     const k = m[1] + (m[1] === '6' ? '' : m[2]);   /* (v83.1) a Q3 com um comando por versão: "Toque na família 7A / 1B" */
-    const a = new Audio('Audios/quiz6_cmd_' + k + '.mp3');
+    this.falaUrl('Audios/quiz6_cmd_' + k + '.mp3');
+  },
+  /* (v83.7) uma fala de comando avulsa (no lugar do comando: o erro, o
+     acerto e o fechar a cortam) */
+  falaUrl(url){
+    this.calaCmd();
+    const a = new Audio(url);
     Velocidade.aplicar(a);
     EFEITOS.add(a);
     a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
