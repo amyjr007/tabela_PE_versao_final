@@ -2089,12 +2089,13 @@ body.montagem .texto6{opacity:1;pointer-events:auto}
 .mesa.grupos .pc:is([data-col="3"],[data-col="4"],[data-col="5"],[data-col="6"],[data-col="7"],
   [data-col="8"],[data-col="9"],[data-col="10"],[data-col="11"],[data-col="12"]){--cor:#A6382F!important}
 .mesa.grupos .casa.serie,.mesa.grupos .casa.serie.act{
-  background:linear-gradient(145deg,#A3A1AE,#7E7C8B);border-color:rgba(255,255,255,.24);color:rgba(255,255,255,.92)}
+  background:rgba(166,56,47,.82);border-color:rgba(120,32,26,.55);color:rgba(255,255,255,.88)}
 .mesa.grupos .eixo[data-grupo]{opacity:0}
 /* os lantanídeos e os actinídeos são do bloco B: vermelhos também, mesmo
    sentados, na linha deles, debaixo das colunas 13 a 17 */
-/* (v82.2) o professor: no cinza do tópico 7, não no vermelho */
-.mesa.grupos .pc:is([data-fam="lantanideos"],[data-fam="actinideos"]){--cor:#77748A!important}
+/* (v82.3) de volta ao vermelho: são transição interna, grupo 3B (o cinza
+   fica para o tópico 7, onde as duas séries são o assunto) */
+.mesa.grupos .pc:is([data-fam="lantanideos"],[data-fam="actinideos"]){--cor:#A6382F!important}
 /* O QUIZ DO TÓPICO 6 (QUIZ7): as peças das dez questões (as do QUIZ5, e as
    novas: a letra do bloco, o cabeçalho romano, a moldura, o balão do
    colega, as etiquetas dos cabeçalhos). Os rótulos das famílias ficam
@@ -6043,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.2';
+const VERSAO = 'v82.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
