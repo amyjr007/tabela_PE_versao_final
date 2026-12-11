@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v85.7';
+const VERSAO = 'v85.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22203,6 +22203,13 @@ const EV7 = {
       d.textContent = B.txt;
       d.style.left = meio.toFixed(1) + 'px';
       d.style.top  = yDaLinha(2).toFixed(1) + 'px';
+      /* (v85.8) o "Transição interna" embaixo das séries, no meio entre as
+         colunas 7 e 8 (a montagem do professor): o centro 40 px abaixo da
+         linha dos actinídeos (que termina em 770) */
+      if (B.k === 'int'){
+        d.style.left = ((xDaColuna(7) + xDaColuna(8)) / 2).toFixed(1) + 'px';
+        d.style.top  = '810px';
+      }
       m.appendChild(d);
       this.blocos[B.k] = d;
     });
