@@ -4673,6 +4673,14 @@ body.montagem .roda4.solto{background:rgba(255,255,255,.97)!important}
 .slide.quiz-escuro .regua button.feito{background:rgba(207,198,245,.5)}
 .slide.quiz-escuro .title, .slide.quiz-escuro .subtitle, .slide.quiz-escuro .num,
 .slide.quiz-escuro .regua button{transition:color .5s ease, background .5s ease, border-color .5s ease}
+/* (v78.9) o mesmo cabeçalho claro quando a sala do slide dos tipos escurece
+   (o breu4 das classes acesas): o número, o título e os quadradinhos da régua */
+.slide:has(> .breu4.on) .title{color:#F3F0FB}
+.slide:has(> .breu4.on) .subtitle{color:var(--ouro-luz)}
+.slide:has(> .breu4.on) .num{color:#CFC6F5;opacity:.42}
+.slide:has(> .breu4.on) .regua button{border-color:rgba(207,198,245,.4)}
+.slide:has(> .breu4.on) .regua button.feito{background:rgba(207,198,245,.5)}
+.slide .title, .slide .subtitle, .slide .num, .slide .regua button{transition:color .5s ease, background .5s ease, border-color .5s ease}
 /* os números da tabela, no escuro: o índigo não se lê, passam a âmbar */
 .slide.quiz-escuro .eixo{color:rgba(243,240,251,.6)}
 /* no escuro, só a cor da letra: os períodos em azul e os grupos em
@@ -6001,7 +6009,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v78.8';
+const VERSAO = 'v78.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
