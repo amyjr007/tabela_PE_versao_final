@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.5';
+const VERSAO = 'v82.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -17513,6 +17513,20 @@ const EV6 = {
      os confetes e o funfare; acabado ele, a narração continua (as bolinhas
      das linhas, que voltam aqui, ficam) */
   festa:false,
+  async festeja8A(){
+    const passo = this.passo, vale = () => atual === 6 && this.passo === passo && !naMontagem();
+    this.festa = true;
+    confete();
+    const f = tocaEfeito('funfare');
+    tocaEfeito('applause');
+    await f;
+    if (!vale()){ this.festa = false; return; }
+    await tocaEfeito(vozDoAcerto(true).som);
+    this.festa = false;
+    if (!vale()) return;
+    await new Promise(ok => setTimeout(ok, 400));
+    if (vale()) tocaTrilha('6.8A');
+  },
   conquista(){
     this.pausou68 = true;
     this.festa = true;
@@ -17736,7 +17750,8 @@ const EV6 = {
     if (trilhaAtual === '6.8A'){
       if (t < this.s68A.pausa - 0.2) this.pausou68 = false;
       /* (só passando pelos 6,8 s: um salto para mais adiante não a dispara) */
-      else if (!this.pausou68 && !som.paused && t >= this.s68A.pausa && t < this.s68A.pausa + 1) this.conquista();
+      /* (v82.6) a festa passou para antes da narração (festeja8A): aqui não pausa mais */
+      else if (false && !this.pausou68 && !som.paused && t >= this.s68A.pausa && t < this.s68A.pausa + 1) this.conquista();
     }
     /* na "6.8B", as três do 8B, levantadas no toque, descem aos 2 s; na
        "6.8A", os gases nobres aos 3 s */
@@ -17991,7 +18006,10 @@ const EV6 = {
     tocaEfeito('right');
     clearTimeout(this.falaT);
     /* o 8B: a narração "6.8B" */
-    if (F.trilha) this.falaT = setTimeout(() => { if (atual === 6) tocaTrilha(F.trilha); }, 250);
+    /* (v82.6) o 8A: antes da "6.8A", a festa de um acerto de quiz (confete,
+       fanfarra, aplausos e a voz); acabada ela, a narração */
+    if (F.trilha === '6.8A') this.falaT = setTimeout(() => { if (atual === 6) this.festeja8A(); }, 250);
+    else if (F.trilha) this.falaT = setTimeout(() => { if (atual === 6) tocaTrilha(F.trilha); }, 250);
     if (F.fala) this.falaT = setTimeout(() => {
       if (atual !== 6) return;
       const fala = this.tocaFala('Audios/audio_tabela_' + F.fala + '.mp3');
