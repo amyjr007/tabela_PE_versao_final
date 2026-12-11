@@ -863,6 +863,22 @@ var LEGENDAS = {
     [50.12,55.4,"Se quiser ver sem pressa o estado físico de cada elemento nas condições ambientes,"],
     [55.4,57.74,"use os botões ali do lado do texto."]
   ],
+  "audio_tabela_4B_de_novo": [
+    [0,1.92,"Tá, bora ver os ametais de novo."],
+    [2.8,6.64,"Não esqueça que os ametais são também chamados de \"não metais\"."],
+    [7.42,10.56,"Os ametais ocupam uma faixa bem menor da tabela,"],
+    [10.64,13.68,"concentrada aqui, no canto superior direito da tabela."],
+    [14.32,19.84,"Mesmo sendo poucos, vários deles são fundamentais porque formam a base das moléculas"],
+    [19.96,22.48,"orgânicas e de toda a vida na Terra!"],
+    [23.17,27.04,"Porém, ao contrário dos metais — que são quase todos sólidos —,"],
+    [27.08,30.08,"os ametais são encontrados nos três estados físicos"],
+    [30.16,33.12,"nas condições padrão de temperatura e pressão."],
+    [33.5,38.08,"Podem ser gasosos, como o oxigênio que respiramos e o nitrogênio do ar;"],
+    [38.22,42.24,"podem ser sólidos, como o carvão de carbono e o enxofre amarelo;"],
+    [42.31,47.6,"e temos até um ametal líquido, o bromo, com sua cor castanho-avermelhada marcante."],
+    [48.16,52.16,"Se quiser ver sem o estado físico de cada elemento nas condições ambientes"],
+    [52.48,54.72,"use os botões ali do lado do texto."]
+  ],
   "audio_tabela_4B1_v2": [
     [0,2.4,"Sobre os aspectos visuais."],
     [2.4,5.92,"Se os metais chamam a atenção pelo reflexo reluzente,"],

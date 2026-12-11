@@ -6019,7 +6019,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.6';
+const VERSAO = 'v79.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -8034,6 +8034,12 @@ function urlDa4B2(){
 function urlDa4A(){
   return EV4.feitas.has('metais') ? 'Audios/audio_tabela_4A_de_novo.mp3' : TRILHAS['4A'];
 }
+/* (v79.7) a "4B" escolhida de novo, com os ametais já vistos: "Tá, bora ver os
+   ametais de novo…". A cena e a mão correm nos segundos da "4B" de sempre
+   (MAPA_4B_DE_NOVO) */
+function urlDa4B(){
+  return EV4.feitas.has('ametais') ? 'Audios/audio_tabela_4B_de_novo.mp3' : TRILHAS['4B'];
+}
 function carregaTrilha(i){
   if (trilhaAtual === i) return;
   trilhaAtual = i;
@@ -8043,7 +8049,7 @@ function carregaTrilha(i){
   viraQuiz(false);
   som.pause();
   som.removeAttribute('src');
-  const url = i === '1.2' ? urlDa12() : i === '4B2' ? urlDa4B2() : i === '4A' ? urlDa4A() : TRILHAS[i];
+  const url = i === '1.2' ? urlDa12() : i === '4B2' ? urlDa4B2() : i === '4A' ? urlDa4A() : i === '4B' ? urlDa4B() : TRILHAS[i];
   mostraBotaoSom(!!url);
   if (!url){ marcaSemSom(); return; }
   som.src = url;
@@ -8213,7 +8219,8 @@ function correRoteiro(){
   efeitosDoTempo();
   const marcas = ROTEIROS[trilhaAtual];
   if (marcas && !som.paused){
-    const t = som.currentTime;
+    /* (v79.7) a "4B" de novo: as marcas (a mão) nos segundos da de sempre */
+    const t = trilhaAtual === '4B' && /4B_de_novo/.test(som.src) ? MAPA_4B_DE_NOVO(som.currentTime) : som.currentTime;
     marcas.forEach(m => {
       if (!m.feito && t >= m.t){ m.feito = true; try { m.faz(); } catch(e){ console.error(e); } }
       else if (m.feito && t < m.t - .25) m.feito = false;   /* voltou atrás */
@@ -10529,6 +10536,16 @@ const MAPA_4B2B = ENTRE_4([[0, 0], [8.08, 7.92], [10.16, 9.92], [16.0, 16.16], [
    líquido", que é digitado enquanto é dito (na de sempre, aos 29 s) */
 const MAPA_4A_DE_NOVO = ENTRE_4([[0, 0], [4.40, 3.32], [11.28, 11.38], [14.72, 14.48], [18.48, 18.32],
                                  [23.16, 23.0], [24.24, 25.6], [24.64, 29.0], [25.47, 29.9], [25.76, 31.3]]);
+/* (v79.7) a "4B" de novo levada aos segundos da de sempre, pelas mesmas
+   palavras: "ametais" e "não metais" (os nomes), "Os ametais ocupam",
+   "concentrada" (o bloco cresce), "Mesmo" (o salto), "porque", "Terra",
+   "Porém", "os ametais são encontrados", "nas condições", "Podem",
+   "gasosos", "podem", "sólidos", "e temos", "ametal" (o Br), "Se quiser",
+   "ver" (apagam), "use", "os botões" (a mão), "ali" (aperta) e o fim */
+const MAPA_4B_DE_NOVO = ENTRE_4([[0, 0], [1.12, 1.49], [5.68, 3.98], [6.9, 6.0], [7.42, 8.82], [10.64, 11.6],
+  [14.32, 14.98], [17.92, 19.22], [22.48, 23.3], [23.17, 23.56], [27.08, 28.62], [30.16, 31.68], [33.5, 34.46],
+  [34.0, 35.55], [38.22, 39.58], [38.64, 40.61], [42.31, 44.08], [43.12, 45.15], [48.16, 50.12], [48.64, 50.79],
+  [52.48, 55.4], [52.76, 55.83], [53.4, 56.9], [54.72, 57.74]]);
 const FINAIS_4 = {
   '4A5f':{ de:'4A5', quiz:27.5,
            mapa:ENTRE_4([[0, 0], [6.66, 6.76], [9.28, 11.0], [9.78, 11.6], [10.29, 12.1], [12.4, 22.24],
@@ -10676,6 +10693,7 @@ const EV4 = {
     const final = FINAIS_4[tr];
     if (final){ tr = final.de; t = final.mapa ? final.mapa(t) : t; }
     if (tr === '4A' && /4A_de_novo/.test(som.src)) t = MAPA_4A_DE_NOVO(t);
+    if (tr === '4B' && /4B_de_novo/.test(som.src)) t = MAPA_4B_DE_NOVO(t);
     if (tr === '4'){
       const l = this.luzes.find(x => t >= x.de && t < x.ate);
       if (l) luz = l.luz;
