@@ -6045,7 +6045,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v83.2';
+const VERSAO = 'v83.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18093,7 +18093,8 @@ function cruz7(Q, c, semEixos){
   if (!c){ EV3.poeCruz(m, m.querySelector('.pc'), false, false); return; }
   /* tocado um card, as bolinhas aparecem (as dos períodos e as das colunas), e as dele acendem */
   m.classList.remove('sem-linhas7');
-  if (!semEixos) m.classList.add('eixos7');
+  /* (v83.3) os números das famílias (1A, 2A…) só aparecem no acerto (eixos7, posto por quem acerta) */
+  void semEixos;
   EV3.poeCruz(m, c, true, +c.dataset.linha <= 7);
 }
 /* o toque num card, como no quiz das coordenadas: ele gira, a linha e a
@@ -18103,6 +18104,7 @@ function tocaComCruz7(Q, c, certo, dica, pista, depois){
   TP.gira(c, { eixo:'y', graus:360, dur:800 });
   cruz7(Q, c);
   if (certo){
+    Q.mesa().classList.add('eixos7');
     c.classList.add('certa3');
     QUIZ3.cresce.call(QUIZ3, c);
     Q.marcados.push(c);
@@ -18177,7 +18179,7 @@ const QUESTOES_7 = [
       const m = Q.mesa();
       clearTimeout(Q.cruzT);
       m.classList.remove('sem-linhas7');
-      m.classList.add('eixos7');
+      if (fica) m.classList.add('eixos7');   /* (v83.3) os números das famílias, só no acerto */
       m.querySelectorAll('.bloco7').forEach(e => e.classList.remove('bloco7'));
       els.forEach(e => e.classList.add('bloco7'));
       if (fica) return;
@@ -18188,6 +18190,7 @@ const QUESTOES_7 = [
     cruz(Q, c, fica){
       clearTimeout(Q.cruzT);
       cruz7(Q, c);
+      if (fica) Q.mesa().classList.add('eixos7');   /* (v83.3) só no acerto */
       if (fica) return;
       const g = Q.g, passo = Q.passo;
       Q.cruzT = setTimeout(() => { if (g === Q.g && passo === Q.passo && !Q.travado) cruz7(Q, null); }, 1100);
