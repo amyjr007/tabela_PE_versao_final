@@ -1153,10 +1153,15 @@ var LEGENDAS = {
   "audio_tabela_6.2A": [
     [0,0.88,"2A"]
   ],
-  "audio_tabela_6.2B": [
-    [0,1.48,"2B. Pronto."],
-    [1.48,4.7,"Essa era a última família de elementos de transição."],
-    [4.7,7.26,"Agora, voltam os representativos."]
+  "audio_tabela_6.2B_v2": [
+    [0,2.2,"Pronto, fechou os grupos B."],
+    [2.2,4.8,"Só uma notinha rápida: você viu que,"],
+    [4.8,10.3,"depois do 8B, a sequência quebra e volta pra 1B e 2B?"],
+    [10.3,15.5,"Isso acontece porque, nesses elementos, o subnível d já está completo"],
+    [15.5,21.6,"e sobram só 1 ou 2 elétrons na camada mais externa, igual aos grupos 1A e 2A."],
+    [21.6,25.46,"Enfim... A gente vai falar de subníveis mais pra frente."],
+    [25.46,30.28,"Só queria deixar essa explicação aqui pra fazer algum sentido essa quebra de sequência."],
+    [30.28,34.2,"Vamos voltar pros grupos A. Toque na próxima coluna."]
   ],
   "audio_tabela_6.3": [
     [0,3.84,"Agora, calma aí que a gente vai entrar nos grupos B da tabela."],

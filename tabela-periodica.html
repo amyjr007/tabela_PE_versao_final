@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.3';
+const VERSAO = 'v82.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7344,7 +7344,7 @@ const TRILHAS = {
   '6.2':  'Audios/audio_tabela_6.2.mp3',   /* o play, depois da "6.1": a classificação A e B */
   '6.3':  'Audios/audio_tabela_6.3.mp3',   /* depois da 2A: os grupos B */
   '6.8B': 'Audios/audio_tabela_6.8B.mp3',  /* o toque no 8B: as três colunas, e Mendeleev */
-  '6.2B': 'Audios/audio_tabela_6.2B.mp3',  /* o toque no 2B: a última de transição */
+  '6.2B': 'Audios/audio_tabela_6.2B_v2.mp3',  /* o toque no 2B: a última de transição */
   '6.8A': 'Audios/audio_tabela_6.8A.mp3',  /* o toque no 8A: o fim da classificação */
   '7':    'Audios/audio_tabela_7.mp3',     /* o slide 8: as séries escondidas (EV7) */
   '7.1':  'Audios/audio_tabela_7.1.mp3',   /* as duas séries embaixo: os nomes e as terras-raras (EV7) */
@@ -17467,7 +17467,8 @@ const EV6 = {
     return [...new Set(z)].sort((a, b) => a - b);
   },
   /* a "6.2B": aos 6 s o bloco representativo da direita (13 a 18) cresce por 1 s */
-  s62B:{ maiorDir:[6.0, 7.0] },
+  /* (v82.4) regravada (34 s, com a nota do 1B e 2B): o bloco cresce em "Vamos voltar pros grupos A" */
+  s62B:{ maiorDir:[30.5, 32.2] },
   /* a "6.8A": aos 3 s os gases nobres (a 8A) descem; aos 6,8 s pára — a
      conquista (a tabela toda brilha, as bolinhas das linhas voltam, confetes
      e o funfare) — e continua; 16 s crescem os representativos, 18 s brilham,
@@ -17558,6 +17559,9 @@ const EV6 = {
   falaA:null,
   tocaFala(src){
     this.cortaFala();
+    /* (v82.4) a fala da família é a última coisa ouvida: o ↺ repete-a */
+    REPETE.calaVoz();
+    Object.assign(REPETE, { ultima:'fala6', src:encodeURI(src), slide:6, acabou:true });
     const a = new Audio(encodeURI(src));
     Velocidade.aplicar(a);
     EFEITOS.add(a);
@@ -31996,7 +32000,7 @@ const REPETE = {
        tempo): o ↺ toca-as do começo, com os eventos, e o play volta a elas */
     '6'(){}, '6.1'(){}, '7.1'(){}, '7.2'(){}, '8.2'(){}, '9'(){}, '9.1'(){}, '10'(){}
   },
-  VOZ: new Set(['2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
+  VOZ: new Set(['fala6', '2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
   /* (v76.4) a narração é de um tópico do 4 em diante? (o número antes do
      ponto ou da letra: '4A5f' é do 4, '10.7.1A' do 10) */
   doQuatroEmDiante(id){ return parseInt(id, 10) >= 4; },
