@@ -6040,7 +6040,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.2';
+const VERSAO = 'v81.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13102,6 +13102,7 @@ const FALA_Q5 = {
   'Toque no único metal que é líquido.':'2_hg', 'Toque no único ametal que é líquido.':'2_br',
   'Observe a tabela de fundo e posicione os cards de acordo com o estado físico à temperatura ambiente desses elementos.':'3',
   'Toque em todas as amostras de metal e depois em Pronto.':'4',
+  'Toque em todas as amostras de ametal e depois em Pronto.':'4_ametais',
   'Arraste o hidrogênio pro bloco em que ele melhor se encaixa, de acordo com suas características.':'5_v2',
   'Arraste o material da lista para juntar os fios do circuito e acender a lâmpada.':'6',
   'Arraste o material que pode ser usado no laminador para fazer folhas.':'7',
@@ -13730,8 +13731,11 @@ const QUESTOES_5 = [
       const m = Q.mesa();
       m.classList.add('sem-tabela5');
       /* 5 de 6, sempre com o ouro ou o cobre, e com o enxofre ou o fósforo */
+      /* (v81.3) versão A: marcar os metais; versão B: marcar os ametais.
+         As amostras e as posições são sorteadas a cada vez */
+      this.pede = QUIZ5.versao === 'B' ? 'ametais' : 'metais';
       let zs;
-      do zs = embaralha5([26, 79, 29, 16, 15, 6]).slice(0, 5);
+      do zs = embaralha([26, 79, 29, 16, 15, 6]).slice(0, 5);
       while (!zs.some(z => z === 79 || z === 29) || !zs.some(z => z === 16 || z === 15));
       this.amostras = zs.map((z, i) => {
         const c = Q.ficha(z, 320 + i * 160, 380, 2.0);
@@ -13745,11 +13749,12 @@ const QUESTOES_5 = [
         return c;
       });
       this.bt = Q.botao('Pronto', 640, 560, () => this.confere(Q));
-      return 'Toque em todas as amostras de metal e depois em Pronto.';
+      return 'Toque em todas as amostras de ' + (this.pede === 'ametais' ? 'ametal' : 'metal') + ' e depois em Pronto.';
     },
     confere(Q){
       const metal = c => tipoDe(+c.dataset.z) === 'metais';
-      const erradas = this.amostras.filter(c => c.classList.contains('marcada5') !== metal(c));
+      const pedida = c => metal(c) === (this.pede === 'metais');
+      const erradas = this.amostras.filter(c => c.classList.contains('marcada5') !== pedida(c));
       if (!erradas.length){
         /* o feixe de luz varre a vitrine: só os metais refletem; e os nomes aparecem */
         const f = Q.peca('feixe5', '', 0, 250, 1280, 260);
@@ -13760,10 +13765,14 @@ const QUESTOES_5 = [
       }
       /* (v80.5) a dica narrada (voz 2): com um ametal marcado, a dos ametais
          (opacos e foscos); só com metal esquecido, a do brilho metálico */
+      /* (v81.3) nas duas versões: ametal marcado por engano ou ametal esquecido
+         → a dos ametais; senão → a do brilho metálico */
       const ametal = erradas.some(c => !metal(c));
-      Q.erra('A cor não decide. Repare se a amostra brilha ou é fosca.', erradas, () => this.amostras.filter(metal),
+      const B = this.pede === 'ametais';
+      Q.erra('A cor não decide. Repare se a amostra brilha ou é fosca.', erradas, () => this.amostras.filter(pedida),
              { url:'Audios/quiz4_erro_4_' + (ametal ? 'ametais' : 'metais') + '.mp3',
-               certo:'O correto é marcar só as amostras que brilham: as de metal, acesas.' });
+               certo: B ? 'O correto é marcar só as amostras foscas: as de ametal, acesas.'
+                        : 'O correto é marcar só as amostras que brilham: as de metal, acesas.' });
     },
     limpa(Q){ Q.mesa().classList.remove('sem-tabela5'); Q.mesa().querySelectorAll('.ficha5, .peca5').forEach(e => e.remove()); } },
 
