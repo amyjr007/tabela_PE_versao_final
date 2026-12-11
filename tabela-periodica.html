@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v85.4';
+const VERSAO = 'v85.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -21993,7 +21993,8 @@ const ROTULOS_7 = [
 ];
 const TRILHAS_7 = ['7', '7.1', '7.2', '7.3', '7.4'];
 /* A "7.3" (o play no fim da "7.2"): o que ela digita no vão, em duas linhas */
-const LINHAS_73 = [{ de:10.0, ate:11.73, txt:'Os elementos de cada série' }, { de:11.73, ate:13.0, txt:'são muito parecidos' }];
+const LINHAS_73 = [{ de:10.0, ate:11.73, txt:'Os elementos de cada série' }, { de:11.73, ate:13.0, txt:' são muito parecidos' }];
+/* (v85.5) as duas partes numa linha só, na altura do H */
 /* A TABELA DE 32 COLUNAS (a "7.3", dos 21,8 s): as séries entram na linha
    delas, do La (debaixo do Sc e do Y) ao Lu, e os grupos 4 a 18 vão para a
    direita, para as colunas 18 a 32 */
@@ -22210,8 +22211,8 @@ const EV7 = {
     q3.className = 'quadro71 quadro72';
     q3.dataset.mont = 'texto-73';
     q3.style.left = q.style.left;
-    q3.style.top  = q.style.top;
-    q3.innerHTML = LINHAS_73.map(() => '<div class="linha71"><span></span></div>').join('');
+    q3.style.top  = (yDaLinha(1) - 30 * 1.25 / 2).toFixed(1) + 'px';
+    q3.innerHTML = '<div class="linha71">' + LINHAS_73.map(() => '<span></span>').join('') + '</div>';
     m.appendChild(q3);
     this.quadro3 = q3;
     this.escritos3 = LINHAS_73.map(() => '');
@@ -22390,7 +22391,7 @@ const EV7 = {
       if (s === this.escritos3[j]) return;
       if (s.length > this.escritos3[j].length && !monta) bate = true;
       this.escritos3[j] = s;
-      this.quadro3.children[j].firstChild.textContent = s;
+      this.quadro3.firstChild.children[j].textContent = s;
     });
     /* a linha cinza do vão, com a barrinha a piscar até ao "interna." */
     const tq2 = monta ? 17 : t72;
