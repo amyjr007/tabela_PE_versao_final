@@ -6042,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.6';
+const VERSAO = 'v81.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -14156,20 +14156,28 @@ const QUESTOES_5 = [
         f.dataset.k = k;
         f.addEventListener('pointerdown', ev => {
           if (!Q.aberto || Q.travado) return;
-          ev.preventDefault(); ev.stopPropagation();
-          try { f.setPointerCapture(ev.pointerId); } catch (_) {}
-          this.olhando = f;
-          this.calaPedido();
           /* a medida da mesa, uma vez no toque */
           const m = Q.mesa(), r = m.getBoundingClientRect(), s = r.width / m.offsetWidth;
-          this.medida = ev2 => ({ x:(ev2.clientX - r.left) / s, y:(ev2.clientY - r.top) / s });
-          this.olha(this.medida(ev));
+          const medida = ev2 => ({ x:(ev2.clientX - r.left) / s, y:(ev2.clientY - r.top) / s });
+          /* (v81.7) só o bojo (a bola de vidro) é a área de toque da lupa */
+          const p0 = medida(ev);
+          if (Math.hypot(p0.x - f._x, p0.y - (f._y + 42)) > 66) return;
+          ev.preventDefault(); ev.stopPropagation();
+          try { f.setPointerCapture(ev.pointerId); } catch (_) {}
+          clearTimeout(this.someT);
+          this.olhando = f;
+          this.medida = medida;
+          this.calaPedido();
+          vibra([12]);
+          this.olha(p0);
         });
         f.addEventListener('pointermove', ev => { if (this.olhando === f) this.olha(this.medida(ev)); });
         ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => f.addEventListener(n, () => {
           if (this.olhando !== f) return;
           this.olhando = null;
-          this.lupa.classList.remove('on9');
+          /* (v81.7) um toque basta: a lupa fica uns segundos e some */
+          clearTimeout(this.someT);
+          this.someT = setTimeout(() => { if (!this.olhando) this.lupa.classList.remove('on9'); }, 2500);
         }));
         f.addEventListener('click', ev => ev.stopPropagation());
         return f;
@@ -14195,7 +14203,7 @@ const QUESTOES_5 = [
        segurar um frasco pela primeira vez */
     pede(Q){
       const x = Q9.fx[1], y = Q9.fy + 40;
-      this.pedido = Q.pecaCentro('pede9', 'Segure no frasco para olhar seus átomos', x, 262);
+      this.pedido = Q.pecaCentro('pede9', 'Toque no frasco para olhar seus átomos', x, 262);
       this.mao = Q.peca('mao9', document.querySelector('#mao svg').outerHTML + '<i class="onda"></i>', x - 23, y - 6, 48, 48);
       const T = this.pedeT = [];
       const ciclo = () => {
@@ -14303,6 +14311,7 @@ const QUESTOES_5 = [
     escolhe(Q, c){
       if (this.falhando) return;
       vibra([12]);
+      tocaEfeito('flip');   /* (v81.7) o som da seleção */
       this.fichas.forEach(o => o.classList.toggle('marcado10', o === c));
       this.gas = c;
       const z = +c.dataset.z;
