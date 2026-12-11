@@ -6042,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.4';
+const VERSAO = 'v81.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13593,8 +13593,8 @@ const QUESTOES_5 = [
          (a)metal líquido fica no grupo 17 / 12…" */
       Q.erra(this.z === 80 ? 'Ele fica no meio da tabela e é usado nos garimpos para separar o ouro. Também era usado em termômetros antigos.' :'Ele é castanho-avermelhado e fica do lado verde.',
              [c], () => [Q.carta(this.z)],
-             this.z === 80 ? { url:'Audios/quiz4_erro_2_hg.mp3', certo:'O correto é o 80, o mercúrio (Hg), no grupo 12.' }
-                           : { url:'Audios/quiz4_erro_2_br.mp3', certo:'O correto é o 35, o bromo (Br), no grupo 17.' });
+             this.z === 80 ? { url:'Audios/quiz4_erro_2_hg_v2.mp3', certo:'O correto é o 80, o mercúrio (Hg), no grupo 12.' }
+                           : { url:'Audios/quiz4_erro_2_br_v2.mp3', certo:'O correto é o 35, o bromo (Br), no grupo 17.' });
     },
     limpa(Q){
       if (this.c){
