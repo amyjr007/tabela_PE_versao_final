@@ -6059,7 +6059,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.5';
+const VERSAO = 'v84.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7364,7 +7364,7 @@ const TRILHAS = {
   '6.2B': 'Audios/audio_tabela_6.2B_v3.mp3',  /* o toque no 2B: a última de transição */
   '6.8A': 'Audios/audio_tabela_6.8A.mp3',  /* o toque no 8A: o fim da classificação */
   '7':    'Audios/audio_tabela_7_v2.mp3',     /* o slide 8: as séries escondidas (EV7) */
-  '7.1':  'Audios/audio_tabela_7.1.mp3',   /* as duas séries embaixo: os nomes e as terras-raras (EV7) */
+  '7.1':  'Audios/audio_tabela_7.1_v2.mp3',   /* as duas séries embaixo: os nomes e as terras-raras (EV7) */
   '7.2':  'Audios/audio_tabela_7.2.mp3',   /* o play, depois da "7.1": a transição interna (EV7) */
   '7.3':  'Audios/audio_tabela_7.3.mp3',   /* o play, depois da "7.2": por que as séries ficam dentro (EV7) */
   '7.4':  'Audios/audio_tabela_7.4.mp3',   /* o toque na tela, depois da "7.3": a tabela volta, e o quiz (EV7) */
@@ -22005,12 +22005,12 @@ const BLOCOS_72 = [
    delas, com o escândio e o ítrio —, e a linha diz isso: "Lantanoides: parte
    das terras-raras") */
 const LINHAS_71 = [
-  { nome: [{ de:9.6,   ate:10.38, txt:'Lantanídeos' }, { de:16.32, ate:17.22, txt:'Lantanoides' }],
-    igual:[{ de:10.38, ate:10.6,  txt:' = ' }, { de:24.1, ate:24.2, txt:': ' }],
-    def:  [{ de:10.6,  ate:12.3,  txt:'Parecidos com o lantânio' }, { de:24.1, ate:24.8, txt:'parte das terras-raras' }] },
-  { nome: [{ de:13.4,  ate:13.93, txt:'Actinídeos' }, { de:17.36, ate:18.26, txt:'Actinoides' }],
-    igual:[{ de:13.93, ate:14.09, txt:' = ' }],
-    def:  [{ de:14.09, ate:15.3,  txt:'Parecidos com o actínio' }] }
+  { nome: [{ de:9.58,  ate:10.24, txt:'Lantanídeos' }, { de:18.0, ate:18.88, txt:'Lantanoides' }],
+    igual:[{ de:10.24, ate:10.48, txt:' = ' }, { de:25.48, ate:25.58, txt:': ' }],
+    def:  [{ de:11.04, ate:12.88, txt:'Parecidos com o lantânio' }, { de:25.58, ate:26.72, txt:'parte das terras-raras' }] },
+  { nome: [{ de:13.2,  ate:14.0,  txt:'Actinídeos' }, { de:19.2, ate:20.16, txt:'Actinoides' }],
+    igual:[{ de:14.0,  ate:14.24, txt:' = ' }],
+    def:  [{ de:14.24, ate:15.68, txt:'Parecidos com o actínio' }] }
 ];
 function escrito71(t, passos){
   let s = '';
@@ -22063,8 +22063,10 @@ const EV7 = {
   /* os segundos da "7.1" */
   /* (v71.1: áudio regravado na ElevenLabs em 07/12/2026, com "os lantanídeos fazem parte das
      terras-raras"; os segundos remapeados letra a letra pelos tempos que ela devolve) */
-  q71: { lan:4.88, act:6.4, normal:9.6, terras:25.68, raras:32.56, veu:39.92, tv:41.07, fone:42.0, sai:44.8,
-         some:56.62, nomeLan:57.92, brLan:[59.2, 60.96], nomeAct:62.08, brAct:[62.32, 64.08], fim:65.57 },
+  /* (v84.6: a "7.1" regravada, 79,4 s, com a Amazônia — Pitinga e Apuí; os
+     segundos postos pela palavra) */
+  q71: { lan:4.96, act:7.28, normal:9.58, terras:27.2, raras:34.32, veu:42.4, tv:43.28, fone:44.0, sai:45.8,
+         some:68.22, nomeLan:69.8, brLan:[70.96, 73.28], nomeAct:73.64, brAct:[74.56, 76.88], fim:77.2 },
   /* os segundos da "7.2" */
   q72: { lan:1.0, act:2.2, casas:6.5, blocoB:8.0, apagaB:9.0, rep:20.0, ext:22.8, desce:26.5 },
   /* os da "7.3" (as séries voltam dos 3 aos 6 s) e os da "7.4" */
