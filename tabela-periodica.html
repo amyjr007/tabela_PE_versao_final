@@ -6042,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.8';
+const VERSAO = 'v81.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -17106,7 +17106,17 @@ function sorteiaQuestoes6(v){
     qs.push({ q:'Toque em qualquer elemento posterior aos ' + F.pl + '.', certo:c => vizinho6(c, col, +1),
       dica:'Os ' + F.pl + ' são a família ' + col + '. Os elementos após eles ficam na família ' + (col + 1) + '.' });
   }
-  qs.forEach((Q, i) => Q.fala = 'Audios/quiz5_cmd_' + v + (i + 1) + '.mp3');
+  /* (v81.9) a dica narrada do 1º erro (voz 2) e, no 2º, o "O correto é…" */
+  const el = z => 'o ' + z + ', o ' + NOMES[z - 1].toLowerCase() + ' (' + SIMBOLOS[z - 1] + ')';
+  const um = (col, n, ult) => { const l = EV5.familia(col); return +(ult ? l[l.length - 1] : l[n - 1]).dataset.z; };
+  const fam = col => 'a família ' + col + ', a dos ' + FAMS_6[col].pl;
+  qs[0].certo2 = 'O correto é ' + el(um(V.q1[0], 1, V.q1[1])) + ', ' + (V.q1[1] ? 'o último' : 'o primeiro') + ' da família ' + V.q1[0] + '.';
+  qs[1].certo2 = 'O correto é ' + el(um(V.q2[0], V.q2[1])) + ', o ' + V.q2[1] + 'º de cima pra baixo na família ' + V.q2[0] + '.';
+  qs[2].certo2 = 'O correto é ' + fam(V.fam[0]) + '.';
+  qs[3].certo2 = 'O correto é ' + fam(V.fam[1]) + '.';
+  qs[4].certo2 = 'O correto é qualquer um da família ' + (V.q5 - 1) + ', logo antes dos ' + FAMS_6[V.q5].pl + '.';
+  qs[5].certo2 = 'O correto é qualquer um da família ' + (V.q6 + 1) + ', logo depois dos ' + FAMS_6[V.q6].pl + '.';
+  qs.forEach((Q, i) => { Q.fala = 'Audios/quiz5_cmd_' + v + (i + 1) + '.mp3'; Q.dicaUrl = 'Audios/quiz5_erro_' + v + (i + 1) + '.mp3'; });
   return qs;
 }
 const QUIZ6 = {
@@ -17160,6 +17170,7 @@ const QUIZ6 = {
     const Q = this.itens[this.passo];
     this.q = Q;
     this.tropecos = 0;
+    DICA.tira();
     this.sl().querySelectorAll('.quiz3.q5:not(.sai)').forEach(e => { e.classList.add('sai'); setTimeout(() => e.remove(), 700); });
     const cx = document.createElement('div');
     cx.className = 'quiz3 q4 q2 q5';
@@ -17217,18 +17228,28 @@ const QUIZ6 = {
       clearTimeout(e._erroT);
       e._erroT = setTimeout(() => e.classList.remove('errada3'), 700);
     });
-    const msg = this.caixa() && this.caixa().querySelector('.q3-msg');
-    if (msg){ msg.textContent = dica; msg.className = 'q3-msg dica'; }
+    /* (v81.9) como no quiz do tópico 4: 1º erro, a dica narrada (o botão
+       "dica" no lugar do play, sem texto); 2º, o "O correto é…" em dourado */
+    const Q = this.q, msg = this.caixa() && this.caixa().querySelector('.q3-msg');
+    DICA.cala();
+    if (msg){ msg.innerHTML = this.tropecos >= 2 ? Q.certo2 : ''; msg.className = 'q3-msg audio' + (this.tropecos >= 2 ? ' certo5' : ''); }
+    const g0 = this.g, passo0 = this.passo;
+    DICA.mostra(this.tropecos === 1, () => this.aberto && !this.travado && this.g === g0 && this.passo === passo0);
+    if (this.tropecos === 1) DICA.url = Q.dicaUrl;
     if (this.tropecos >= 2 && pista) pista().forEach(e => e && e.classList.add('pista5'));
     tremeVermelho();
-    const g = this.g;
+    const g = this.g, passo = this.passo;
     const s = tocaEfeito('error');
-    if (this.tropecos === 1) s.then(() => { if (g === this.g && this.aberto) tocaEfeito(vozDoErro()); });
+    if (this.tropecos === 1) s.then(() => {
+      if (g !== this.g || !this.aberto || this.passo !== passo || this.travado) return;
+      DICA.toca(Q.dicaUrl);
+    });
   },
   async acerta(){
     if (!this.aberto) return;
     this.travado = true;
     this.calaCmd();
+    DICA.tira();
     const g = this.g, ultima = this.passo === this.itens.length - 1;
     this.mesa().querySelectorAll('.pista5').forEach(e => e.classList.remove('pista5'));
     const voz = vozDoAcerto(ultima);
@@ -17273,6 +17294,7 @@ const QUIZ6 = {
   fecha(reabre){
     this.g++;
     this.calaCmd();
+    DICA.tira();
     clearInterval(this.digT);
     this.limpa();
     this.q = null;
