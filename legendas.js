@@ -1241,13 +1241,13 @@ var LEGENDAS = {
   "audio_tabela_7.0": [
     [0,3.62,"Tópico 7. Os lantanídeos e os actinídeos."]
   ],
-  "audio_tabela_7": [
-    [0,4.34,"Você já reparou que aqui no grupo 3B, nos sexto e sétimo períodos,"],
-    [4.34,8.64,"em vez do card de um elemento, aparece um card com um intervalo de números?"],
-    [8.64,15.3,"É que cada uma dessas casas guarda uma série inteira de elementos propositalmente escondidos."],
-    [15.3,18.14,"São os lantanídeos e os actinídeos."],
-    [18.14,19.38,"Quer vê-los?"],
-    [19.38,22.94,"Toque em cada um dos cards aí pra revelar esses elementos."]
+  "audio_tabela_7_v2": [
+    [0,4.72,"Você já reparou que aqui no grupo 3B, nos 6º e 7º períodos,"],
+    [4.72,9.28,"em vez de um card de um elemento aparecem cards com um intervalo de números?"],
+    [10.16,16.16,"É que cada uma dessas casas guarda uma série inteira de elementos propositalmente escondidos:"],
+    [16.16,18.6,"são os lantanídeos e os actinídeos."],
+    [18.8,19.36,"Quer vê-los?"],
+    [19.76,23.2,"Toque em cada um dos cards aí pra revelar esses elementos."]
   ],
   "audio_tabela_7.1": [
     [0,4.64,"Pronto. O nome dessas séries vem do elemento que inicia cada uma delas:"],

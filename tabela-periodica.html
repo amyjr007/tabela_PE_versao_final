@@ -6059,7 +6059,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.4';
+const VERSAO = 'v84.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7363,7 +7363,7 @@ const TRILHAS = {
   '6.8B': 'Audios/audio_tabela_6.8B.mp3',  /* o toque no 8B: as três colunas, e Mendeleev */
   '6.2B': 'Audios/audio_tabela_6.2B_v3.mp3',  /* o toque no 2B: a última de transição */
   '6.8A': 'Audios/audio_tabela_6.8A.mp3',  /* o toque no 8A: o fim da classificação */
-  '7':    'Audios/audio_tabela_7.mp3',     /* o slide 8: as séries escondidas (EV7) */
+  '7':    'Audios/audio_tabela_7_v2.mp3',     /* o slide 8: as séries escondidas (EV7) */
   '7.1':  'Audios/audio_tabela_7.1.mp3',   /* as duas séries embaixo: os nomes e as terras-raras (EV7) */
   '7.2':  'Audios/audio_tabela_7.2.mp3',   /* o play, depois da "7.1": a transição interna (EV7) */
   '7.3':  'Audios/audio_tabela_7.3.mp3',   /* o play, depois da "7.2": por que as séries ficam dentro (EV7) */
@@ -21971,8 +21971,8 @@ const SERIES8 = {
    65,6 s as séries recolhem e o toque volta a valer.
    ============================================================ */
 const ROTULOS_7 = [
-  { k:'lan', txt:'Lantanídeos', mont:'rotulo-lantanideos', de:16.0, ate:16.8 },
-  { k:'act', txt:'Actinídeos',  mont:'rotulo-actinideos',  de:17.0, ate:17.8 }
+  { k:'lan', txt:'Lantanídeos', mont:'rotulo-lantanideos', de:16.52, ate:17.28 },
+  { k:'act', txt:'Actinídeos',  mont:'rotulo-actinideos',  de:17.72, ate:18.6 }
 ];
 const TRILHAS_7 = ['7', '7.1', '7.2', '7.3', '7.4'];
 /* A "7.3" (o play no fim da "7.2"): o que ela digita no vão, em duas linhas */
@@ -22057,7 +22057,9 @@ const VEU_71 = (() => {
     fig('Celulares', cel) + fig('Telas', tv) + fig('Fones de ouvido', fone) + '</div></div></div>';
 })();
 const EV7 = {
-  col:1.0, lin6:2.7, lin7:3.0, cresce:6.8, someFaixas:10.0, toque:18.0,
+  /* (v84.5: a "7" regravada — "grupo" 1,64; "sexto" 2,96; "sétimo" 3,56; "cards" 7,4;
+     "É que" 10,23; "Quer vê-los?" 18,8) */
+  col:1.64, lin6:2.96, lin7:3.56, cresce:7.4, someFaixas:10.3, toque:18.8,
   /* os segundos da "7.1" */
   /* (v71.1: áudio regravado na ElevenLabs em 07/12/2026, com "os lantanídeos fazem parte das
      terras-raras"; os segundos remapeados letra a letra pelos tempos que ela devolve) */
