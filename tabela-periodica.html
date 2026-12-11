@@ -1649,6 +1649,9 @@ body.montagem .estante4.on .estante4-titulo{pointer-events:auto}
 @keyframes naoTremeC{0%,100%{translate:-50% -50%} 25%{translate:calc(-50% - 6px) -50%} 75%{translate:calc(-50% + 6px) -50%}}
 .peca5.some5,.pc.ficha5.some5{opacity:0!important;pointer-events:none!important}
 .zona5{z-index:1}
+/* (v80.6) o encaixe da Q6, entre as pontas: tracejado; perto da barra, dourado */
+.zona5.encaixe5{border:3px dashed rgba(255,255,255,.32);border-radius:12px;box-sizing:border-box;transition:border-color .2s ease, background .2s ease}
+.zona5.encaixe5.perto5{border-color:var(--ouro-luz);background:rgba(232,181,74,.12)}
 /* as barras (Q6, Q7): o símbolo grande, e o nome pequeno; cada uma no material dela */
 .barra5{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;z-index:26;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.35), 0 6px 14px rgba(0,0,0,.5);
@@ -6024,7 +6027,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.5';
+const VERSAO = 'v80.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13086,7 +13089,7 @@ const FALA_Q5 = {
   'Toque no único metal que é líquido.':'2_hg', 'Toque no único ametal que é líquido.':'2_br',
   'Observe a tabela de fundo e posicione os cards de acordo com o estado físico à temperatura ambiente desses elementos.':'3',
   'Toque em todas as amostras de metal e depois em Pronto.':'4',
-  'Arraste o hidrogênio para o grupo dele.':'5',
+  'Arraste o hidrogênio pro bloco em que ele melhor se encaixa, de acordo com suas características.':'5_v2',
   'Arraste o material da lista para juntar os fios do circuito e acender a lâmpada.':'6',
   'Arraste o material que pode ser usado no laminador para fazer folhas.':'7',
   'Bata nas duas amostras e cole a etiqueta no ametal.':'8',
@@ -13742,7 +13745,7 @@ const QUESTOES_5 = [
         return d;
       });
       Q.arrastavel(this.h, (x, y) => this.solta(Q, x, y));
-      return 'Arraste o hidrogênio para o grupo dele.';
+      return 'Arraste o hidrogênio pro bloco em que ele melhor se encaixa, de acordo com suas características.';
     },
     solta(Q, x, y){
       const d = this.quadros.find(d => Q.dentro(x, y, d));
@@ -13766,8 +13769,10 @@ const QUESTOES_5 = [
   { monta(Q){
       Q.mesa().classList.add('sem-tabela5');
       this.cena = Q.peca('cena5', circuito5SVG(), 0, 0, 1280, 720);
-      /* a fresta entre as pontas (650 e 750, na altura 580): onde a barra encosta */
-      this.fresta = Q.peca('zona5', '', 580, 530, 240, 100);
+      /* a fresta entre as pontas (650 e 750, na altura 580): onde a barra encosta —
+         (v80.6) à vista, um encaixe tracejado do tamanho da barra, e com ímã:
+         largada perto dele, a barra salta para o lugar */
+      this.fresta = Q.peca('zona5 encaixe5', '', 620, 549, 160, 50);
       Q.peca('bandeja5', '<span>Ametais</span>', 850, 420, 380, 220);
       const casas = [[950, 480], [1130, 480], [950, 580], [1130, 580]];
       this.barras = embaralha(['S', 'P', 'C', 'I']).map((k, i) => {
@@ -13775,7 +13780,7 @@ const QUESTOES_5 = [
         const b = Q.pecaCentro('barra5 b5-' + k, rotulo5(k), x, y, 150, 42);
         b.dataset.k = k;
         b._casa = { x, y };
-        Q.arrastavel(b, (x, y) => this.solta(Q, b, x, y));
+        Q.arrastavel(b, (x, y) => this.solta(Q, b, x, y), (x, y) => this.fresta.classList.toggle('perto5', this.perto(x, y)));
         return b;
       });
       this.chama();
@@ -13793,8 +13798,10 @@ const QUESTOES_5 = [
       };
       passo();
     },
+    perto(x, y){ return Math.hypot(x - 700, y - 574) < 140; },
     solta(Q, b, x, y){
-      if (!Q.dentro(x, y, this.fresta)){ Q.poe(b, b._casa.x, b._casa.y); return; }
+      this.fresta.classList.remove('perto5');
+      if (!this.perto(x, y)){ Q.poe(b, b._casa.x, b._casa.y); return; }
       /* deitada sobre as duas pontas */
       Q.poe(b, 700, 574);
       if (b.dataset.k === 'C'){
@@ -13810,7 +13817,8 @@ const QUESTOES_5 = [
       /* não conduz: a lâmpada fica apagada, e a barra volta */
       b._preso = true;
       Q.erra('Um desses ametais é a exceção da aula, e está em todo estojo.', [b],
-             () => [this.barras.find(o => o.dataset.k === 'C')]);
+             () => [this.barras.find(o => o.dataset.k === 'C')],
+             { url:'Audios/quiz4_erro_6.mp3', certo:'O correto é o C, o carbono na forma de grafite: o ametal que conduz.' });
       setTimeout(() => { b._preso = false; Q.poe(b, b._casa.x, b._casa.y); }, 900);
     },
     /* O CURTO, como o do grafite na aula (a "4B2"): o arco quebrado sobe das
@@ -13917,7 +13925,8 @@ const QUESTOES_5 = [
         cacos5(Q, b.dataset.k, 440 + LM4.morde - 20, 230 + LM4.gap, 14, 640);
         b.classList.add('some5');
         Q.erra('Conduzir não basta. Para virar folha, tem que amassar sem quebrar.', [],
-               () => [this.barras.find(o => this.metal(o))]);
+               () => [this.barras.find(o => this.metal(o))],
+               { url:'Audios/quiz4_erro_7.mp3', certo:'O correto é o ' + this.met + ', o metal: só ele vira folha sem quebrar.' });
       }, 650);
       setTimeout(() => {
         if (!this.quebra) return;
@@ -14056,7 +14065,8 @@ const QUESTOES_5 = [
         return;
       }
       Q.erra('Metal é maleável: amassa e não quebra. Qual virou cacos?', [e],
-             () => [this.amostras.find(a => !this.metal(a))._slot]);
+             () => [this.amostras.find(a => !this.metal(a))._slot],
+             { url:'Audios/quiz4_erro_8.mp3', certo:'O correto é a amostra que virou cacos: o ametal.' });
       setTimeout(() => Q.poe(e, this.casa.x, this.casa.y), 500);
     },
     limpa(Q){ (this.marretas || []).forEach(M => { cancelAnimationFrame(M.raf); M.anda = false; }); limpa5(Q); } },
@@ -14237,7 +14247,8 @@ const QUESTOES_5 = [
       this.som.volume = .7;
       if (!document.hidden) this.som.play().catch(() => {});
       Q.erra('Esse gás reage com outros átomos e não dá essa luz. Procure um gás nobre.', [],
-             () => [this.fichas.find(c => +c.dataset.z === 10)]);
+             () => [this.fichas.find(c => +c.dataset.z === 10)],
+             { url:'Audios/quiz4_erro_10.mp3', certo:'O correto é o Ne, o neônio: um gás nobre.' });
       this.falhaT = setTimeout(() => {
         if (this.som) this.som.pause();
         this.tubo.classList.remove('falha10', 'cheio5');
