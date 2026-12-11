@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.6';
+const VERSAO = 'v82.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -17545,7 +17545,7 @@ const EV6 = {
   coordenadas(c){
     const z = +c.dataset.z;
     this.semCruz();
-    if (z === this.cruz6){ this.cruz6 = 0; return; }
+    if (z === this.cruz6){ this.cruz6 = 0; this.cortaFala(); return; }
     this.cruz6 = z;
     TP.coordenadas(z, {ms:0});
     const m = this.mesa();
@@ -17553,7 +17553,12 @@ const EV6 = {
     /* a coluna desenhada só é o grupo nas sete linhas de cima */
     if (+c.dataset.linha <= 7){
       const F = FAMILIAS_AB6.findIndex(F => F.cols.includes(+c.dataset.col));
-      if (F >= 0) this.rotulos[F].classList.add('acesa6');
+      if (F >= 0){
+        this.rotulos[F].classList.add('acesa6');
+        /* (v82.7) a fala (voz 2): "Terceiro período, família 1A" (fora os
+           de transição interna, que não estão nas sete linhas) */
+        this.tocaFala('Audios/coord6/p' + c.dataset.linha + '_' + FAMILIAS_AB6[F].rot + '.mp3');
+      }
     }
   },
   semCruz(){
