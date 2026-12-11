@@ -6045,7 +6045,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v83.8';
+const VERSAO = 'v83.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18406,14 +18406,14 @@ const QUESTOES_7 = [
     monta(Q){
       /* (v82.8) A: o cloro; B: o ferro */
       const v = Q.versao === 'B' ? 'B' : 'A';
-      /* (v83.8) B: o chumbo (6º período, 4A), no lugar do ferro */
-      const [sym, L, rot] = v === 'B' ? ['Pb', 6, '4A'] : ['Cl', 3, '7A'];
-      this.falada = fala7(6, v === 'B' ? 'B_v3' : 'A_v2', 'O correto é ' + L + 'º período, família ' + rot + '.');
+      /* (v83.9) B: o nióbio (5º período, 5B) */
+      const [sym, L, rot] = v === 'B' ? ['Nb', 5, '5B'] : ['Cl', 3, '7A'];
+      this.falada = fala7(6, v === 'B' ? 'B_v4' : 'A_v2', 'O correto é ' + L + 'º período, família ' + rot + '.');
       /* (v83.6) a dica mostra o caminho: o elemento acende em "ache"; a seta
          da linha cresce até a bolinha do período, chegando em "aqui"; a da
          coluna sobe até o rótulo da família a partir de "subir"; no fim as
          duas somem em fade */
-      const T = v === 'B' ? { ache:1.68, seta:5.90, sobe:10.56 } : { ache:1.60, seta:5.90, sobe:10.72 };
+      const T = v === 'B' ? { ache:1.52, seta:5.78, sobe:10.32 } : { ache:1.60, seta:5.90, sobe:10.72 };
       this.falada.passos = t => this.passos(Q, T, t);
       this.c = grade7(Q).find(c => c.dataset.sym === sym);
       this.L = L; this.f = FAMILIAS_AB6.findIndex(F => F.rot === rot);
