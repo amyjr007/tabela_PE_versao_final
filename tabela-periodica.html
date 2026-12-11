@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.7';
+const VERSAO = 'v82.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18113,10 +18113,16 @@ function tocaComCruz7(Q, c, certo, dica, pista, depois){
   const g = Q.g, passo = Q.passo;
   Q.cruzT = setTimeout(() => { if (g === Q.g && passo === Q.passo && !Q.travado) cruz7(Q, Q.cruzFixa || null); }, 1100);
 }
-/* a pergunta do professor: um elemento sorteado, pelo período e pela família */
-const QUESTAO_PROF7 = () => ({
+/* (v82.8) as dicas narradas do quiz do tópico 6 (voz 2): Audios/quiz6_erro_<n><A|B>.mp3
+   (as questões sem versão: quiz6_erro_<n>.mp3); no 2º erro, o "O correto é…" */
+const fala7 = (n, v, certo) => ({ url:'Audios/quiz6_erro_' + n + (v || '') + '.mp3', certo });
+const el7 = z => 'o ' + z + ', o ' + NOMES[z - 1].toLowerCase() + ' (' + SIMBOLOS[z - 1] + ')';
+/* a pergunta do professor: (v82.8) o elemento de cada versão, pelo período e pela família */
+const QUESTAO_PROF7 = (n, zs) => ({
   monta(Q){
-    const c = sorteia5(grade7(Q)), L = +c.dataset.linha, F = familia7(+c.dataset.col);
+    const v = Q.versao === 'B' ? 'B' : 'A';
+    const c = Q.carta(zs[v]) || sorteia5(grade7(Q)), L = +c.dataset.linha, F = familia7(+c.dataset.col);
+    this.falada = fala7(n, v, 'O correto é ' + el7(+c.dataset.z) + ': ' + L + 'º período, família ' + F.rot + '.');
     this.certo = e => +e.dataset.linha === L && F.cols.includes(+e.dataset.col);
     this.dica = 'A família ' + F.rot + ' é ' + (F.cols.length > 1 ? 'a faixa das colunas 8, 9 e 10' : 'a coluna ' + F.cols[0]) +
                 '. Desça até a linha ' + L + '.';
@@ -18155,7 +18161,10 @@ const QUESTOES_7 = [
   /* Q1 · Lembrar · onde fica cada bloco: a tabela em cinza; o toque num
      card escolhe o bloco dele (as duas laterais do A afundam juntas) */
   { monta(Q){
-      this.alvo = sorteia5(['A', 'B']);
+      /* (v82.8) A: os representativos; B: os de transição */
+      this.alvo = Q.versao === 'B' ? 'B' : 'A';
+      this.falada = fala7(1, this.alvo, this.alvo === 'B' ? 'O correto é o bloco de transição (B): o bloco do meio da tabela.'
+                                                           : 'O correto é o bloco dos representativos (A): as duas laterais da tabela.');
       Q.mesa().classList.add('cinza7', 'sem-linhas7');
       return this.alvo === 'B' ? 'Toque no bloco dos elementos de transição.' : 'Toque no bloco dos elementos representativos.';
     },
@@ -18216,6 +18225,7 @@ const QUESTOES_7 = [
       this.fundo = encolheFundo(Q, this.encolhidas, LUGAR_Q2_6.fundo);
       this.bandejas = bandejas7(Q, 548);
       this.bandejas.forEach(b => b.classList.add('espera5'));
+      this.falada = fala7(2, '', 'O correto é olhar a posição: nas laterais, Representativos (A); no meio, Transição (B).');
       const zs = embaralha([...embaralha([11, 19, 12, 20, 13]).slice(0, 2), sorteia5([1, 6, 8, 17, 10]),
                             ...embaralha([26, 29, 47, 79, 28]).slice(0, 2), sorteia5([30, 80])]);
       this.acesas = zs.map((z, i) => {
@@ -18314,8 +18324,11 @@ const QUESTOES_7 = [
 
   /* Q3 · Entender · algarismos romanos: toque na família (a coluna inteira) */
   { monta(Q){
-      this.F = sorteia5(FAMILIAS_AB6);
+      /* (v82.8) A: a VIIA (7A); B: a IB (1B) */
+      const v = Q.versao === 'B' ? 'B' : 'A';
+      this.F = FAMILIAS_AB6.find(F => F.rot === (v === 'B' ? '1B' : '7A'));
       this.nome = romano7(this.F.rot);
+      this.falada = fala7(3, v, 'O correto é a família ' + this.nome + ' = ' + this.F.rot + '.');
       Q.mesa().classList.add('sem-linhas7');
       return 'Toque na família ' + this.nome + '.';
     },
@@ -18347,13 +18360,16 @@ const QUESTOES_7 = [
     },
     limpa(Q){ limpa7(Q); } },
 
-  /* do professor */
-  QUESTAO_PROF7(),
+  /* do professor (A: o estrôncio, 5º período, 2A; B: o enxofre, 3º período, 6A) */
+  QUESTAO_PROF7(4, { A:38, B:16 }),
 
   /* Q4 · Aplicar · localizar pelo período e pela família (os seis pares) */
   { monta(Q){
-      const [L, rot, sym] = sorteia5([[4, '2B', 'Zn'], [5, '1B', 'Ag'], [6, '1B', 'Au'], [4, '6B', 'Cr'], [4, '3B', 'Sc'], [3, '3A', 'Al']]);
+      /* (v82.8) A: o zinco (4º período, 2B); B: o ouro (6º período, 1B) */
+      const v = Q.versao === 'B' ? 'B' : 'A';
+      const [L, rot, sym, z] = v === 'B' ? [6, '1B', 'Au', 79] : [4, '2B', 'Zn', 30];
       this.sym = sym;
+      this.falada = fala7(5, v, 'O correto é ' + el7(z) + ': ' + L + 'º período, família ' + rot + '.');
       return 'Toque no elemento do ' + L + 'º período, família ' + rot + '.';
     },
     alvo(Q){ return grade7(Q).find(c => c.dataset.sym === this.sym); },
@@ -18367,7 +18383,10 @@ const QUESTOES_7 = [
 
   /* Q5 · Aplicar · dê a posição: os dois carrosséis (período e família) */
   { monta(Q){
-      const [sym, L, rot] = sorteia5([['Cl', 3, '7A'], ['Ca', 4, '2A'], ['Al', 3, '3A'], ['Fe', 4, '8B'], ['Mn', 4, '7B'], ['Au', 6, '1B'], ['Hg', 6, '2B']]);
+      /* (v82.8) A: o cloro; B: o ferro */
+      const v = Q.versao === 'B' ? 'B' : 'A';
+      const [sym, L, rot] = v === 'B' ? ['Fe', 4, '8B'] : ['Cl', 3, '7A'];
+      this.falada = fala7(6, v, 'O correto é ' + L + 'º período, família ' + rot + '.');
       this.c = grade7(Q).find(c => c.dataset.sym === sym);
       this.L = L; this.f = FAMILIAS_AB6.findIndex(F => F.rot === rot);
       this.roda = this.caixa(Q);
@@ -18428,11 +18447,12 @@ const QUESTOES_7 = [
     },
     limpa(Q){ if (this.roda) this.roda.remove(); this.roda = null; this.c.classList.remove('acende7'); limpa7(Q); } },
 
-  /* do professor (outro elemento) */
-  QUESTAO_PROF7(),
+  /* do professor (outro elemento; A: o háfnio, 6º período, 4B; B: o nitrogênio, 2º período, 5A) */
+  QUESTAO_PROF7(7, { A:72, B:7 }),
 
   /* Q6 · Analisar · a moldura de três casas: os vizinhos de linha parecidos */
   { monta(Q){
+      this.falada = fala7(8, '', 'O correto é uma linha do 8B: o Fe, o Co e o Ni (ou os de baixo deles).');
       this.larg = 2 * PASSO + LADO + 12;
       this.mold = Q.pecaCentro('moldura7', '', xDaColuna(9), yDaLinha(7) + PASSO + 6, this.larg, LADO + 12);
       this.mold._casa = { x:this.mold._x, y:this.mold._y };
@@ -18473,7 +18493,11 @@ const QUESTOES_7 = [
      dele vai para a bandeja certa */
   { monta(Q){
       Q.mesa().classList.add('sem-tabela7');
-      const [z, frase, julga, bloco] = sorteia5([
+      /* (v82.8) A: o alumínio de Barcarena (Discordo); B: o mercúrio do garimpo (Concordo) */
+      const v = Q.versao === 'B' ? 'B' : 'A';
+      this.falada = fala7(9, v, v === 'B' ? 'O correto é Concordo: o mercúrio fica no meio, é de transição (B).'
+                                          : 'O correto é Discordo: o alumínio fica nas laterais, é representativo (A).');
+      const [z, frase, julga, bloco] = (l => l[v === 'B' ? 3 : 0])([
         /* (contexto amazônico, por sugestão da banca: Barcarena, Carajás, o garimpo, o pirarucu) */
         [13, 'O alumínio de Barcarena é de transição porque é metal.', 'nao', 'A'],
         [26, 'O ferro de Carajás é de transição: fica no meio da tabela.', 'sim', 'B'],
@@ -18552,6 +18576,7 @@ const QUESTOES_7 = [
       });
       this.bt = Q.botao('Pronto', 1100, 672, () => this.confere(Q));
       this.bt.classList.add('some5');
+      this.falada = fala7(10, '', 'O correto: o 8B nas três colunas 8, 9 e 10; depois, o 1B e o 2B.');
       return 'Complete os nomes das famílias do bloco B.';
     },
     certo(col){ return col <= 10 ? '8B' : col === 11 ? '1B' : '2B'; },
@@ -18603,6 +18628,8 @@ const QUIZ7 = Object.assign(Object.create(QUIZ5), {
   sl(){ return slides[6]; },
   mesa(){ return EV6.mesa(); },
   carta(z){ return this.mesa().querySelector('.pc[data-z="' + z + '"]:not(.ficha5)'); },
+  /* (v82.8) o erro com a dica narrada da questão (a falada dela) */
+  erra(dica, els, pista, falada){ return QUIZ5.erra.call(this, dica, els, pista, falada || (this.q && this.q.falada)); },
   abre(){
     if (atual !== 6) return;
     this.fecha(true);
@@ -18611,6 +18638,8 @@ const QUIZ7 = Object.assign(Object.create(QUIZ5), {
     VIDA.desliga();
     /* o toque livre (as coordenadas) sai */
     if (EV6.cruz6){ EV6.cruz6 = 0; EV6.semCruz(); }
+    /* (v82.8) 1ª vez sorteada; depois, sempre a outra versão (A, B, A, B…) */
+    this.versao = this.versao ? (this.versao === 'A' ? 'B' : 'A') : (Math.random() < .5 ? 'A' : 'B');
     this.itens = QUESTOES_7.map(Q => Object.assign({}, Q));
     /* as bolinhas das colunas dizem a família na notação A/B (1A, 2A, 3B…) */
     this.mesa().querySelectorAll('.eixo[data-grupo]').forEach(e => {
@@ -18639,6 +18668,8 @@ const QUIZ7 = Object.assign(Object.create(QUIZ5), {
   },
   fecha(reabre){
     this.g++;
+    this.calaCmd();
+    DICA.tira();
     clearInterval(this.digT);
     if (this.q && this.q.limpa) this.q.limpa(this);
     else if (this.mesa()) limpa7(this);
