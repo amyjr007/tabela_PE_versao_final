@@ -824,16 +824,17 @@ var LEGENDAS = {
     [45.6,46.54,"Quer ver?"],
     [46.54,53.22,"Puxe lentamente o metal pela tela através da fieira para observar a ductilidade na prática."]
   ],
-  "audio_tabela_4A4": [
-    [0,3.14,"Pronto, agora vamos pra maleabilidade."],
-    [3.14,9.78,"A maleabilidade é a capacidade do metal de ser prensado, martelado ou deformado"],
-    [9.78,13.2,"até formar lâminas ultrafinas sem se quebrar."],
-    [13.2,16.44,"Já viram uma folha de papel alumínio em sua casa?"],
-    [16.44,17.4,"Pois é!"],
-    [17.4,21.8,"O papel alumínio pode ser obtido num laminador igual a esse aqui."],
-    [21.8,27.5,"Bem aqui, colocamos a barra de metal que será prensada entre rolos com força contínua"],
-    [27.5,30.32,"até sair uma folha finíssima do outro lado."],
-    [30.32,33.54,"Quer ver? Ligue a máquina ali pra entender esse processo."]
+  "audio_tabela_4A4_v2": [
+    [0,5.28,"Pronto, isso é ductilidade. É assim que se formam fios metálicos..."],
+    [5.32,7.36,"Agora vamos pra maleabilidade."],
+    [8.23,13.92,"A maleabilidade é a capacidade do metal de ser prensado, martelado ou deformado,"],
+    [14.04,17.2,"até formar lâminas ultrafinas sem se quebrar."],
+    [17.92,20.32,"Já viram uma folha de papel-alumínio em sua casa?"],
+    [20.64,21.12,"Pois é!"],
+    [21.67,25.36,"O papel-alumínio pode ser obtido num laminador igual a esse aqui."],
+    [25.99,31.2,"Bem aqui, colocamos a barra de metal que será prensada entre rolos com força contínua,"],
+    [31.36,34.0,"até sair uma folha finíssima do outro lado."],
+    [34.39,37.36,"Quer ver? Ligue a máquina ali pra entender esse processo!"]
   ],
   "audio_tabela_4A5": [
     [0,3.08,"Muito bem! É assim que se produz papel alumínio."],

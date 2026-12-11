@@ -6013,7 +6013,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.1';
+const VERSAO = 'v79.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7281,7 +7281,7 @@ const TRILHAS = {
   '4A1':   'Audios/audio_tabela_4A1.mp3',    /* depois do Saquei: o brilho metálico */
   '4A2':   'Audios/audio_tabela_4A2.mp3',    /* depois do Saquei: o calor e a eletricidade */
   '4A3':   'Audios/audio_tabela_4A3.mp3',    /* depois do Saquei: a ductilidade e a fieira */
-  '4A4':   'Audios/audio_tabela_4A4.mp3',    /* depois do Saquei: a maleabilidade e o laminador */
+  '4A4':   'Audios/audio_tabela_4A4_v2.mp3',    /* depois do Saquei: a maleabilidade e o laminador */
   '4A5':  'Audios/audio_tabela_4A5.mp3',   /* laminada a barra: o fim dos metais */
   '4B':   'Audios/audio_tabela_4B.mp3',    /* escolhidos os ametais */
   '4B1':  'Audios/audio_tabela_4B1_v2.mp3',   /* depois do Saquei: opacos e foscos (v76.7: regravada) */
@@ -10449,8 +10449,10 @@ const FRASES_4D = [
 ];
 /* na "4A4": a maleabilidade, no lugar da ductilidade */
 const FRASES_4E = [
-  { de:2.0, ate:2.8, txt:'Maleabilidade:' },
-  { de:5.0, ate:12.5, txt:'É a capacidade do metal de se deformar até formar lâminas ultrafinas, sem se quebrar.' }
+  /* (v79.2, a 4A4 regravada) no "maleabilidade" da primeira frase; e a
+     definição do "capacidade" ao "quebrar" */
+  { de:6.32, ate:7.36, txt:'Maleabilidade:' },
+  { de:9.44, ate:17.2, txt:'É a capacidade do metal de se deformar até formar lâminas ultrafinas, sem se quebrar.' }
 ];
 /* na "4A1", no lugar da propriedade 1 (que sai no começo dela) */
 const FRASES_4B = [ { de:4.0, ate:5.6, txt:'2. Os metais têm um brilho característico' } ];
@@ -10757,10 +10759,13 @@ const EV4 = {
     else if (this.suja4C) this.desfaz4C(m);
     if (tr === '4A3') this.cena4D(m, t, acabou);
     else if (segura){
-      /* o fim da "4A3", apagado: os textos e o cubo da trefiladeira saem */
+      /* o fim da "4A3", apagado: os textos e o cubo da trefiladeira saem —
+         (v79.2) na 4A4 regravada, só no "maleabilidade" (6,32 s): antes,
+         o "Pronto, isso é ductilidade…" fala com eles ainda à vista */
       this.cena4D(m, 1e3, true);
-      this.prop4D.classList.add('fim');
-      this.cubo4C.classList.remove('on');
+      const ficaD = tr === '4A4' && t < this.E4E.some;
+      this.prop4D.classList.toggle('fim', !ficaD);
+      this.cubo4C.classList.toggle('on', ficaD);
       FIEIRA4.vivo = false;
     }
     else if (this.suja4D) this.desfaz4D(m);
@@ -11637,12 +11642,12 @@ const EV4 = {
   },
 
   /* ---- A "4A4": A MALEABILIDADE, e a "4A5": o fim dos metais ----
-     4A4 · 0 s       os textos da ductilidade e o cubo da trefiladeira saem
-                    em fade (a grade e o "Metais" ficam)
-     4A4 · 2 s       "Maleabilidade:"; 5 → 12,5 s, embaixo, a definição
-     4A4 · 14,5 s    um cubo novo, com a folha de papel alumínio
-     4A4 · 21 s      ele vira, e a face nova é o LAMINADOR (LAM4), vazio; aos
-                    22,4 s entra o metal. Ligado, os rolos esmagam a barra e
+     4A4 · 6,32 s    os textos da ductilidade e o cubo da trefiladeira saem
+                    em fade (a grade e o "Metais" ficam), e "Maleabilidade:";
+                    9,44 → 17,2 s, embaixo, a definição
+     4A4 · 18,6 s    um cubo novo, com a folha de papel alumínio
+     4A4 · 24,5 s    ele vira, e a face nova é o LAMINADOR (LAM4), vazio; aos
+                    26,64 s entra o metal. Ligado, os rolos esmagam a barra e
                     sai a folha finíssima
      fim da 4A4     "Ligue a máquina", até ser ligada; laminada a barra (e
                     acabada a narração), toca a "4A5"
@@ -11653,7 +11658,10 @@ const EV4 = {
      4A5 · 23,5 s   tudo sai, e a tabela volta ao estado de começo — os
                     metais verdes, com o ✓ de vistos
      fim da 4A5     tocar numa classe escolhe-a (como no fim da "4") */
-  E4E:{ titulo:2, texto:5, cubo:14.5, gira:21, giraDura:0.9, metal:22.4,
+  /* (v79.2, a 4A4 regravada, de 37,4 s) some 6,32 s ("maleabilidade": a
+     ductilidade e a trefiladeira saem); cubo 18,6 ("folha"); gira 24,5
+     ("igual a esse aqui"); metal 26,64 ("colocamos") */
+  E4E:{ some:6.32, titulo:6.32, texto:9.44, cubo:18.6, gira:24.5, giraDura:0.9, metal:26.64,
         /* (a 4A5 regravada, de 35 s: as chapas no "cobre, zinco, ferro", e a
            volta da tabela logo depois do "No mais") */
         /* (v78.7) as chapas nos tempos do professor: cobre aos 10 s, zinco aos 11 s, ferro aos 12 s */
