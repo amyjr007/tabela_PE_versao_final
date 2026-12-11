@@ -1007,7 +1007,8 @@ body.montagem .classes4 .frase{pointer-events:auto}
 #stage.espera-bobina #som, #stage.espera-bobina #som-dica,
 #stage.espera-poca #som, #stage.espera-poca #som-dica,
 #stage.espera-curto #som, #stage.espera-curto #som-dica,
-#stage.espera-fio #som, #stage.espera-fio #som-dica{display:none!important}
+#stage.espera-fio #som, #stage.espera-fio #som-dica,
+#stage.espera-7 #som, #stage.espera-7 #som-dica{display:none!important}
 /* A "4A" (EV4.cena4A): só os metais ficam — os outros somem de todo, com
    os números dos eixos, as casas das séries e os textos —, e os metais
    saltam até a grade da esquerda. O relógio escreve o lugar de 60 em 60 ms:
@@ -6058,7 +6059,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.1';
+const VERSAO = 'v84.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22217,6 +22218,7 @@ const EV7 = {
   },
   /* saindo do slide com o pedido em cena, o play volta */
   fora(){ if (this.esperaToque) this.tiraToque(); clearTimeout(this.pausaT); this.esperaDesce = false;
+          stage.classList.remove('espera-7');
           if (window.QUIZ7L && QUIZ7L.aberto) QUIZ7L.fecha(); },
   /* A TABELA DE 32 COLUNAS: abre (as séries saem dos bilhetes para a linha
      delas, o resto vai para os lados, e a mesa encolhe para caber) e fecha
@@ -22286,6 +22288,10 @@ const EV7 = {
     const m = this.mesa();
     if (!m) return;
     this.prepara();
+    /* (v84.2) no fim da "7", à espera do toque nos dois bilhetes: o play sai
+       e o ↺ fica no lugar dele */
+    stage.classList.toggle('espera-7', trilhaAtual === '7' && som.ended && !naMontagem()
+      && !(window.QUIZ7L && QUIZ7L.aberto) && !(SERIES8.aberta.lan && SERIES8.aberta.act));
     /* (no quiz do tópico 7, a narração está fora: a mesa é do quiz) */
     if (window.QUIZ7L && QUIZ7L.aberto) return;
     const t7 = this.relogio(t), monta = naMontagem();
