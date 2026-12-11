@@ -6024,7 +6024,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.4';
+const VERSAO = 'v80.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13717,7 +13717,12 @@ const QUESTOES_5 = [
         Q.acerta();
         return;
       }
-      Q.erra('A cor não decide. Repare se a amostra brilha ou é fosca.', erradas, () => this.amostras.filter(metal));
+      /* (v80.5) a dica narrada (voz 2): com um ametal marcado, a dos ametais
+         (opacos e foscos); só com metal esquecido, a do brilho metálico */
+      const ametal = erradas.some(c => !metal(c));
+      Q.erra('A cor não decide. Repare se a amostra brilha ou é fosca.', erradas, () => this.amostras.filter(metal),
+             { url:'Audios/quiz4_erro_4_' + (ametal ? 'ametais' : 'metais') + '.mp3',
+               certo:'O correto é marcar só as amostras que brilham: as de metal, acesas.' });
     },
     limpa(Q){ Q.mesa().classList.remove('sem-tabela5'); Q.mesa().querySelectorAll('.ficha5, .peca5').forEach(e => e.remove()); } },
 
