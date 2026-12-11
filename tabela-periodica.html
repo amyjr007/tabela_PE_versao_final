@@ -4394,6 +4394,8 @@ body.montagem .foto5{opacity:1;pointer-events:auto}
    círculo branco), com "dica" à esquerda enquanto fala — as barras dançam
    no ritmo da fala; acabada, vira o ↺ e o rótulo, "ouvir de novo" */
 .quiz3.q4 .q3-msg.audio{color:#F3F0FB;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+/* (v81.4) o "O correto é…" do quiz do tópico 4 no dourado do brilho da pista */
+.q3-msg.audio.certo5{color:var(--ouro-luz);text-shadow:0 0 14px rgba(226,162,43,.55), 0 2px 12px rgba(0,0,0,.7)}
 .dica-quiz{position:absolute;z-index:14;transform:translate(-50%,-50%)}
 #stage:not(.em-quiz) > .dica-quiz{display:none}
 /* (v75.7) com o botão da dica à vista, o ↺ da narração sai: o rótulo
@@ -6040,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.3';
+const VERSAO = 'v81.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13217,7 +13219,7 @@ const QUIZ5 = {
     const msg = this.caixa() && this.caixa().querySelector('.q3-msg');
     if (falada){
       DICA.cala();
-      if (msg){ msg.innerHTML = this.tropecos >= 2 ? falada.certo : ''; msg.className = 'q3-msg audio'; }
+      if (msg){ msg.innerHTML = this.tropecos >= 2 ? falada.certo : ''; msg.className = 'q3-msg audio' + (this.tropecos >= 2 ? ' certo5' : ''); }
       const g0 = this.g, passo0 = this.passo;
       DICA.mostra(this.tropecos === 1, () => this.aberto && !this.travado && this.g === g0 && this.passo === passo0);
       if (this.tropecos === 1) DICA.url = falada.url;
