@@ -6059,7 +6059,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.2';
+const VERSAO = 'v84.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -32209,7 +32209,14 @@ const REPETE = {
     '4A4'(){ LAM4.zera(); stage.classList.remove('espera-fio'); },
     /* (v82.1) as que no fim só passam o play à seguinte (a cena é função do
        tempo): o ↺ toca-as do começo, com os eventos, e o play volta a elas */
-    '6'(){}, '6.1'(){}, '7.1'(){}, '7.2'(){}, '8.2'(){}, '9'(){}, '9.1'(){}, '10'(){}
+    '6'(){}, '6.1'(){}, '7.1'(){},
+    /* (v84.3) a "7": as séries abertas voltam para os bilhetes, e a
+       narração toca do começo, com os eventos (as faixas, os bilhetes, os nomes) */
+    '7'(){
+      clearTimeout(EV7.vai71); EV7.vai71 = 0;
+      stage.classList.remove('espera-7');
+      ['lan', 'act'].forEach(q => { if (SERIES8.aberta[q] && !SERIES8.anda[q]) SERIES8.sobe(q, true); });
+    }, '7.2'(){}, '8.2'(){}, '9'(){}, '9.1'(){}, '10'(){}
   },
   VOZ: new Set(['fala6', '2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
   /* (v76.4) a narração é de um tópico do 4 em diante? (o número antes do
