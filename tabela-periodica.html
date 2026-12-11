@@ -6040,7 +6040,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.1';
+const VERSAO = 'v81.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13141,6 +13141,10 @@ const QUIZ5 = {
   abre(){
     if (atual !== 4) return;
     this.fecha(true);
+    /* (v81.2) 1ª vez sorteada; depois, sempre a outra versão (A, B, A, B…).
+       A Q1 tem três alvos: gira entre eles a cada vez */
+    this.versao = this.versao ? (this.versao === 'A' ? 'B' : 'A') : (Math.random() < .5 ? 'A' : 'B');
+    this.n1 = this.n1 === undefined ? Math.floor(Math.random() * 3) : (this.n1 + 1) % 3;
     this.itens = QUESTOES_5.map(Q => Object.assign({}, Q));
     this.passo = 0; this.erros = 0; this.aberto = true;
     const g = ++this.g, sl = this.sl();
@@ -13165,7 +13169,7 @@ const QUIZ5 = {
     this.tropecos = 0;
     this.sl().querySelectorAll('.quiz3.q5:not(.sai)').forEach(e => { e.classList.add('sai'); setTimeout(() => e.remove(), 700); });
     DICA.tira();
-    const txt = Q.monta(this);
+    semeia5(this.versao, this.passo); const txt = Q.monta(this);
     this.falaCmd(txt);
     const cx = document.createElement('div');
     cx.className = 'quiz3 q4 q2 q5';
@@ -13408,7 +13412,19 @@ function material5(z){
   if (z in GASES_4) return 'gas';
   return tipoDe(z) === 'metais' ? 'metal' : 'solido';
 }
-const sorteia5 = l => l[Math.floor(Math.random() * l.length)];
+/* (v81.2) sorteio por versão: a 1ª vez é sorteada (A ou B), a seguinte é sempre a outra.
+   Cada questão tem a sua semente (versão + número da questão): a versão A mostra sempre
+   as mesmas cartas, na mesma ordem, e a B também. */
+let rnd5 = Math.random;
+function semeia5(v, n){
+  let a = (v === 'A' ? 40503 : 71129) * 131 + n * 977 + 1;
+  rnd5 = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const sorteia5 = l => l[Math.floor(rnd5() * l.length)];
+const embaralha5 = l => { const a = l.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd5() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a; };
 
 /* AS QUESTÕES. monta(Q) arma a cena e devolve o enunciado; toca (cards da
    tabela) ou as peças da questão chamam Q.acerta / Q.erra; limpa desarma. */
@@ -13521,7 +13537,7 @@ const QUESTOES_5 = [
   /* Q1 · Lembrar · onde fica cada classe: a tabela em cinza, e o toque num
      card escolhe o bloco dele (o H é dos ametais) */
   { monta(Q){
-      this.alvo = sorteia5(['metais', 'ametais', 'nobres']);
+      this.alvo = ['metais', 'ametais', 'nobres'][QUIZ5.n1];   /* (v81.2) gira a cada vez */
       const m = Q.mesa();
       EV4.preparaBotoes(m);
       m.classList.add('cinza5');
@@ -13556,7 +13572,7 @@ const QUESTOES_5 = [
 
   /* Q2 · Lembrar · os dois líquidos: o Hg (metal) ou o Br (ametal) */
   { monta(Q){
-      this.z = sorteia5([80, 35]);
+      this.z = QUIZ5.versao === 'A' ? 80 : 35;   /* (v81.2) A = mercúrio, B = bromo */
       return this.z === 80 ? 'Toque no único metal que é líquido.' : 'Toque no único ametal que é líquido.';
     },
     toca(Q, c){
@@ -13598,7 +13614,7 @@ const QUESTOES_5 = [
          montagem, ela anda e cresce como um grupo (LUGAR_Q3_4.fundo) */
       this.encolhidas = [...m.querySelectorAll('.pc:not(.ficha5), .casa')];
       this.fundo = encolheFundo(Q, this.encolhidas, LUGAR_Q3_4.fundo);
-      const zs = embaralha([80, 35, sorteia5([26, 29, 79, 13]), sorteia5([6, 16, 15, 53]),
+      const zs = embaralha5([80, 35, sorteia5([26, 29, 79, 13]), sorteia5([6, 16, 15, 53]),
                             sorteia5([1, 7, 8, 9, 17]), sorteia5([2, 10, 18])]);
       this.acesas = zs.map((z, i) => {
         const c = Q.carta(z);
@@ -13715,7 +13731,7 @@ const QUESTOES_5 = [
       m.classList.add('sem-tabela5');
       /* 5 de 6, sempre com o ouro ou o cobre, e com o enxofre ou o fósforo */
       let zs;
-      do zs = embaralha([26, 79, 29, 16, 15, 6]).slice(0, 5);
+      do zs = embaralha5([26, 79, 29, 16, 15, 6]).slice(0, 5);
       while (!zs.some(z => z === 79 || z === 29) || !zs.some(z => z === 16 || z === 15));
       this.amostras = zs.map((z, i) => {
         const c = Q.ficha(z, 320 + i * 160, 380, 2.0);
@@ -13817,7 +13833,7 @@ const QUESTOES_5 = [
       this.fresta = Q.peca('zona5 encaixe5', '', 620, 549, 160, 50);
       Q.peca('bandeja5', '<span>Ametais</span>', 850, 420, 380, 220);
       const casas = [[950, 480], [1130, 480], [950, 580], [1130, 580]];
-      this.barras = embaralha(['S', 'P', 'C', 'I']).map((k, i) => {
+      this.barras = embaralha5(['S', 'P', 'C', 'I']).map((k, i) => {
         const [x, y] = casas[i];
         const b = Q.pecaCentro('barra5 b5-' + k, rotulo5(k), x, y, 150, 42);
         b.dataset.k = k;
@@ -13913,7 +13929,7 @@ const QUESTOES_5 = [
       /* o encaixe: o lugar da barra na mesa da entrada, marcado */
       this.slot = Q.pecaCentro('slot5', '', 440 + (LM4.xs0 + LM4.morde) / 2, 230 + LM4.gap, 140, 46);
       Q.peca('bandeja5', '<span>Barras</span>', 80, 300, 270, 320);
-      this.barras = embaralha([this.met, 'C', sorteia5(['S', 'P'])]).map((k, i) => {
+      this.barras = embaralha5([this.met, 'C', sorteia5(['S', 'P'])]).map((k, i) => {
         const x = 215, y = 370 + i * 95;
         const b = Q.pecaCentro('barra5 b5-' + k, rotulo5(k), x, y, 170, 44);
         b.dataset.k = k;
@@ -13989,7 +14005,7 @@ const QUESTOES_5 = [
       Q.mesa().classList.add('sem-tabela5');
       Q.pecaCentro('aviso5', 'Sem luz, não dá para ver o brilho.', 640, 702);
       Q.peca('bigorna5', bigorna5SVG(), 330, 468, 620, 150);
-      const zs = embaralha([sorteia5([26, 29, 30, 13]), sorteia5([16, 15, 6, 53])]);
+      const zs = embaralha5([sorteia5([26, 29, 30, 13]), sorteia5([16, 15, 6, 53])]);
       this.amostras = zs.map((z, i) => {
         const x = 520 + i * 240, y = 412;
         const c = Q.ficha(z, x, y, 1.7);
@@ -14122,7 +14138,7 @@ const QUESTOES_5 = [
   { monta(Q){
       Q.mesa().classList.add('sem-tabela5');
       this.enchendo = false;
-      this.frascos = embaralha(['agua', 'co2', 'ar']).map((k, i) => {
+      this.frascos = embaralha5(['agua', 'co2', 'ar']).map((k, i) => {
         const x = Q9.fx[i], y = Q9.fy;
         const f = Q.pecaCentro('frasco5 frasco9', frasco5SVG('ABC'[i]), x, y, 150, 220);
         f.dataset.k = k;
@@ -14255,7 +14271,7 @@ const QUESTOES_5 = [
       Q.peca('bandeja5 bandeja10', '<span>Gases</span>', 250, 445, 780, 120);
       /* os cards são botões: tocado, fica marcado (e enche o letreiro da cor
          dele); dá para trocar antes de ligar */
-      this.fichas = embaralha([10, 1, 7, 8, 9, 17]).map((z, i) => {
+      this.fichas = embaralha5([10, 1, 7, 8, 9, 17]).map((z, i) => {
         const x = 327 + i * 125, y = 505;
         const c = Q.ficha(z, x, y, 1.15);
         Q.veste(c, 'gas');
