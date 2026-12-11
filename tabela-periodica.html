@@ -6069,7 +6069,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v85.0';
+const VERSAO = 'v85.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22022,7 +22022,7 @@ const BLOCOS_72 = [
 const LINHAS_71 = [
   { nome: [{ de:9.58,  ate:10.24, txt:'Lantanídeos' }, { de:18.0, ate:18.88, txt:'Lantanoides' }],
     igual:[{ de:10.24, ate:10.48, txt:' = ' }, { de:25.48, ate:25.58, txt:': ' }],
-    def:  [{ de:11.04, ate:12.88, txt:'Parecidos com o lantânio' }, { de:25.58, ate:26.72, txt:'parte das terras-raras' }] },
+    def:  [{ de:11.04, ate:12.88, txt:'Parecidos com o lantânio' }, { de:25.58, ate:26.72, txt:'terras-raras' }   /* (v85.1: só "terras-raras") */] },
   { nome: [{ de:13.2,  ate:14.0,  txt:'Actinídeos' }, { de:19.2, ate:20.16, txt:'Actinoides' }],
     igual:[{ de:14.0,  ate:14.24, txt:' = ' }],
     def:  [{ de:14.24, ate:15.68, txt:'Parecidos com o actínio' }] }
@@ -22408,8 +22408,8 @@ const EV7 = {
         if (s === era) return;
         if (s.length > era.length && !monta) bate = true;
         this.escritos[i][j] = s;
-        if (s === 'parte das terras-raras'){
-          el[j].innerHTML = 'parte das <b>terras</b>-<b>raras</b>';
+        if (s === 'terras-raras'){
+          el[j].innerHTML = '<b>terras</b>-<b>raras</b>';
           this.estado = '';            /* (o crescer das duas palavras de novo) */
         } else el[j].textContent = s;
       });
