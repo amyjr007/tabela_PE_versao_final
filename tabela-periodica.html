@@ -1633,6 +1633,8 @@ body.montagem .estante4.on .estante4-titulo{pointer-events:auto}
 /* a vitrine (Q4): as amostras sem nome, marcadas com o contorno dourado */
 .pc.ficha5.sem-texto5 .face :is(i,b,u,em){opacity:0}
 .pc.ficha5.amostra5{cursor:pointer}
+/* (v80.9) Q5: o quadro onde o H foi largado, à espera do Confirmar */
+.quadro5.escolhido5{border-color:var(--ouro-luz);border-style:solid;background:rgba(232,181,74,.08)}
 /* (v80.8) Q10: o card escolhido, marcado — o anel dourado e um pouco acima */
 .pc.ficha5.botao10{transition:translate .2s ease, box-shadow .2s ease}
 .pc.ficha5.botao10.marcado10{translate:0 -8px;box-shadow:0 0 0 4px var(--ouro-luz), 0 0 22px 4px rgba(232,181,74,.55)}
@@ -4411,6 +4413,10 @@ body.montagem .foto5{opacity:1;pointer-events:auto}
 .dica-quiz .rotulo{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);
   font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
   color:rgba(243,240,251,.8);pointer-events:none}
+/* (v80.9) o rótulo no dourado do tema; o "ouvir de novo" pisca de leve */
+.dica-quiz .rotulo{color:var(--ouro-luz)}
+.dica-quiz.repete .rotulo{animation:piscaOuvir 2.4s ease-in-out infinite}
+@keyframes piscaOuvir{0%,100%{opacity:1} 50%{opacity:.45}}
 /* os que crescem e giram ao acaso durante a "3.6" */
 .pc.salta36{z-index:10}
 .pc.salta36 .cubo{--sc:1.35;--dz:14px}
@@ -6034,7 +6040,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.8';
+const VERSAO = 'v80.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13172,7 +13178,8 @@ const QUIZ5 = {
     cx.classList.add('on');
     /* a pergunta digitada; a resposta só vale com ela escrita */
     const q = cx.querySelector('.q3-q'), passo = this.passo;
-    this.travado = true;
+    /* (v80.9) 'livre': a questão já aceita o dedo durante a digitação e a fala */
+    this.travado = !Q.livre;
     cx.classList.add('digitando');
     let n = 0;
     clearInterval(this.digT);
@@ -13582,7 +13589,8 @@ const QUESTOES_5 = [
      bandejas (embaixo, na base); o Conferir confere todas de uma vez. Cada
      ficha numa cor só dela, e a tabela ao fundo (15% menor), escura e sem
      símbolos, com a casa de cada uma na mesma cor: a posição diz a classe */
-  { monta(Q){
+  { livre:true,
+    monta(Q){
       const m = Q.mesa();
       m.classList.add('fundo5');
       /* a tabela de fundo encolhe em volta do meio do alto (640, 170) — na
@@ -13657,6 +13665,12 @@ const QUESTOES_5 = [
           Q.poe(c, l + 55 + (k % 3) * 85, t + 48 + Math.floor(k / 3) * 64, .85));
       });
       this.fichas.filter(c => !c._estado).forEach(c => Q.poe(c, c._casa.x, c._casa.y, 1.06));
+      /* (v80.9) a ficha posta numa bandeja sai da tabela de fundo (a casa
+         dela deixa de ser colorida); voltando à fila, a cor volta */
+      (this.acesas || []).forEach(a => {
+        const f = this.fichas.find(c => c.dataset.z === a.dataset.z);
+        a.classList.toggle('acesa5', !(f && f._estado));
+      });
       this.bt.classList.toggle('some5', this.fichas.some(c => !c._estado));
       /* o âmbar a piscar de leve: nas fichas ainda soltas, e nas bandejas enquanto houver alguma */
       this.fichas.forEach(c => c.classList.toggle('espera5', !c._estado));
@@ -13752,22 +13766,41 @@ const QUESTOES_5 = [
         return d;
       });
       Q.arrastavel(this.h, (x, y) => this.solta(Q, x, y));
+      /* (v80.9) largar o H num quadro não responde: ele fica lá, e o
+         Confirmar aparece; dá para mudá-lo de quadro antes de confirmar */
+      this.escolha = null;
+      this.bt = Q.botao('Confirmar', 640, 640, () => this.confere(Q));
+      this.bt.classList.add('some5');
       return 'Arraste o hidrogênio pro bloco em que ele melhor se encaixa, de acordo com suas características.';
     },
     solta(Q, x, y){
       const d = this.quadros.find(d => Q.dentro(x, y, d));
+      this.quadros.forEach(o => o.classList.toggle('escolhido5', o === d));
+      this.escolha = d || null;
+      this.bt.classList.toggle('some5', !d);
       if (!d){ Q.poe(this.h, this.casa.x, this.casa.y); return; }
+      Q.poe(this.h, parseFloat(d.style.left) + 120, parseFloat(d.style.top) + 222, 1.1);
+    },
+    confere(Q){
+      const d = this.escolha;
+      if (!d) return;
+      vibra([20]);
       if (d.dataset.classe === 'ametais'){
         this.h._preso = true;
         this.h.classList.remove('cinza5');
-        Q.poe(this.h, parseFloat(d.style.left) + 120, parseFloat(d.style.top) + 222, 1.1);
+        this.bt.classList.add('some5');
         Q.acerta('Ele é tratado junto com os não-metais.');
         return;
       }
       Q.erra(d.dataset.classe === 'metais' ? 'A posição engana. Ele é gás e não tem brilho de metal.'
                                            : 'Ele é gás, mas se combina: está na água, H₂O.',
              [this.h], () => [this.quadros[1]]);
-      setTimeout(() => Q.poe(this.h, this.casa.x, this.casa.y), 500);
+      setTimeout(() => {
+        Q.poe(this.h, this.casa.x, this.casa.y);
+        this.quadros.forEach(o => o.classList.remove('escolhido5'));
+        this.escolha = null;
+        this.bt.classList.add('some5');
+      }, 500);
     },
     limpa(Q){ limpa5(Q); } },
 
