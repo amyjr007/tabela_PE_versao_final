@@ -6042,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.0';
+const VERSAO = 'v82.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -31989,7 +31989,10 @@ const REPETE = {
     '4C'(){ EV4.saquei4(false); },  '4C2'(){ EV4.saquei4(false); },
     /* (v78.4) a "4A4" (o laminador): a máquina volta ao começo — a barra
        inteira, o LIGAR — e a narração toca do começo, com a cena */
-    '4A4'(){ LAM4.zera(); stage.classList.remove('espera-fio'); }
+    '4A4'(){ LAM4.zera(); stage.classList.remove('espera-fio'); },
+    /* (v82.1) as que no fim só passam o play à seguinte (a cena é função do
+       tempo): o ↺ toca-as do começo, com os eventos, e o play volta a elas */
+    '6'(){}, '6.1'(){}, '7.1'(){}, '7.2'(){}, '8.2'(){}, '9'(){}, '9.1'(){}, '10'(){}
   },
   VOZ: new Set(['2.1','2.2','2.4','2.5','2.5A','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7']),
   /* (v76.4) a narração é de um tópico do 4 em diante? (o número antes do
