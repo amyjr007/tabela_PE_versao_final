@@ -6013,7 +6013,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.2';
+const VERSAO = 'v79.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -10711,7 +10711,8 @@ const EV4 = {
     else if (this.quizNb) this.tiraQuizNb();
     if (tr === '4C4') escolha = acabou && !final;
     if (tr === '4B') this.cenaAm(m, t, acabou);
-    else if (ametal) this.cenaAm(m, 1e3, true, true);
+    /* (v79.3) na 4B1, do "opacos e foscos" em diante, só os sólidos acesos */
+    else if (ametal) this.cenaAm(m, 1e3, true, true, tr === '4B1' && t >= this.AM1.opacos ? 'solido' : '');
     else if (this.sujaAm) this.desfazAm(m);
     /* na "4B2" a cena da "4B1" sai: o texto e o cubo dos pós, em fade */
     if (tr === '4B1') this.cenaAm1(m, t, acabou);
@@ -11837,7 +11838,7 @@ const EV4 = {
     return { x: A.x0 + (k % A.cols) * A.passo, y: A.y0 + Math.floor(k / A.cols) * A.passo };
   },
   /* em1: na "4B1" (a cena fica parada no fim, e os itens saem) */
-  cenaAm(m, t, acabou, em1){
+  cenaAm(m, t, acabou, em1, so){
     const A = this.AM4;
     /* (com o H: no app ele é tratado junto com os não-metais) */
     if (!this.ametais4) this.ametais4 = this.cartas(m).filter(c => c.dataset.tipo === 'ametais' || c.dataset.z === '1')
@@ -11899,7 +11900,7 @@ const EV4 = {
       /* na vez dos gasosos, dos sólidos e do Br, os outros apagam (em
          fade); dos 50 s em diante, acendem só os que têm o "Ver" ligado */
       const vez = t >= A.br ? 'br' : t >= A.solido ? 'solido' : t >= A.gas ? 'gas' : '';
-      c.classList.toggle('apagaAm', pelosBotoes ? !estado[tipo] : !!vez && !em1 && vez !== tipo);
+      c.classList.toggle('apagaAm', so ? tipo !== so : pelosBotoes ? !estado[tipo] : !!vez && !em1 && vez !== tipo);
       c.classList.add('anda4');
       c.classList.toggle('no-ar4', p > 0 && p < 1);
       const chave = x.toFixed(1) + ',' + y.toFixed(1) + ',' + esc.toFixed(3) + ',' + sobe.toFixed(1);
@@ -11945,7 +11946,7 @@ const EV4 = {
      fim          as setas, à direita da propriedade 2: o aluno gira o cubo
                   para um lado ou para o outro, sem fim (PASSEIO)
      Tudo função do relógio da narração, menos o passeio. */
-  AM1:{ cubo:15.5, gira:19.2, gira2:21.4, giraDura:0.9, cx:330, cy:470, esc:0.68 },
+  AM1:{ opacos:9.76, cubo:15.5, gira:19.2, gira2:21.4, giraDura:0.9, cx:330, cy:470, esc:0.68 },
   sujaAm1:false, digAm1:null, propAm1:null, cuboAm:null,
   /* O PASSEIO: o cubo tem quatro faces e as imagens são três. O passo k
      (−90° cada) mostra a face k mod 4 com a imagem k mod 3: antes de cada
