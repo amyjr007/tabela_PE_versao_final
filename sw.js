@@ -158,7 +158,7 @@ const CASCA = [
   './Audios/Audio_tabela_4A5metalfinal.mp3',
   './Audios/Audio_tabela_4B4ametalfinal.mp3',
   './Audios/Audio_tabela_4C4gasesnobresfinal.mp3',
-  './Audios/audio_tabela_4C.mp3',
+  './Audios/audio_tabela_4C.mp3', './Audios/audio_tabela_4C_de_novo.mp3',
   './Audios/audio_tabela_4C2.mp3',
   './Audios/audio_tabela_4C3.mp3',
   './Audios/audio_tabela_4C4.mp3',

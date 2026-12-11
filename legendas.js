@@ -957,6 +957,18 @@ var LEGENDAS = {
     [38.86,42.76,"E por serem transparentes, não é possível enxergá-los a olho nu."],
     [42.76,46.68,"Essa névoa dentro do card é puramente ilustrativa, tá bom?"]
   ],
+  "audio_tabela_4C_de_novo": [
+    [0,2.36,"Tá, vamos rever os gases nobres!"],
+    [2.56,7.72,"Vamo relembrar a família mais ilustre da química: os gases nobres!"],
+    [8.31,13.04,"Também chamados de “gases inertes”, os gases nobres formam essa coluna vertical"],
+    [13.2,17.36,"isolada bem aqui na borda direita da tabela, no grupo 18."],
+    [17.4,19.68,"É a última família da tabela!"],
+    [20.3,26.12,"Tá, vamo pra primeira característica desses gases: o estado físico em que são encontrados."],
+    [26.7,32.52,"Em condições padrões de temperatura e pressão, todos eles são gasosos, como o próprio nome sugere."],
+    [32.72,39.76,"São incolores, inodoros e insípidos, ou seja, são transparentes, sem cheiro e sem gosto!"],
+    [39.8,44.32,"E por serem transparentes, como qualquer gás, não é possível vê-los."],
+    [44.4,47.68,"Essa névoa dentro do card é puramente ilustrativa, tá bom?"]
+  ],
   "audio_tabela_4C2": [
     [0,3.92,"Segunda característica, por que eles são chamados de nobres?"],
     [3.92,8.34,"A resposta está na altíssima estabilidade que eles possuem."],
