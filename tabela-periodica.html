@@ -6045,7 +6045,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v83.9';
+const VERSAO = 'v84.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18232,8 +18232,9 @@ const QUESTOES_7 = [
       this.bandejas = bandejas7(Q, 548);
       this.bandejas.forEach(b => b.classList.add('espera5'));
       this.falada = fala7(2, '_v2', 'O correto é olhar a posição: nas laterais, Representativos (A); no meio, Transição (B).');
-      const zs = embaralha([...embaralha([11, 19, 12, 20, 13]).slice(0, 2), sorteia5([1, 6, 8, 17, 10]),
-                            ...embaralha([26, 29, 47, 79, 28]).slice(0, 2), sorteia5([30, 80])]);
+      /* (v84.0) duas versões fixas (a ordem dos cards é sorteada):
+         A: Na, Mg, H | Fe, Au, Hg;  B: K, Al, O | Cu, Ag, Zn */
+      const zs = embaralha(Q.versao === 'B' ? [19, 13, 8, 29, 47, 30] : [11, 12, 1, 26, 79, 80]);
       this.acesas = zs.map((z, i) => {
         const c = Q.carta(z);
         c.style.setProperty('--c5', CORES_Q3[i]);
