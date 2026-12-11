@@ -6042,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.7';
+const VERSAO = 'v81.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -17070,44 +17070,62 @@ const FAMS_6 = {
 /* o card na mesma linha, logo antes (ou logo depois) de um da família */
 const vizinho6 = (c, col, lado) => +c.dataset.col === col + lado &&
   EV5.familia(col).some(e => e.dataset.linha === c.dataset.linha);
-function sorteiaQuestoes6(){
-  const fams = embaralha(Object.keys(FAMS_6).map(Number));
-  const so = l => l[Math.floor(Math.random() * l.length)];
-  const qs = [];
-  let col1 = 0, col5 = 0;
+/* (v81.8) A/B no lugar do sorteio: a 1ª vez sorteia a versão, as seguintes
+   alternam (A, B, A, B…). Cada versão tem as suas seis questões fixas, e
+   cada comando tem a fala gravada (voz 2): Audios/quiz5_cmd_<A|B><n>.mp3 */
+const VERSOES_6 = {
+  A:{ q1:[17, true], q2:[1, 3], fam:[16, 18], q5:2,  q6:17 },
+  B:{ q1:[2, false], q2:[16, 4], fam:[1, 17], q5:18, q6:2 }
+};
+function sorteiaQuestoes6(v){
+  const V = VERSOES_6[v], qs = [];
   /* 1 · o primeiro ou o último da família */
   {
-    const col = col1 = so(fams), F = FAMS_6[col], l = EV5.familia(col);
-    const ult = Math.random() < .6, alvo = ult ? l[l.length - 1] : l[0];
+    const [col, ult] = V.q1, F = FAMS_6[col], l = EV5.familia(col), alvo = ult ? l[l.length - 1] : l[0];
     qs.push({ q:'Toque no ' + (ult ? 'último ' : 'primeiro ') + F.sing + '.', certo:c => c === alvo,
       dica:'Os ' + F.pl + ' são a família ' + col + ' da tabela. O ' + (ult ? 'último' : 'primeiro') +
            ' deles fica no período ' + alvo.dataset.linha + '.' });
   }
-  /* 2 · o n-ésimo, contando de cima para baixo (de 2 a 5; outra família) */
+  /* 2 · o n-ésimo, contando de cima para baixo */
   {
-    const col = so(fams.filter(f => f !== col1)), F = FAMS_6[col], l = EV5.familia(col);
-    const n = 2 + Math.floor(Math.random() * Math.min(4, l.length - 1)), alvo = l[n - 1];
+    const [col, n] = V.q2, F = FAMS_6[col], alvo = EV5.familia(col)[n - 1];
     qs.push({ q:'Toque no ' + n + 'º elemento dos ' + F.pl + '.', certo:c => c === alvo,
       dica:'Os ' + F.pl + ' são a família ' + col + '. Conte de cima para baixo na coluna.' });
   }
   /* 3 e 4 · a família inteira (duas diferentes) */
-  fams.slice(0, 2).forEach(col => qs.push({ q:'Toque na família dos ' + FAMS_6[col].pl + '.', familia:col, dica:FAMS_6[col].acha }));
-  /* 5 · o que antecede um elemento da família (as que têm vizinha à esquerda) */
+  V.fam.forEach(col => qs.push({ q:'Toque na família dos ' + FAMS_6[col].pl + '.', familia:col, dica:FAMS_6[col].acha }));
+  /* 5 · o que antecede um elemento da família */
   {
-    const col = col5 = so([2, 16, 17, 18]), F = FAMS_6[col];
+    const col = V.q5, F = FAMS_6[col];
     qs.push({ q:'Toque em qualquer elemento que antecede um ' + F.um + '.', certo:c => vizinho6(c, col, -1),
       dica:'Os ' + F.pl + ' são a família ' + col + '. Os que os antecedem ficam na família ' + (col - 1) + '.' });
   }
-  /* 6 · o que vem depois (as que têm vizinha à direita; nunca com a mesma
-     coluna de resposta da 5 — antes do 18 e depois do 16 são ambas a 17) */
+  /* 6 · o que vem depois */
   {
-    const col = so([1, 2, 16, 17].filter(f => f + 1 !== col5 - 1)), F = FAMS_6[col];
+    const col = V.q6, F = FAMS_6[col];
     qs.push({ q:'Toque em qualquer elemento posterior aos ' + F.pl + '.', certo:c => vizinho6(c, col, +1),
       dica:'Os ' + F.pl + ' são a família ' + col + '. Os elementos após eles ficam na família ' + (col + 1) + '.' });
   }
+  qs.forEach((Q, i) => Q.fala = 'Audios/quiz5_cmd_' + v + (i + 1) + '.mp3');
   return qs;
 }
 const QUIZ6 = {
+  /* (v81.8) o comando narrado: começa com a digitação; cala no erro, no
+     acerto, na troca de questão e ao fechar */
+  falaCmd(url){
+    this.calaCmd();
+    if (!url) return;
+    const a = new Audio(url);
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
+    this.cmd = a;
+    a.play().catch(() => {});
+  },
+  calaCmd(){
+    if (!this.cmd) return;
+    this.cmd.pause(); EFEITOS.delete(this.cmd); this.cmd = null;
+  },
   aberto:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null, marcados:[], digT:0,
   sl(){ return slides[5]; },
   mesa(){ return EV5.mesa(); },
@@ -17121,7 +17139,8 @@ const QUIZ6 = {
     SEQ.comecou = true;
     VIDA.desliga();
     EV5.desce();
-    this.itens = sorteiaQuestoes6();
+    this.versao = this.versao ? (this.versao === 'A' ? 'B' : 'A') : (Math.random() < .5 ? 'A' : 'B');
+    this.itens = sorteiaQuestoes6(this.versao);
     this.passo = 0; this.erros = 0; this.aberto = true;
     const g = ++this.g, sl = this.sl();
     stage.classList.add('em-quiz');
@@ -17153,6 +17172,7 @@ const QUIZ6 = {
     cx.classList.add('on');
     /* a pergunta digitada; a resposta só vale com ela escrita */
     const q = cx.querySelector('.q3-q'), passo = this.passo, txt = Q.q;
+    this.falaCmd(Q.fala);
     this.travado = true;
     cx.classList.add('digitando');
     let n = 0;
@@ -17190,6 +17210,7 @@ const QUIZ6 = {
   },
   erra(dica, els, pista){
     if (!this.aberto) return;
+    this.calaCmd();
     this.erros++; this.tropecos++;
     (els || []).filter(Boolean).forEach(e => {
       e.classList.remove('errada3'); void e.offsetWidth; e.classList.add('errada3');
@@ -17207,6 +17228,7 @@ const QUIZ6 = {
   async acerta(){
     if (!this.aberto) return;
     this.travado = true;
+    this.calaCmd();
     const g = this.g, ultima = this.passo === this.itens.length - 1;
     this.mesa().querySelectorAll('.pista5').forEach(e => e.classList.remove('pista5'));
     const voz = vozDoAcerto(ultima);
@@ -17224,7 +17246,7 @@ const QUIZ6 = {
     this.limpa();
     this.passo++;
     if (this.passo >= this.itens.length){ this.resultado(); return; }
-    tocaEfeito(somDaEntrada(this.passo, this.itens.length));
+    /* (v81.8) sem o "próximo" entre as questões: o comando narrado entra direto */
     this.apresenta(g);
   },
   /* o que a questão deixou: o verde, o crescido, a família no ar */
@@ -17250,6 +17272,7 @@ const QUIZ6 = {
   },
   fecha(reabre){
     this.g++;
+    this.calaCmd();
     clearInterval(this.digT);
     this.limpa();
     this.q = null;
