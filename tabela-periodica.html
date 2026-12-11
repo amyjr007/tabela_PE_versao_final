@@ -6045,7 +6045,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v83.5';
+const VERSAO = 'v83.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13222,11 +13222,12 @@ const QUIZ5 = {
     const msg = this.caixa() && this.caixa().querySelector('.q3-msg');
     if (falada){
       DICA.cala();
+      DICA.passos = falada.passos || null;
       if (msg){ msg.innerHTML = this.tropecos >= 2 ? falada.certo : ''; msg.className = 'q3-msg audio' + (this.tropecos >= 2 ? ' certo5' : ''); }
       const g0 = this.g, passo0 = this.passo;
       DICA.mostra(this.tropecos === 1, () => this.aberto && !this.travado && this.g === g0 && this.passo === passo0);
       if (this.tropecos === 1) DICA.url = falada.url;
-    } else if (msg){ msg.textContent = dica; msg.className = 'q3-msg dica'; }
+    } else { DICA.passos = null; if (msg){ msg.textContent = dica; msg.className = 'q3-msg dica'; } }
     if (this.tropecos >= 2 && pista) pista().forEach(e => e && e.classList.add('pista5'));
     tremeVermelho();
     const g = this.g, passo = this.passo;
@@ -18406,7 +18407,13 @@ const QUESTOES_7 = [
       /* (v82.8) A: o cloro; B: o ferro */
       const v = Q.versao === 'B' ? 'B' : 'A';
       const [sym, L, rot] = v === 'B' ? ['Fe', 4, '8B'] : ['Cl', 3, '7A'];
-      this.falada = fala7(6, v, 'O correto é ' + L + 'º período, família ' + rot + '.');
+      this.falada = fala7(6, v + '_v2', 'O correto é ' + L + 'º período, família ' + rot + '.');
+      /* (v83.6) a dica mostra o caminho: o elemento acende em "ache"; a seta
+         da linha cresce até a bolinha do período, chegando em "aqui"; a da
+         coluna sobe até o rótulo da família a partir de "subir"; no fim as
+         duas somem em fade */
+      const T = v === 'B' ? { ache:1.52, seta:5.62, sobe:10.24 } : { ache:1.60, seta:5.90, sobe:10.72 };
+      this.falada.passos = t => this.passos(Q, T, t);
       this.c = grade7(Q).find(c => c.dataset.sym === sym);
       this.L = L; this.f = FAMILIAS_AB6.findIndex(F => F.rot === rot);
       this.roda = this.caixa(Q);
@@ -18414,6 +18421,43 @@ const QUESTOES_7 = [
       EV6.rotulos.forEach(r => r.classList.add('mostra7'));
       EV6.chave8.classList.add('mostra7');
       return 'Gire os carrosséis e mostre onde fica esse elemento.';
+    },
+    setas(Q){
+      const m = Q.mesa(), rm = m.getBoundingClientRect(), s = rm.width / m.offsetWidth || 1;
+      /* (acima da caixa dos carrosséis, que fica no caminho da linha 2 e da 3) */
+      const seta = cls => { const e = document.createElement('div'); e.className = 'seta1063 ' + cls; e.style.zIndex = 60; e.innerHTML = '<div class="haste"><i class="ponta"></i></div>'; m.appendChild(e); return e; };
+      const col = +this.c.dataset.col, y = yDaLinha(this.L), x = xDaColuna(col);
+      this.bol = m.querySelector('.eixo[data-periodo="' + this.L + '"]');
+      /* (o 8B: a seta sobe do Fe até a altura do rótulo "8B", que fica logo acima) */
+      this.rot = this.f >= 0 ? EV6.rotulos[this.f] : null;
+      const h = seta('h'), vv = seta('v');
+      if (this.bol){
+        const bb = this.bol.getBoundingClientRect(), xb = (bb.right - rm.left) / s + 8, x0 = x - LADO / 2 - 4;
+        Object.assign(h.style, { left:xb.toFixed(1) + 'px', top:y.toFixed(1) + 'px', width:Math.max(0, x0 - xb).toFixed(1) + 'px' });
+      }
+      if (this.rot){
+        const lb = this.rot.getBoundingClientRect(), yE = (lb.bottom - rm.top) / s + 6, y0 = y - LADO / 2 - 4;
+        Object.assign(vv.style, { left:x.toFixed(1) + 'px', top:yE.toFixed(1) + 'px', height:Math.max(0, y0 - yE).toFixed(1) + 'px' });
+      }
+      return this.setasEls = [h, vv];
+    },
+    passos(Q, T, t){
+      if (!this.c || !this.roda) return;
+      const [h, vv] = this.setasEls || this.setas(Q);
+      if (t < 0){
+        h.classList.remove('on', 'aponta'); vv.classList.remove('on', 'aponta');
+        if (this.bol) this.bol.classList.remove('acesa');
+        if (this.rot) this.rot.classList.remove('pista5');
+        return;
+      }
+      if (t >= T.ache) this.c.classList.add('acende7');
+      h.classList.toggle('on', t >= T.seta);
+      h.classList.toggle('aponta', t >= T.seta + .9);
+      if (this.bol) this.bol.classList.toggle('acesa', t >= T.seta + .9);
+      vv.classList.toggle('on', t >= T.sobe);
+      vv.classList.toggle('aponta', t >= T.sobe + .9);
+      /* o rótulo da família pulsa quando a seta chega nele */
+      if (this.rot) this.rot.classList.toggle('pista5', t >= T.sobe + .9);
     },
     caixa(Q){
       const c = this.c, b = document.createElement('div');
@@ -18465,7 +18509,13 @@ const QUESTOES_7 = [
         b.querySelectorAll('.rd-roda[data-tipo="p"] .rd-v')[this.L - 1],
         b.querySelectorAll('.rd-roda[data-tipo="f"] .rd-v')[this.f]]);
     },
-    limpa(Q){ if (this.roda) this.roda.remove(); this.roda = null; this.c.classList.remove('acende7'); limpa7(Q); } },
+    limpa(Q){
+      if (this.roda) this.roda.remove(); this.roda = null; this.c.classList.remove('acende7');
+      (this.setasEls || []).forEach(e => e.remove()); this.setasEls = null;
+      if (this.bol) this.bol.classList.remove('acesa'); this.bol = null;
+      if (this.rot) this.rot.classList.remove('pista5'); this.rot = null;
+      limpa7(Q);
+    } },
 
   /* do professor (outro elemento; A: o háfnio, 6º período, 4B; B: o nitrogênio, 2º período, 5A) */
   QUESTAO_PROF7(7, { A:72, B:7 }),
@@ -21303,6 +21353,9 @@ function perguntasDoCriterio(versao){
    (QUIZ3) e no Quiz 1 do tópico 3 (QUIZ4). */
 const DICA = {
   feedback:null, url:null, pode:null,
+  /* (v83.6) eventos presos ao tempo da dica: passos(t) a cada quadro,
+     passos(-1) quando ela acaba ou é cortada */
+  passos:null,
   cala(){ if (this.feedback){ this.feedback.pause(); this.feedback.dispatchEvent(new Event('ended')); this.feedback = null; } },
   mostra(falando, pode){
     this.pode = pode;
@@ -21342,7 +21395,7 @@ const DICA = {
     d.querySelector('button').setAttribute('aria-label', falando ? 'Dica' : 'Ouvir a dica de novo');
     if (!falando) d.querySelectorAll('.barras i').forEach(i => i.style.removeProperty('--v'));
   },
-  tira(){ this.cala(); this.url = null; this.pode = null; const d = stage.querySelector(':scope > .dica-quiz'); if (d) d.remove(); },
+  tira(){ this.cala(); this.passos = null; this.url = null; this.pode = null; const d = stage.querySelector(':scope > .dica-quiz'); if (d) d.remove(); },
   /* o ritmo da fala: o volume de cada pedacinho de 40 ms do áudio,
      medido uma vez por arquivo (sem ele, as barras dançam ao acaso) */
   envelopes:{},
@@ -21370,6 +21423,8 @@ const DICA = {
     Velocidade.aplicar(a);
     EFEITOS.add(a);
     this.feedback = a;
+    const passos = this.passos;
+    if (passos) passos(0);
     const botao = () => stage.querySelector(':scope > .dica-quiz');
     this.estado(true);
     let env = null, raf = 0;
@@ -21385,11 +21440,13 @@ const DICA = {
           i.style.setProperty('--v', v.toFixed(2));
         });
       }
+      if (passos && this.feedback === a) passos(a.currentTime);
       if (this.feedback === a) raf = requestAnimationFrame(anda);
     };
     raf = requestAnimationFrame(anda);
     const fim = () => {
       EFEITOS.delete(a); cancelAnimationFrame(raf);
+      if (passos) passos(-1);
       if (this.feedback === a) this.feedback = null;
       if (this.feedback === null) this.estado(false);
     };
