@@ -32,7 +32,7 @@ const CASCA = [
   './icones/app-maskable-192.png?v=4',
   './icones/app-maskable-512.png?v=4',
   './Imagens/amauri_jr.jpg',
-  './Audios/audio_tabela_0.mp3',
+  './Audios/audio_tabela_0_v2.mp3',
   './Audios/audio_tabela_1.mp3',
   './Audios/audio_tabela_1.1.mp3',
   './Audios/audio_tabela_1.2_v2.mp3',

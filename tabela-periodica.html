@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Audioaula interativa da Tabela Periódica Moderna</title>
+<title>Tabela Periódica Moderna: uma aula audiovisual interativa</title>
 <meta name="theme-color" content="#EDEAF2">
 <!-- só clara: o modo escuro automático de alguns celulares escurecia
      o fundo fora do palco, e as laterais ficavam pretas -->
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tabela Periódica">
 <meta name="application-name" content="Tabela Periódica">
-<meta name="description" content="A audioaula interativa da Tabela Periódica do Prof. Amauri Junior: a aula guiada por áudio, com os 118 elementos em cubos que giram.">
+<meta name="description" content="Tabela Periódica Moderna, uma aula audiovisual interativa do Prof. Amauri Junior: a aula guiada por áudio, com os 118 elementos em cubos que giram.">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- os ícones levam ?v=4: o endereço novo é o que faz o aparelho trocar o
      ícone que guardou do app instalado -->
@@ -298,6 +298,7 @@ html.palco-alto .slide:not(.capa) .cena{scale:var(--cresce-alto,1)}
   letter-spacing:-.028em;color:var(--tinta);
 }
 .capa h1 em{font-style:normal;color:var(--ouro)}
+.capa h1 .p-sub{display:block}
 /* a última palavra fica no meio da caixa do título, e não encostada à
    esquerda: sozinha numa linha curta, alinhada com as outras ela
    parecia uma sobra da linha de cima */
@@ -409,7 +410,8 @@ html.capa-escura #stage.na-capa.capa-nova::after{background:none}
 #stage.capa-nova .capa h1{font-size:80px;line-height:1.0;letter-spacing:-.032em;color:#F2EEE6;text-align:left}
 #stage.capa-nova .capa h1 .p-audio,
 #stage.capa-nova .capa h1 .p-inter{font-size:26px;font-weight:600;letter-spacing:-.005em;color:#D08A4A}
-#stage.capa-nova .capa h1 em{display:block;width:430px;margin-top:14px;color:#F2EEE6}
+#stage.capa-nova .capa h1 em{display:block;width:430px;color:#F2EEE6}
+#stage.capa-nova .capa h1 .p-sub{display:block;margin-top:16px;font-size:26px;line-height:1.2}
 #stage.capa-nova .capa h1 .linha,
 #stage.capa-nova .capa h1 .ult{display:block;text-align:left}
 #stage.capa-nova .capa .risco{width:140px;height:3px;background:#C9A15B}
@@ -5998,7 +6000,7 @@ html.celular #versao{font-size:21.6px;left:52px}
    ============================================================ */
 const SLIDES = [
   { kind:'capa',
-    title:'Audioaula interativa da Tabela Periódica Moderna',
+    title:'Tabela Periódica Moderna: uma aula audiovisual interativa',
     autor:'Designed by Prof. Amauri Junior' },
 
   /* 'sumario': o nome do capítulo no sumário, quando não é o título */
@@ -6059,7 +6061,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.6';
+const VERSAO = 'v84.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -6354,10 +6356,12 @@ SLIDES.forEach((sl,i) => {
       '<div class="marca">Química · Ensino Fundamental e Médio</div>' +
       /* o título vai partido em pedaços nomeados: a narração acende
          cada um por sua vez, e para isso precisa de lhes pegar */
-      '<h1><span class="p-audio">Audioaula</span> ' +
-        '<span class="p-inter">interativa</span>' +
-        '<em><span class="linha"><span class="p-tabela">Tabela <br>Periódica</span></span>' +
-        '<span class="ult">Moderna</span></em></h1>' +
+      /* (v84.7) "Tabela Periódica Moderna: uma aula audiovisual interativa":
+         o nome grande em cima e, embaixo, a linha laranja */
+      '<h1><em><span class="linha"><span class="p-tabela">Tabela <br>Periódica</span></span>' +
+        '<span class="ult">Moderna</span></em>' +
+        '<span class="p-sub"><span class="p-audio">uma aula audiovisual</span> ' +
+        '<span class="p-inter">interativa</span></span></h1>' +
       '<div class="risco"></div>' +
       /* "Desenvolvido pelo" só aparece na abertura, digitado por cima do nome */
       '<div class="autor"><span class="desenv">Desenvolvido pelo</span>' +
@@ -7298,7 +7302,7 @@ window.VIDA = VIDA;
    arquivo não mostra botão: um botão que não toca nada é um botão
    avariado. */
 const TRILHAS = {
-  'capa': 'Audios/audio_tabela_0.mp3',     /* a abertura */
+  'capa': 'Audios/audio_tabela_0_v2.mp3',     /* a abertura */
   '1':    'Audios/audio_tabela_1.mp3',     /* a tabela: a onda e a tela escura */
   '1.1':  'Audios/audio_tabela_1.1.mp3',   /* a onda dos 118 e o verde ao acaso */
   '1.2':  'Audios/audio_tabela_1.2_v2.mp3',   /* o elemento escolhido (v72.0: regravada, com o texto corrigido) */
@@ -7437,44 +7441,44 @@ const ROTEIROS = {
     /* (v71.5) no meio do silêncio que fica depois de "beem aqui..." (dos
        13,04 aos 13,90 s, medido no volume de cada quadro do mp3): aos 13,90
        a pausa caía já no "A partir" */
-    { t:13.45, faz: () => pausaDaCapa() },
+    { t:14.65, faz: () => pausaDaCapa() },   /* (v84.7) no silêncio depois do "aqui..." */
 
     /* a demonstração dos controles, passo a passo — sem voz de outro
        capítulo: a narração da capa continua por cima de tudo.
        (v71.3: refeita para a narração nova. O carrossel saiu; o caminho
        é o do aluno: o "Começar" leva ao tópico 1, o sumário tem as
        legendas e a velocidade, e o botão da casa volta à capa) */
-    { t:31.00, faz: () => DEMO.aparece()     },
+    { t:31.64, faz: () => DEMO.aparece()     },
     /* "Bem aqui você começa a aula, do início": a mão no "Começar"
        (botaoDaCapa mostra-o dos 32,8 aos 35,4 s), e entra no tópico 1 */
-    { t:32.90, faz: () => DEMO.vaiAoComecar() },
-    { t:35.40, faz: () => DEMO.entraNo1()    },
-    { t:36.20, faz: () => tiraMao()          },
+    { t:33.54, faz: () => DEMO.vaiAoComecar() },
+    { t:35.96, faz: () => DEMO.entraNo1()    },
+    { t:36.70, faz: () => tiraMao()          },
     /* "bem aqui tem um sumário": abre, rola (DEMO.rola, no tempo) */
-    { t:43.00, faz: () => DEMO.vaiAoSumario() },
-    { t:43.80, faz: () => DEMO.abreSumario() },
+    { t:43.62, faz: () => DEMO.vaiAoSumario() },
+    { t:44.44, faz: () => DEMO.abreSumario() },
     /* "Aqui você põe ou tira as legendas e aqui você ajusta a velocidade"
        (só mímica: nada muda) */
-    { t:49.30, faz: () => DEMO.vaiALegenda() },
-    { t:51.10, faz: () => bateMao()          },
-    { t:52.40, faz: () => DEMO.vaiAVelocidade() },
-    { t:53.30, faz: () => bateMao()          },
+    { t:49.93, faz: () => DEMO.vaiALegenda() },
+    { t:51.66, faz: () => bateMao()          },
+    { t:52.91, faz: () => DEMO.vaiAVelocidade() },
+    { t:53.77, faz: () => bateMao()          },
     /* fecha o sumário */
-    { t:54.70, faz: () => DEMO.vaiAoFecha()  },
-    { t:55.30, faz: () => DEMO.fechaSumario() },
-    { t:55.80, faz: () => tiraMao()          },
+    { t:55.10, faz: () => DEMO.vaiAoFecha()  },
+    { t:55.67, faz: () => DEMO.fechaSumario() },
+    { t:56.15, faz: () => tiraMao()          },
     /* "pausar o áudio ... clicando bem aqui": o play (só mímica) */
-    { t:56.40, faz: () => DEMO.pertoDoPlay() },
-    { t:59.00, faz: () => DEMO.apontaPlay()  },
-    { t:59.84, faz: () => DEMO.apertaPlay()  },
-    { t:60.50, faz: () => DEMO.soltaPlay()   },
+    { t:56.75, faz: () => DEMO.pertoDoPlay() },
+    { t:59.48, faz: () => DEMO.apontaPlay()  },
+    { t:60.32, faz: () => DEMO.apertaPlay()  },
+    { t:60.98, faz: () => DEMO.soltaPlay()   },
     /* "É isso!": a casa, no canto de cima, volta à capa */
-    { t:60.60, faz: () => DEMO.vaiACasa()    },
-    { t:61.20, faz: () => DEMO.voltaACapa()  },
+    { t:61.08, faz: () => DEMO.vaiACasa()    },
+    { t:61.72, faz: () => DEMO.voltaACapa()  },
     /* "Clique em começar": a mão no "Começar" */
-    { t:61.80, faz: () => DEMO.apontaPlay()  },
-    { t:62.40, faz: () => bateMao()          },
-    { t:63.60, faz: () => DEMO.acaba()       }
+    { t:62.36, faz: () => DEMO.apontaPlay()  },
+    { t:62.96, faz: () => bateMao()          },
+    { t:64.16, faz: () => DEMO.acaba()       }
   ],
   /* slide 1 — o que acontece nestas três é quase tudo função do tempo,
      e mora em efeitosDoTempo(); as marcas soltas entram aqui */
@@ -7647,12 +7651,12 @@ const ROTEIROS = {
    66,9 s: cada um cai na palavra que a voz diz) */
 const FRASES_CAPA = [
   /* três perguntas, uma debaixo da outra */
-  { de:15.6, ate:16.4, some:24.0, txt:'O que é a tabela...' },
-  { de:17.1, ate:17.9, some:24.0, txt:'Pra que serve?' },
-  { de:18.64, ate:21.9, some:24.0, txt:'Como podemos usá-la na Química...' },
+  { de:16.8, ate:17.6, some:25.0, txt:'O que é a tabela...' },
+  { de:18.24, ate:19.2, some:25.0, txt:'Pra que serve?' },
+  { de:19.8, ate:22.9, some:25.0, txt:'Como podemos usá-la na Química...' },
   /* e para quem é: começa de novo em cima */
-  { de:25.44, ate:26.0, some:30.6, txt:'9º ano' },
-  { de:28.08, ate:29.1, some:30.6, txt:'1º ano do Ensino Médio' }
+  { de:26.44, ate:26.9, some:31.0, txt:'9º ano' },
+  { de:28.96, ate:30.0, some:31.0, txt:'1º ano do Ensino Médio' }
 ];
 const SAIDA_FRASES = 0.4;
 
@@ -7664,14 +7668,14 @@ const SAIDA_FRASES = 0.4;
    esmaecendo. Aos 61,2 s, de volta da demonstração, a capa está inteira.
    Como as frases, tudo é função do segundo do áudio. */
 const DIG_PECAS = [
-  { sel:'h1 .p-audio, h1 .p-inter', de: 2.5, ate: 3.7 },  /* Audioaula interativa */
-  { sel:'.autor',                   de: 3.85, ate: 6.3 }, /* Desenvolvido pelo / Prof. Amauri Junior */
-  { sel:'h1 em',                    de: 8.5, ate: 10.0 }  /* Tabela Periódica Moderna */
+  { sel:'h1 .p-audio, h1 .p-inter', de: 2.48, ate: 4.4 }, /* (v84.7) "uma aula audiovisual interativa" */
+  { sel:'.autor',                   de: 4.48, ate: 7.12 }, /* Desenvolvido pelo / Prof. Amauri Junior */
+  { sel:'h1 em',                    de: 9.36, ate: 11.6 }  /* Tabela Periódica Moderna */
 ];
-const CAPA_VOLTA = 61.2;    /* a capa inteira outra vez */
+const CAPA_VOLTA = 61.72;    /* a capa inteira outra vez */
 /* a tabelinha no meio ("ééssa tabela beem aqui"): vai dos 10,4 aos 11,6 s,
    os símbolos e as cores acendem até aos 11,9; volta dos 14,6 aos 16 s */
-const MEIO = { vai:10.4, chega:11.6, acende:[10.7, 11.9], volta:14.6, fica:16.0, apaga:[14.6, 15.4] };
+const MEIO = { vai:11.7, chega:12.9, acende:[12.0, 13.2], volta:15.72, fica:17.12, apaga:[15.72, 16.52] };  /* (v84.7) */
 
 /* parte cada letra das peças num <span>, uma vez só */
 function montaDigitacaoDaCapa(){
@@ -7742,8 +7746,8 @@ function efeitosCapa(t){
   if (escrevendo){ if (cursorDig.previousSibling !== escrevendo) escrevendo.after(cursorDig); }
   else cursorDig.remove();
   /* o retrato chega com o nome; o risco, com o título */
-  capa.querySelector('.foto').classList.toggle('ve', t >= 3.85);
-  capa.querySelector('.risco').classList.toggle('ve', t >= 10.0);
+  capa.querySelector('.foto').classList.toggle('ve', t >= 4.48);
+  capa.querySelector('.risco').classList.toggle('ve', t >= 11.6);
 
   /* a tabelinha, do fundo para o meio e de volta */
   const mov = t < MEIO.volta ? entre(t, MEIO.vai, MEIO.chega) : 1 - entre(t, MEIO.volta, MEIO.fica);
@@ -8668,7 +8672,7 @@ NOME.el.querySelector('.nome-pula').addEventListener('click', () => NOME.segue()
    "Iniciar"; dos 61,3 s em diante (ou acabada), "Começar"; no meio, o
    play — menos dos 32,8 aos 35,4 s, em que a voz diz "bem aqui você
    começa a aula" e a mão da demonstração aperta o "Começar" */
-const COMECAR_NA_FALA = [32.8, 35.4], COMECAR_NO_FIM = 61.3;
+const COMECAR_NA_FALA = [33.44, 35.96], COMECAR_NO_FIM = 61.83;   /* (v84.7) */
 function botaoDaCapa(t){
   TUTORIAL.mostra(t);
   if (atual !== 0 || trilhaAtual !== 'capa' || !temTrilha && !som.ended) return;
@@ -30139,7 +30143,7 @@ const DEMO = {
      sobe e a lista sobe com ele. É função do tempo do áudio, como a
      escrita: pausada a narração, a mão pára onde está. */
   rola(t){
-    const ARRASTOS = [[45.0, 46.6], [47.0, 48.8]];
+    const ARRASTOS = [[45.68, 47.31], [47.7, 49.45]];   /* (v84.7) */
     if (!navAberta() || t < ARRASTOS[0][0] || t >= ARRASTOS[1][1]) return;
     const lista = navGaveta.querySelector('.nav-lista');
     const r = lista.getBoundingClientRect(), max = lista.scrollHeight - lista.clientHeight;
@@ -30422,7 +30426,7 @@ const CAR = {
          numeração é a do próprio slide; a capa vai sem número) */
       it.innerHTML = '<div class="car-tit">' + (i === 0 ? '' : '<span class="car-n">' + String(i).padStart(2,'0') + '.</span>') +
         '<b></b></div><div class="car-cartao"></div>';
-      it.querySelector('b').textContent = i === 0 ? 'Audioaula da Tabela Periódica' : sl.title;
+      it.querySelector('b').textContent = i === 0 ? 'Tabela Periódica Moderna' : sl.title;
       this.copia(i, it.querySelector('.car-cartao'));
       it.dataset.i = i;
       this.trilho.appendChild(it);
