@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v85.5';
+const VERSAO = 'v85.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22185,8 +22185,10 @@ const EV7 = {
     const q2 = document.createElement('div');
     q2.className = 'quadro71 quadro72';
     q2.dataset.mont = 'texto-72';
-    q2.style.left = q.style.left;
-    q2.style.top  = q.style.top;
+    /* (v85.6) o lugar da montagem: { el:'texto-72', x:385, y:637, larg:326, alt:50 }
+       (o centro; a mesa tem a medida do palco aqui) */
+    q2.style.left = (385 - 326/2) + 'px';
+    q2.style.top  = (637 - 50/2) + 'px';
     q2.innerHTML = '<div class="linha71"><span></span><span></span><i class="cursor72"></i></div>';
     m.appendChild(q2);
     this.quadro2 = q2;
