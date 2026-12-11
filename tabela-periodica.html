@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v83.0';
+const VERSAO = 'v83.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18331,7 +18331,7 @@ const QUESTOES_7 = [
       const v = Q.versao === 'B' ? 'B' : 'A';
       this.F = FAMILIAS_AB6.find(F => F.rot === (v === 'B' ? '1B' : '7A'));
       this.nome = romano7(this.F.rot);
-      this.falada = fala7(3, v, 'O correto é a família ' + this.nome + ' = ' + this.F.rot + '.');
+      this.falada = fala7(3, v + '_v2', 'O correto é a família ' + this.nome + ' = ' + this.F.rot + '.');   /* (v83.1) dicas regravadas */
       Q.mesa().classList.add('sem-linhas7');
       return 'Toque na família ' + this.nome + '.';
     },
@@ -18640,9 +18640,9 @@ const QUIZ7 = Object.assign(Object.create(QUIZ5), {
      tirada da dica da questão (a Q3 e a Q6 têm um comando só para as duas versões) */
   falaCmd(){
     this.calaCmd();
-    const Q = this.itens[this.passo], m = Q && Q.falada && /quiz6_erro_(\d+)([AB]?)\.mp3/.exec(Q.falada.url);
+    const Q = this.itens[this.passo], m = Q && Q.falada && /quiz6_erro_(\d+)([AB]?)(?:_v\d+)?\.mp3/.exec(Q.falada.url);
     if (!m) return;
-    const k = m[1] + (m[1] === '3' || m[1] === '6' ? '' : m[2]);
+    const k = m[1] + (m[1] === '6' ? '' : m[2]);   /* (v83.1) a Q3 com um comando por versão: "Toque na família 7A / 1B" */
     const a = new Audio('Audios/quiz6_cmd_' + k + '.mp3');
     Velocidade.aplicar(a);
     EFEITOS.add(a);
