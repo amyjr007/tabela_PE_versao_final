@@ -6042,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.9';
+const VERSAO = 'v82.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -17116,7 +17116,7 @@ function sorteiaQuestoes6(v){
   qs[3].certo2 = 'O correto é ' + fam(V.fam[1]) + '.';
   qs[4].certo2 = 'O correto é qualquer um da família ' + (V.q5 - 1) + ', logo antes dos ' + FAMS_6[V.q5].pl + '.';
   qs[5].certo2 = 'O correto é qualquer um da família ' + (V.q6 + 1) + ', logo depois dos ' + FAMS_6[V.q6].pl + '.';
-  qs.forEach((Q, i) => { Q.fala = 'Audios/quiz5_cmd_' + v + (i + 1) + '.mp3'; Q.dicaUrl = 'Audios/quiz5_erro_' + v + (i + 1) + '.mp3'; });
+  qs.forEach((Q, i) => { Q.fala = 'Audios/quiz5_cmd_' + v + (i + 1) + '.mp3'; Q.dicaUrl = 'Audios/quiz5_erro_' + v + (i + 1) + (v + (i + 1) === 'A2' ? '_v2' : '') + '.mp3'; });   /* (v82.0) a A2 regravada */
   return qs;
 }
 const QUIZ6 = {
