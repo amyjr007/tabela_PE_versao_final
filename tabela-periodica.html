@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.8';
+const VERSAO = 'v82.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18289,6 +18289,8 @@ const QUESTOES_7 = [
       /* o âmbar a piscar de leve: nos cards ainda soltos, e nas bandejas enquanto houver algum (como na Q3 do tópico 4) */
       this.fichas.forEach(c => c.classList.toggle('espera5', !c._bloco));
       this.bandejas.forEach(b => b.classList.toggle('espera5', this.fichas.some(c => !c._bloco)));
+      /* (v82.9) o card posto numa bandeja sai da tabela de fundo (volta se voltar à fila) */
+      (this.acesas || []).forEach((a, i) => a.classList.toggle('acesa7', !(this.fichas[i] && this.fichas[i]._bloco)));
     },
     confere(Q){
       const erradas = this.fichas.filter(c => c._bloco !== bloco7(c));
