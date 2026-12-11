@@ -46,3 +46,11 @@ corrigido — a legenda também sai corrigida.
 - Na resposta, diga cada correção feita, no formato "escrito → gravado", para ele
   conferir (por exemplo: "você que relembrar" → "você quer relembrar").
 - Na dúvida se algo é erro ou intenção, grave como está e pergunte na resposta.
+
+## 4. Eventos respondem com vibração no celular e no tablet
+
+Toda interação nova do aluno (tocar num card que funciona como botão, num botão, num interruptor, confirmar, ligar) responde com uma vibração curta em celulares e tablets.
+
+- Use `vibra([ms])`, que já ignora o mouse, a montagem e a aba escondida. Um toque simples leva 6–12 ms; uma confirmação (Ligar, Pronto, Conferir), cerca de 20 ms.
+- O toque genérico já vibra pelo ouvinte global de `pointerdown`, para `button`, `.pc`, `[role="button"]`, `.bt5` e outros. Um elemento novo clicável tem de entrar nesse seletor, ou chamar `vibra` no próprio clique.
+- Acerto, erro e festa já vibram pelos efeitos (`VIBRA`).

@@ -1633,6 +1633,11 @@ body.montagem .estante4.on .estante4-titulo{pointer-events:auto}
 /* a vitrine (Q4): as amostras sem nome, marcadas com o contorno dourado */
 .pc.ficha5.sem-texto5 .face :is(i,b,u,em){opacity:0}
 .pc.ficha5.amostra5{cursor:pointer}
+/* (v80.8) Q10: o card escolhido, marcado — o anel dourado e um pouco acima */
+.pc.ficha5.botao10{transition:translate .2s ease, box-shadow .2s ease}
+.pc.ficha5.botao10.marcado10{translate:0 -8px;box-shadow:0 0 0 4px var(--ouro-luz), 0 0 22px 4px rgba(232,181,74,.55)}
+.circ10{z-index:0;pointer-events:none}
+.bandeja5.bandeja10{border-color:transparent;background:none}
 .pc.ficha5.marcada5 .face{box-shadow:0 0 0 3px var(--ouro-luz), 0 0 18px 4px rgba(226,162,43,.6)}
 .pc.ficha5.reflete5{filter:brightness(1.45);transition:filter .4s ease .5s}
 .feixe5{background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 60%,transparent 100%);
@@ -6029,7 +6034,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.7';
+const VERSAO = 'v80.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13096,7 +13101,7 @@ const FALA_Q5 = {
   'Arraste o material que pode ser usado no laminador para fazer folhas.':'7',
   'Bata nas duas amostras e cole a etiqueta no ametal.':'8',
   'Toque nos frascos pra ver suas partículas gasosas e depois clique no botão pra liberar o gás pra lâmpada. Mas atenção: ela só acende com gases inertes.':'9_v2',
-  'Arraste o elemento que produz aquela luz especial dos letreiros antigos e depois clique em Ligar.':'10'
+  'Clique no elemento pra encher de gás o letreiro. Mas ele só brilha ao ligar se for um gás especial, daquele usado em letreiros antigos comuns nos anos 80.':'10_v2'
 };
 const QUIZ5 = {
   cmd:null,
@@ -14206,35 +14211,45 @@ const QUESTOES_5 = [
       this.gas = null;
       this.falhando = false;
       this.tubo = Q.peca('tubo5', tubo5SVG('Let it be'), 340, 225, 600, 150);
-      Q.peca('bandeja5', '<span>Gases</span>', 250, 445, 780, 120);
+      /* (v80.8) a bandeja é parte do circuito: os dois fios do letreiro descem
+         até ela, e a moldura dela é do mesmo fio (no lugar do tracejado) */
+      Q.peca('circ10', '<svg viewBox="0 0 1280 720" aria-hidden="true">' +
+        '<path d="M380,374 V447 M900,374 V447" fill="none" stroke="#2A2F42" stroke-width="5"/>' +
+        '<rect x="252.5" y="447.5" width="775" height="115" rx="18" fill="rgba(255,255,255,.04)" stroke="#2A2F42" stroke-width="5"/></svg>', 0, 0, 1280, 720);
+      Q.peca('bandeja5 bandeja10', '<span>Gases</span>', 250, 445, 780, 120);
+      /* os cards são botões: tocado, fica marcado (e enche o letreiro da cor
+         dele); dá para trocar antes de ligar */
       this.fichas = embaralha([10, 1, 7, 8, 9, 17]).map((z, i) => {
         const x = 327 + i * 125, y = 505;
         const c = Q.ficha(z, x, y, 1.15);
         Q.veste(c, 'gas');
+        c.classList.add('amostra5', 'botao10');
+        c.setAttribute('role', 'button');
         c._casa = { x, y };
-        Q.arrastavel(c, (x, y) => this.solta(Q, c, x, y));
+        c.addEventListener('pointerdown', ev => ev.stopPropagation());
+        c.addEventListener('click', ev => { ev.stopPropagation(); if (Q.aberto && !Q.travado) this.escolhe(Q, c); });
         return c;
       });
       this.bt = Q.botao('Ligar', 640, 640, () => this.liga(Q));
-      this.bt.classList.add('apagado5');
-      return 'Arraste o elemento que produz aquela luz especial dos letreiros antigos e depois clique em Ligar.';
+      this.bt.classList.add('some5');
+      return 'Clique no elemento pra encher de gás o letreiro. Mas ele só brilha ao ligar se for um gás especial, daquele usado em letreiros antigos comuns nos anos 80.';
     },
-    volta(Q, c){ if (!c) return; c.classList.remove('some5'); c._preso = false; Q.poe(c, c._casa.x, c._casa.y); },
-    /* largado nas letras, o gás enche o tubo (a cor fraca dele); outro
-       gás que já estava lá volta para a bandeja */
-    solta(Q, c, x, y){
-      if (!Q.dentro(x, y, this.tubo) || this.falhando){ Q.poe(c, c._casa.x, c._casa.y); return; }
-      if (this.gas) this.volta(Q, this.gas);
+    /* (v80.8) o card tocado fica marcado, o gás dele enche o tubo (a cor
+       fraca), e o Ligar aparece; outro toque troca o gás */
+    escolhe(Q, c){
+      if (this.falhando) return;
+      vibra([12]);
+      this.fichas.forEach(o => o.classList.toggle('marcado10', o === c));
       this.gas = c;
-      c.classList.add('some5'); c._preso = true;
       const z = +c.dataset.z;
       this.tubo.style.setProperty('--gas', COR_GAS5[z]);
       this.tubo.style.setProperty('--neon', NEON5[z] || COR_GAS5[z]);
       this.tubo.classList.add('cheio5');
-      this.bt.classList.remove('apagado5');
+      this.bt.classList.remove('some5', 'apagado5');
     },
     liga(Q){
       if (!this.gas || this.falhando) return;
+      vibra([20]);
       if (+this.gas.dataset.z === 10){
         this.fichas.forEach(c => c._preso = true);
         this.bt.classList.add('some5');
@@ -14252,11 +14267,13 @@ const QUESTOES_5 = [
       if (!document.hidden) this.som.play().catch(() => {});
       Q.erra('Esse gás reage com outros átomos e não dá essa luz. Procure um gás nobre.', [],
              () => [this.fichas.find(c => +c.dataset.z === 10)],
-             { url:'Audios/quiz4_erro_10.mp3', certo:'O correto é o Ne, o neônio: um gás nobre.' });
+             { url:'Audios/quiz4_erro_10_v2.mp3', certo:'O correto é o Ne, o neônio: um gás nobre.' });
+      /* apagado, o tubo esvazia, o card desmarca e o Ligar some até outro toque */
       this.falhaT = setTimeout(() => {
         if (this.som) this.som.pause();
         this.tubo.classList.remove('falha10', 'cheio5');
-        this.volta(Q, this.gas);
+        this.fichas.forEach(o => o.classList.remove('marcado10'));
+        this.bt.classList.add('some5');
         this.gas = null;
         this.falhando = false;
       }, 1300);
@@ -28435,7 +28452,7 @@ function vibra(padrao){
 /* o clique curtinho dos toques do aluno: botões e cards */
 addEventListener('pointerdown', ev => {
   if (ev.pointerType === 'mouse') return;
-  const alvo = ev.target.closest && ev.target.closest('button, .pc, .mem-carta, .quiz-op, .eixo, .rd-v, [role="button"]');
+  const alvo = ev.target.closest && ev.target.closest('button, .pc, .mem-carta, .quiz-op, .eixo, .rd-v, [role="button"], .bt5');
   if (alvo) vibra([6]);
 }, true);
 /* (v70.4) A VOZ DO ERRO ("Calma…", "Pera…") NÃO FICA POR CIMA DE UMA RESPOSTA NOVA: começando
