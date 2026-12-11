@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v85.8';
+const VERSAO = 'v85.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23128,11 +23128,33 @@ const QUESTOES_7L = [
     },
     limpa(Q){ if (this.feito){ this.feito = false; Q.sl().querySelectorAll('.textoL7').forEach(e => e.remove()); return; } limpaL7(Q); } }
 ];
+const FALA_Q7L = {
+  'Toque na casa que guarda os lantanídeos.':'1A', 'Toque na casa que guarda os actinídeos.':'1B',
+  'Arraste o intervalo certo para cada casa.':'2',
+  'Toque nos objetos que usam terras raras e depois em Pronto.':'3',
+  'Arraste cada elemento para o bloco dele.':'4',
+  'Pelo número atômico, arraste cada elemento para o seu lugar.':'5',
+  'Um desses não é da série. Arraste o intruso para fora.':'6',
+  'O colega disse três coisas. Julgue cada uma.':'7',
+  'Monte a tabela aberta: encaixe cada série no seu lugar.':'8'
+};
 const QUIZ7L = Object.assign(Object.create(QUIZ5), {
   aberto:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null, marcados:[],
   sl(){ return slides[7]; },
   mesa(){ return slides[7].querySelector('.mesa'); },
   carta(z){ return this.mesa().querySelector('.pc[data-z="' + z + '"]:not(.ficha5)'); },
+  /* (v85.9) o comando narrado (voz 2): Audios/quiz7_cmd_<n>.mp3 pelo texto da questão */
+  falaCmd(txt){
+    this.calaCmd();
+    const k = FALA_Q7L[txt];
+    if (!k) return;
+    const a = new Audio('Audios/quiz7_cmd_' + k + '.mp3');
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
+    this.cmd = a;
+    a.play().catch(() => {});
+  },
   /* o toque num bilhete (a Q1) */
   tocaCasa(d){
     if (!this.aberto || this.travado || !this.q || !this.q.tocaCasa) return;
