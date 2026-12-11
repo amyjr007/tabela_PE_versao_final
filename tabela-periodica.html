@@ -6042,7 +6042,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.5';
+const VERSAO = 'v81.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13779,7 +13779,8 @@ const QUESTOES_5 = [
     limpa(Q){ Q.mesa().classList.remove('sem-tabela5'); Q.mesa().querySelectorAll('.ficha5, .peca5').forEach(e => e.remove()); } },
 
   /* Q5 · Entender · o caso do hidrogênio: arrastar o H para o grupo dele */
-  { monta(Q){
+  { livre:true,   /* (v81.6) o H já pode ser arrastado durante a fala do comando */
+    monta(Q){
       const m = Q.mesa();
       m.classList.add('sem-tabela5');
       this.casa = { x:190, y:400 };
