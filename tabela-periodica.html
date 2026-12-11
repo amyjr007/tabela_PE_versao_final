@@ -6024,7 +6024,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.0';
+const VERSAO = 'v80.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13148,6 +13148,7 @@ const QUIZ5 = {
     this.q = Q;
     this.tropecos = 0;
     this.sl().querySelectorAll('.quiz3.q5:not(.sai)').forEach(e => { e.classList.add('sai'); setTimeout(() => e.remove(), 700); });
+    DICA.tira();
     const txt = Q.monta(this);
     this.falaCmd(txt);
     const cx = document.createElement('div');
@@ -13179,7 +13180,10 @@ const QUIZ5 = {
   },
   /* O ERRO: a questão fica; o que foi tocado balança em vermelho, a dica
      aparece, a tela treme; no segundo erro, a resposta pulsa em âmbar */
-  erra(dica, els, pista){
+  /* (v80.1) 'falada' { url, certo }: a dica narrada dos quizzes anteriores —
+     no 1º erro, o áudio da dica (o botão dela no lugar do play), sem texto;
+     do 2º em diante, "O correto é…" escrito e a resposta acesa */
+  erra(dica, els, pista, falada){
     if (!this.aberto) return;
     this.calaCmd();
     this.erros++; this.tropecos++;
@@ -13189,18 +13193,28 @@ const QUIZ5 = {
       e._erroT = setTimeout(() => e.classList.remove('errada3'), 700);
     });
     const msg = this.caixa() && this.caixa().querySelector('.q3-msg');
-    if (msg){ msg.textContent = dica; msg.className = 'q3-msg dica'; }
+    if (falada){
+      DICA.cala();
+      if (msg){ msg.innerHTML = this.tropecos >= 2 ? falada.certo : ''; msg.className = 'q3-msg audio'; }
+      const g0 = this.g, passo0 = this.passo;
+      DICA.mostra(this.tropecos === 1, () => this.aberto && !this.travado && this.g === g0 && this.passo === passo0);
+      if (this.tropecos === 1) DICA.url = falada.url;
+    } else if (msg){ msg.textContent = dica; msg.className = 'q3-msg dica'; }
     if (this.tropecos >= 2 && pista) pista().forEach(e => e && e.classList.add('pista5'));
     tremeVermelho();
-    const g = this.g;
+    const g = this.g, passo = this.passo;
     const s = tocaEfeito('error');
-    if (this.tropecos === 1) s.then(() => { if (g === this.g && this.aberto) tocaEfeito(vozDoErro()); });
+    if (this.tropecos === 1) s.then(() => {
+      if (g !== this.g || !this.aberto || this.passo !== passo || this.travado) return;
+      if (falada) DICA.toca(falada.url); else tocaEfeito(vozDoErro());
+    });
   },
   /* O ACERTO: a festa, a voz, e a questão seguinte (ou o cartão). 'fala':
      uma fala gravada só para esse acerto, no lugar da voz de sempre */
   async acerta(explica, fala){
     if (!this.aberto) return;
     this.calaCmd();
+    DICA.tira();
     this.travado = true;
     const g = this.g, ultima = this.passo === this.itens.length - 1;
     this.mesa().querySelectorAll('.pista5').forEach(e => e.classList.remove('pista5'));
@@ -13236,6 +13250,7 @@ const QUIZ5 = {
   fecha(reabre){
     this.g++;
     this.calaCmd();
+    DICA.tira();
     clearInterval(this.digT);
     if (this.q && this.q.limpa) this.q.limpa(this);
     this.q = null;
@@ -13511,7 +13526,12 @@ const QUESTOES_5 = [
       }
       const dicas = { ametais:'Eles ficam no canto de cima à direita, mas não na última coluna.',
                       nobres:'Eles ficam isolados, numa coluna só.', metais:'É a maior parte da tabela.' };
-      Q.erra(dicas[this.alvo], els, () => this.bloco(Q, this.alvo));
+      /* (v80.1) a dica narrada (voz 2): "Calma... Vou te dar uma pista: …" */
+      const certos = { metais:'O correto é o bloco dos metais, do meio para a esquerda.',
+                       ametais:'O correto é o bloco dos ametais, no canto de cima, à direita.',
+                       nobres:'O correto é o bloco dos gases nobres, na última coluna.' };
+      Q.erra(dicas[this.alvo], els, () => this.bloco(Q, this.alvo),
+             { url:'Audios/quiz4_erro_1_' + this.alvo + '.mp3', certo:certos[this.alvo] });
     },
     limpa(Q){ Q.mesa().classList.remove('cinza5', 'cor5-metais', 'cor5-ametais', 'cor5-nobres'); } },
 
