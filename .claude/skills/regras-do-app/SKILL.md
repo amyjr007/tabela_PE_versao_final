@@ -33,3 +33,16 @@ Quando o professor pede para regravar uma narração, a gravação nova não bas
 6. **Teste no Chrome headless** os pontos de evento principais (`som.currentTime` em cada um) e confira que cada coisa aparece na hora certa.
 7. Siga a regra 1: suba a versão, faça o commit e o push. Na mensagem, diga o que foi regravado e quais eventos mudaram de tempo.
 8. Na resposta ao professor, liste os eventos com o tempo antigo e o novo, para ele conferir no app.
+
+## 3. Erros de português no texto de gravação: corrigir e avisar
+
+Quando o professor manda um texto para gravar ou regravar, leia antes de gravar
+e corrija os erros de português (ortografia, acentuação, concordância, pontuação
+que muda a leitura, palavra trocada como "que" por "quer"). Grave já com o texto
+corrigido — a legenda também sai corrigida.
+
+- Não mude o estilo: a fala coloquial e as escolhas do professor ficam como estão
+  ("pra", "tá", "Vamo lá" e as tags como `[short pause]`). Só o que é erro.
+- Na resposta, diga cada correção feita, no formato "escrito → gravado", para ele
+  conferir (por exemplo: "você que relembrar" → "você quer relembrar").
+- Na dúvida se algo é erro ou intenção, grave como está e pergunte na resposta.
