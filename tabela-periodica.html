@@ -1248,6 +1248,10 @@ html.celular .titulo4A{font-size:36px;margin-top:9px}
 /* (v78.2) a trefiladeira 20% maior, crescendo a partir da própria fieira (x 139, y 190 da face):
    o arrasto mede a face pelo retângulo dela na tela, e por isso segue certo */
 .fieira4{transform:scale(1.2);transform-origin:31.6% 43.2%}
+/* (v79.1) no PC (fora do celular), mais 20%: 1,2 × 1,2 = 1,44, do mesmo ponto;
+   e o nome "Trefiladeira" um pouco mais abaixo */
+html:not(.celular) .fieira4{transform:scale(1.44)}
+html:not(.celular) .fieira4 .fr-nome{transform:translateY(14px)}
 /* (e a face dela deixa ver a ponta da barra, que crescida passa da borda) */
 .face4C:has(> .fieira4){overflow:visible}
 .cubo4C.virou2 .fieira4{pointer-events:auto}
@@ -6009,7 +6013,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.0';
+const VERSAO = 'v79.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
