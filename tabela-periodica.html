@@ -6045,7 +6045,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v83.4';
+const VERSAO = 'v83.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18335,7 +18335,7 @@ const QUESTOES_7 = [
       const v = Q.versao === 'B' ? 'B' : 'A';
       this.F = FAMILIAS_AB6.find(F => F.rot === (v === 'B' ? '1B' : '7A'));
       this.nome = romano7(this.F.rot);
-      this.falada = fala7(3, v + '_v2', 'O correto é a família ' + this.nome + ' = ' + this.F.rot + '.');   /* (v83.1) dicas regravadas */
+      this.falada = fala7(3, v + (v === 'A' ? '_v3' : '_v2'), 'O correto é a família ' + this.nome + ' = ' + this.F.rot + '.');   /* (v83.1) dicas regravadas */
       Q.mesa().classList.add('sem-linhas7');
       return 'Toque na família ' + this.nome + '.';
     },
@@ -18343,19 +18343,31 @@ const QUESTOES_7 = [
     acende(Q, els, sim){
       els.forEach((e, k) => { e.style.setProperty('--atraso7', sim ? (k * 60) + 'ms' : '0ms'); e.classList.toggle('acende7', sim); });
     },
+    /* (v83.5) a coluna tocada sobe inteira (com mola), como as famílias da
+       aula; sem a cruz das coordenadas. No erro, desce passado o tremor */
+    sobe(Q, els, sim){
+      this.no_ar = this.no_ar || new Set();
+      els.forEach(e => {
+        e.style.setProperty('--e-salto', sim ? 'cubic-bezier(.34,1.56,.64,1)' : 'ease-out');
+        TP.poe(e, sim ? EV6.altoDe(+e.dataset.col) : 0, sim ? 320 : 280);
+        if (sim) this.no_ar.add(e); else this.no_ar.delete(e);
+      });
+    },
     toca(Q, c){
       const col = +c.dataset.col, els = coluna7(Q, [col]);
       this.acende(Q, els, true);
-      QUESTOES_7[0].cruz(Q, c, this.F.cols.includes(col));
+      this.sobe(Q, els, true);
       /* (sem a bolinha da coluna acesa: no acerto, a família já aparece no cabeçalho) */
       Q.mesa().querySelectorAll('.eixo[data-grupo].acesa').forEach(e => e.classList.remove('acesa'));
       if (this.F.cols.includes(col)){
         const todas = coluna7(Q, this.F.cols);
         this.acende(Q, todas, true);
-        /* o cabeçalho, com os dois jeitos de escrever */
+        this.sobe(Q, todas, true);
+        Q.mesa().classList.add('eixos7');
+        /* o cabeçalho, com os dois jeitos de escrever (acima da família no ar) */
         const x = (xDaColuna(this.F.cols[0]) + xDaColuna(this.F.cols[this.F.cols.length - 1])) / 2;
         const topo = Math.min(...todas.map(e => +e.dataset.linha));
-        Q.pecaCentro('cabeca7' + (this.F.a ? ' a7' : ''), this.nome + ' = ' + this.F.rot, Math.max(105, Math.min(1175, x)), yDaLinha(topo) - LADO / 2 - 46);
+        Q.pecaCentro('cabeca7' + (this.F.a ? ' a7' : ''), this.nome + ' = ' + this.F.rot, Math.max(105, Math.min(1175, x)), yDaLinha(topo) - LADO / 2 - 46 - EV6.altoDe(this.F.cols[0]));
         Q.acerta();
         return;
       }
@@ -18363,9 +18375,9 @@ const QUESTOES_7 = [
       Q.erra(ib ? 'Lembra que o 1B e o 2B ficam no fim do bloco B.'
                 : 'É o mesmo número de sempre, só escrito em romano. A letra diz se é lateral ou meio.',
              els, () => coluna7(Q, this.F.cols));
-      setTimeout(() => { if (!els.some(e => this.F.cols.includes(+e.dataset.col))) this.acende(Q, els, false); }, 900);
+      setTimeout(() => { if (!els.some(e => this.F.cols.includes(+e.dataset.col))){ this.acende(Q, els, false); this.sobe(Q, els, false); } }, 900);
     },
-    limpa(Q){ limpa7(Q); } },
+    limpa(Q){ if (this.no_ar) this.sobe(Q, [...this.no_ar], false); limpa7(Q); } },
 
   /* do professor (A: o estrôncio, 5º período, 2A; B: o enxofre, 3º período, 6A) */
   QUESTAO_PROF7(4, { A:38, B:16 }),
