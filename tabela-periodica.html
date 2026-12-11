@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.9';
+const VERSAO = 'v83.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18216,7 +18216,8 @@ const QUESTOES_7 = [
      tipos (QUESTOES_5): cada ficha numa cor só dela, e a tabela ao fundo
      (15% menor), escura e sem símbolos, com a casa de cada uma na mesma
      cor — é a posição na tabela que diz o bloco, e não o símbolo decorado */
-  { monta(Q){
+  { livre:true,   /* (v83.0) arrasta já durante a digitação e a fala */
+    monta(Q){
       const m = Q.mesa();
       m.classList.add('fundo7', 'sem-linhas7');
       /* a tabela de fundo encolhe em volta do meio do alto (640, 170) — na
@@ -18384,7 +18385,8 @@ const QUESTOES_7 = [
     limpa(Q){ limpa7(Q); } },
 
   /* Q5 · Aplicar · dê a posição: os dois carrosséis (período e família) */
-  { monta(Q){
+  { livre:true,   /* (v83.0) arrasta já durante a digitação e a fala */
+    monta(Q){
       /* (v82.8) A: o cloro; B: o ferro */
       const v = Q.versao === 'B' ? 'B' : 'A';
       const [sym, L, rot] = v === 'B' ? ['Fe', 4, '8B'] : ['Cl', 3, '7A'];
@@ -18453,7 +18455,8 @@ const QUESTOES_7 = [
   QUESTAO_PROF7(7, { A:72, B:7 }),
 
   /* Q6 · Analisar · a moldura de três casas: os vizinhos de linha parecidos */
-  { monta(Q){
+  { livre:true,   /* (v83.0) arrasta já durante a digitação e a fala */
+    monta(Q){
       this.falada = fala7(8, '', 'O correto é uma linha do 8B: o Fe, o Co e o Ni (ou os de baixo deles).');
       this.larg = 2 * PASSO + LADO + 12;
       this.mold = Q.pecaCentro('moldura7', '', xDaColuna(9), yDaLinha(7) + PASSO + 6, this.larg, LADO + 12);
@@ -18557,7 +18560,8 @@ const QUESTOES_7 = [
 
   /* Q8 · Criar · monte a numeração do bloco B: as etiquetas nos cabeçalhos
      vazios das colunas 8 a 12 (3B a 7B já postos) */
-  { monta(Q){
+  { livre:true,   /* (v83.0) arrasta já durante a digitação e a fala */
+    monta(Q){
       EV6.rotulos.slice(2, 7).forEach(r => r.classList.add('mostra7'));
       const y = yDaLinha(4) - LADO / 2 - ALTO_ROT6[4];
       this.slots = [8, 9, 10, 11, 12].map(col => {
@@ -18632,6 +18636,20 @@ const QUIZ7 = Object.assign(Object.create(QUIZ5), {
   carta(z){ return this.mesa().querySelector('.pc[data-z="' + z + '"]:not(.ficha5)'); },
   /* (v82.8) o erro com a dica narrada da questão (a falada dela) */
   erra(dica, els, pista, falada){ return QUIZ5.erra.call(this, dica, els, pista, falada || (this.q && this.q.falada)); },
+  /* (v83.0) o comando narrado (voz 2): Audios/quiz6_cmd_<n><A|B>.mp3, a chave
+     tirada da dica da questão (a Q3 e a Q6 têm um comando só para as duas versões) */
+  falaCmd(){
+    this.calaCmd();
+    const Q = this.itens[this.passo], m = Q && Q.falada && /quiz6_erro_(\d+)([AB]?)\.mp3/.exec(Q.falada.url);
+    if (!m) return;
+    const k = m[1] + (m[1] === '3' || m[1] === '6' ? '' : m[2]);
+    const a = new Audio('Audios/quiz6_cmd_' + k + '.mp3');
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
+    this.cmd = a;
+    a.play().catch(() => {});
+  },
   abre(){
     if (atual !== 6) return;
     this.fecha(true);
