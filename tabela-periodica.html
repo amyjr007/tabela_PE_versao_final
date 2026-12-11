@@ -6040,7 +6040,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.9';
+const VERSAO = 'v81.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -16565,7 +16565,9 @@ const EV5 = {
      outros halogênios em sequência (F, Br, I, At, Ts) */
   REALCES_CARTAO:{
     '5C1':[[13.2, 8], [14.2, 16]],
-    '5D1':[[12.5, 17], [16.7, 9], [17.3, 35], [17.9, 53], [18.5, 85], [19.1, 117]]
+    '5D1':[[12.5, 17], [16.7, 9], [17.3, 35], [17.9, 53], [18.5, 85], [19.1, 117]],
+    /* (v81.0) no "ouro e a platina": o Au aos 14,5 s, a Pt aos 15 s (o brilho âmbar) */
+    '5E1':[[14.5, 79], [15.0, 78]]
   },
   dig:null, nomes:{}, origem:null, foto:null,
   livre:false, fam:0, famAntes:0, trilha:null, realces:new Set(), boiaOn:false,
@@ -16846,7 +16848,9 @@ const EV5 = {
             { partes:[['“formadores de sais”', false, 8.3, 9.3]] } ],
     '5B1':[ { partes:[['“terras”', false, 1.9, 2.5]], ate:12.0 },
             { partes:[['“terras alcalinas”', false, 12.0, 13.0]] } ],
-    '5E1':[ { partes:[['“não reagem com outros elementos”', false, 10.0, 11.5]] } ]
+    '5E1':[ { partes:[['“não reagem com outros elementos”', false, 10.0, 11.5]] },
+            /* (v81.0) "Metais nobres", no âmbar do brilho do Au e da Pt; sai no fim */
+            { partes:[['Metais nobres', false, 16.8, 17.5]], ate:17.86, cor:'var(--ouro-luz)' } ]
   },
   /* a onda de cima para baixo na família, um card de cada vez (a do grupo 2
      e da família do alumínio na "5"): [coluna, de, até] */
@@ -16870,7 +16874,7 @@ const EV5 = {
       o.style.setProperty('--c5', FAMILIAS_5[col].cor || 'var(--indigo)');
       /* das famílias da direita, o texto encosta no grupo 13 (perto delas) */
       o.classList.toggle('direita5', col >= 13);
-      o.innerHTML = linhas.map(l => '<div class="lin5">' +
+      o.innerHTML = linhas.map(l => '<div class="lin5"' + (l.cor ? ' style="--c5:' + l.cor + ';color:' + l.cor + '"' : '') + '>' +
         l.partes.map(p => p[1] ? '<i></i>' : '<span></span>').join('') + '</div>').join('');
     }
     let alguma = false;
