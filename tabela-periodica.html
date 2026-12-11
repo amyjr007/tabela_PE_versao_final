@@ -6013,7 +6013,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.3';
+const VERSAO = 'v79.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -12203,9 +12203,9 @@ const EV4 = {
     al.className = 'toque4 alertaAm2';
     al.dataset.mont = 'aviso-toque-o-grafite-no-fio';
     al.textContent = 'Encoste o grafite nas duas pontas do fio';
-    /* (v77.0) logo acima do vão entre as duas pontas desencapadas */
-    al.style.left = (X.cx + ((GR_X1 + GR_X2) / 2 - 220) * X.esc).toFixed(1) + 'px';
-    al.style.top  = (X.cy + (GR_Y - 40 - 220) * X.esc).toFixed(1) + 'px';
+    /* (v79.4) no lugar da montagem do professor (centro em 322, 680) */
+    al.style.left = '322px';
+    al.style.top  = '680px';
     m.appendChild(al);
     this.alertaAm2 = al;
   },
@@ -14801,9 +14801,7 @@ function circuitoGrSVG(){
         '<stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset=".25" stop-color="#FFD966" stop-opacity=".55"/>' +
         '<stop offset="1" stop-color="#FFB830" stop-opacity="0"/></radialGradient>' +
     '</defs>' +
-    /* a mesa de corte, quadriculada */
-    '<rect x="18" y="34" width="404" height="380" rx="18" fill="#22202F" stroke="#3A3650" stroke-width="1.5"/>' +
-    '<rect x="18" y="34" width="404" height="380" rx="18" fill="url(#gr5-grade)"/>' +
+    /* (v79.4) sem a mesa quadriculada: o circuito direto no fundo do slide */
     /* a luz da lâmpada (acesa, por trás de tudo) */
     '<circle class="circ-luz" cx="220" cy="80" r="120" fill="url(#gr5-luz)"/>' +
     /* os fios: o vermelho do + ao soquete; os pretos até às pontas */
