@@ -6024,7 +6024,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.2';
+const VERSAO = 'v80.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13235,7 +13235,8 @@ const QUIZ5 = {
     if (this.q && this.q.limpa) this.q.limpa(this);
     this.passo++;
     if (this.passo >= this.itens.length){ this.resultado(); return; }
-    tocaEfeito(somDaEntrada(this.passo, this.itens.length));
+    /* (v80.3) sem o "próximo" / "é esse aqui" / "só mais esse" entre as
+       questões: o comando narrado já anuncia a seguinte */
     this.apresenta(g);
   },
   resultado(){
