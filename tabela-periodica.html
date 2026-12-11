@@ -6024,7 +6024,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v80.3';
+const VERSAO = 'v80.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13666,7 +13666,12 @@ const QUESTOES_5 = [
         : tipos.some(z => material5(z) === 'solido') ? 'A maioria dos ametais é sólida.'
         : tipos.includes(35) ? 'Tem um ametal que escapa da regra: ele é líquido.'
         : 'Os gases nobres e alguns ametais são gasosos.';
-      Q.erra(dica, erradas, () => erradas.flatMap(c => [c, this.bandejas.find(b => b.dataset.estado === this.certo(+c.dataset.z))]));
+      /* (v80.4) a dica narrada (voz 2); no 2º erro, o lugar certo de cada ficha */
+      const nomes = { solido:'Sólido', liquido:'Líquido', gas:'Gasoso' };
+      const certo = 'O correto: ' + ['solido', 'liquido', 'gas'].map(k => nomes[k] + ' — ' +
+        this.fichas.filter(c => this.certo(+c.dataset.z) === k).map(c => SIMBOLOS[+c.dataset.z - 1]).join(', ')).join('; ') + '.';
+      Q.erra(dica, erradas, () => erradas.flatMap(c => [c, this.bandejas.find(b => b.dataset.estado === this.certo(+c.dataset.z))]),
+             { url:'Audios/quiz4_erro_3.mp3', certo });
       /* as erradas voltam para a fila; as certas ficam */
       setTimeout(() => { erradas.forEach(c => { c._estado = null; Q.veste(c, null); }); this.arruma(Q); }, 650);
     },
