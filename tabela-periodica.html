@@ -2315,6 +2315,12 @@ body.montagem .quadro71{pointer-events:auto}
   transition:transform .45s cubic-bezier(.34,1.56,.64,1),color .3s ease,margin .45s ease}
 .quadro71 b.grande71{transform:scale(1.35);color:#D93A2E;margin:0 .55em}
 .veu-terras{background:rgba(12,10,32,.94)}
+/* (v85.0) o vídeo da Amazônia: sem faixas pretas, cantos redondos e o nome no pé, como o do garimpo */
+.veu-amazonia{background:rgba(12,10,32,.94)}
+.am71{position:relative;width:720px;height:405px;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.am71 video{display:block;width:100%;height:100%;object-fit:cover;background:none}
+.am71-nome{position:absolute;left:0;right:0;bottom:0;padding:60px 0 20px;text-align:center;font:600 28px var(--display);color:#F4F2F8;
+  background:linear-gradient(transparent,rgba(0,0,0,.72))}
 /* o "terras-raras" no azul das linhas (também crescido), e a borda do mesmo
    azul nos lantanídeos, de carta em carta enquanto ele é digitado */
 .quadro71 .def71.azul71, .quadro71 .def71.azul71 b.grande71{color:var(--cor-linha)}
@@ -6063,7 +6069,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.9';
+const VERSAO = 'v85.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22075,7 +22081,7 @@ const EV7 = {
   /* (v84.6: a "7.1" regravada, 79,4 s, com a Amazônia — Pitinga e Apuí; os
      segundos postos pela palavra) */
   q71: { lan:4.96, act:7.28, normal:9.58, terras:27.2, raras:34.32, veu:42.4, tv:43.28, fone:44.0, sai:45.8,
-         onda:[62.0, 65.2], some:68.22, nomeLan:69.8, brLan:[70.96, 73.28], nomeAct:73.64, brAct:[74.56, 76.88], fim:77.2 },
+         onda:[62.0, 65.2], am:[47.92, 61.44], amPlay:49.6, some:68.22, nomeLan:69.8, brLan:[70.96, 73.28], nomeAct:73.64, brAct:[74.56, 76.88], fim:77.2 },
   /* os segundos da "7.2" */
   q72: { lan:1.0, act:2.2, casas:6.5, blocoB:8.0, apagaB:9.0, rep:20.0, ext:22.8, desce:26.5 },
   /* os da "7.3" (as séries voltam dos 3 aos 6 s) e os da "7.4" */
@@ -22164,6 +22170,12 @@ const EV7 = {
     this.escritos = LINHAS_71.map(() => ['', '', '']);
     slides[7].insertAdjacentHTML('beforeend', VEU_71);
     this.veu = slides[7].querySelector('.veu-terras');
+    /* (v85.0) o véu da Amazônia, com o vídeo (sem som), na 7.1 */
+    slides[7].insertAdjacentHTML('beforeend', '<div class="veu veu-amazonia"><div class="am71">' +
+      '<video src="videos/amazonia.mp4" muted playsinline preload="auto" aria-label="Vídeo da Amazônia"></video>' +
+      '<div class="am71-nome">Amazônia</div></div></div>');
+    this.veuAm = slides[7].querySelector('.veu-amazonia');
+    this.vidAm = this.veuAm.querySelector('video');
     [...SERIES8.zs('lan'), ...SERIES8.zs('act')].forEach(z => SERIES8.carta(m, z).classList.add('brilho71'));
     /* a "7.2": a linha cinza do vão, com a barrinha, e os nomes dos blocos
        (no meio do vão, todos peças na montagem); o bloco B ganha a camada do brilho */
@@ -22439,6 +22451,7 @@ const EV7 = {
       brLan: corre(Q.brLan[0], Q.brLan[1], Q.nomeAct), brAct: corre(Q.brAct[0], Q.brAct[1], Q.fim),
       /* (v84.9) "esses elementos" (62 s): as terras-raras crescem uma a uma, do La
          ao Lu e de volta (até 65,2 s) */
+      veuAm: !monta && t71 >= Q.am[0] && t71 < Q.am[1],
       onda: t71 < Q.onda[0] || t71 >= Q.onda[1] ? -1 : (() => {
         const meio = (Q.onda[0] + Q.onda[1]) / 2, k = Math.floor((t71 < meio ? t71 - Q.onda[0] : Q.onda[1] - t71) / (meio - Q.onda[0]) * 15);
         return Math.max(0, Math.min(14, k)); })(),
@@ -22457,9 +22470,11 @@ const EV7 = {
       /* a "7.3": os bilhetes crescem, com o brilho (5,9–9 s), e as duas linhas (10–17,5 s) */
       depois72: TRILHAS_7.indexOf(trilhaAtual) >= 3, c73: t73 >= S.casas && t73 < S.normal,
       quadro3: monta || (t73 >= LINHAS_73[0].de && t73 < S.some) });
+    this.videoAm(t71, monta);
     if (est === this.estado) return;
     this.estado = est;
     const E = JSON.parse(est), F = this.faixas, X = this.eixos;
+    this.veuAm.classList.toggle('on', E.veuAm);
     F.col.classList.toggle('on', E.col); X.g3.classList.toggle('mostra7', E.col); X.g3.classList.toggle('acesa', E.col);
     F.l6.classList.toggle('on', E.l6);   X.p6.classList.toggle('mostra7', E.l6);  X.p6.classList.toggle('acesa', E.l6);
     F.l7.classList.toggle('on', E.l7);   X.p7.classList.toggle('mostra7', E.l7);  X.p7.classList.toggle('acesa', E.l7);
@@ -22501,8 +22516,26 @@ const EV7 = {
     SERIES8.carta(m, 57).classList.toggle('real71', E.el71.lan);
     SERIES8.carta(m, 89).classList.toggle('real71', E.el71.act);
   },
+  /* (v85.0) o vídeo da Amazônia segue o relógio da 7.1: parado no 1º quadro
+     até "Em Presidente Figueiredo" (49,6 s), daí toca na velocidade da
+     narração e fica parado no último quadro */
+  videoAm(t71, monta){
+    const v = this.vidAm;
+    if (!v) return;
+    const dur = v.duration || 0, vt = Math.max(0, Math.min(t71 - this.q71.amPlay, dur > 0 ? dur - 0.02 : 99));
+    const toca = !monta && trilhaAtual === '7.1' && !som.paused && t71 > this.q71.amPlay && dur > 0 && vt < dur - 0.05;
+    if (toca){
+      v.playbackRate = som.playbackRate || 1;
+      if (Math.abs(v.currentTime - vt) > 0.2) v.currentTime = vt;
+      if (v.paused) v.play().catch(() => {});
+    } else {
+      if (!v.paused) v.pause();
+      if (t71 >= 0 && dur > 0 && Math.abs(v.currentTime - vt) > 0.04) v.currentTime = vt;
+    }
+  },
   zera(){
     this.estado = '';
+    if (this.vidAm && !this.vidAm.paused) this.vidAm.pause();
     clearTimeout(this.vai71); this.vai71 = 0; this.t71ant = -1; this.t72ant = -1; this.t74ant = -1;
     clearTimeout(this.pausaT); this.esperaDesce = false;
     if (!this.rot) return;

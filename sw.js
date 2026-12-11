@@ -270,6 +270,7 @@ const CASCA = [
   './Imagens/linus_pauling.jpeg',
   './Imagens/henry_moseley.jpg',
   './videos/mercurio.mp4',
+  './videos/amazonia.mp4',
   './Audios/vfx/flipcard.mp3',
   './Audios/vfx/right.mp3',
   './Audios/vfx/typing sound.mp3',
