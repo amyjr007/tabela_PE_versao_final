@@ -182,7 +182,7 @@ const CASCA = [
   /* o slide 7: os grupos A e B */
   './Audios/audio_tabela_6.mp3',
   './Audios/audio_tabela_6.1.mp3', './Audios/audio_tabela_6.1A.mp3', './Audios/audio_tabela_6.1B.mp3',
-  './Audios/audio_tabela_6.2.mp3', './Audios/audio_tabela_6.2A.mp3', './Audios/audio_tabela_6.2B_v2.mp3',
+  './Audios/audio_tabela_6.2.mp3', './Audios/audio_tabela_6.2A.mp3', './Audios/audio_tabela_6.2B_v3.mp3',
   './Audios/audio_tabela_6.3.mp3', './Audios/audio_tabela_6.3A.mp3', './Audios/audio_tabela_6.3B.mp3',
   './Audios/audio_tabela_6.4A.mp3', './Audios/audio_tabela_6.4B.mp3',
   './Audios/audio_tabela_6.5.mp3', './Audios/audio_tabela_6.5A.mp3', './Audios/audio_tabela_6.5B.mp3',

@@ -1153,15 +1153,15 @@ var LEGENDAS = {
   "audio_tabela_6.2A": [
     [0,0.88,"2A"]
   ],
-  "audio_tabela_6.2B_v2": [
-    [0,2.2,"Pronto, fechou os grupos B."],
-    [2.2,4.8,"Só uma notinha rápida: você viu que,"],
-    [4.8,10.3,"depois do 8B, a sequência quebra e volta pra 1B e 2B?"],
-    [10.3,15.5,"Isso acontece porque, nesses elementos, o subnível d já está completo"],
-    [15.5,21.6,"e sobram só 1 ou 2 elétrons na camada mais externa, igual aos grupos 1A e 2A."],
-    [21.6,25.46,"Enfim... A gente vai falar de subníveis mais pra frente."],
-    [25.46,30.28,"Só queria deixar essa explicação aqui pra fazer algum sentido essa quebra de sequência."],
-    [30.28,34.2,"Vamos voltar pros grupos A. Toque na próxima coluna."]
+  "audio_tabela_6.2B_v3": [
+    [0,3.3,"2B. Pronto, fechou os grupos B."],
+    [3.3,5.9,"Só uma notinha rápida: você viu que,"],
+    [5.9,11.5,"depois do 8B, a sequência quebra e volta pra 1B e 2B?"],
+    [11.5,16.5,"Isso acontece porque, nesses elementos, o subnível d já está completo"],
+    [16.5,22.9,"e sobram só 1 ou 2 elétrons na camada mais externa, igual aos grupos 1A e 2A."],
+    [22.9,26.4,"Enfim... A gente vai falar de subníveis mais pra frente."],
+    [26.4,31.1,"Só queria deixar essa explicação aqui pra fazer algum sentido essa quebra de sequência."],
+    [31.1,35.2,"Vamos voltar pros grupos A. Toque na próxima coluna."]
   ],
   "audio_tabela_6.3": [
     [0,3.84,"Agora, calma aí que a gente vai entrar nos grupos B da tabela."],

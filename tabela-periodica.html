@@ -6044,7 +6044,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v82.4';
+const VERSAO = 'v82.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7344,7 +7344,7 @@ const TRILHAS = {
   '6.2':  'Audios/audio_tabela_6.2.mp3',   /* o play, depois da "6.1": a classificação A e B */
   '6.3':  'Audios/audio_tabela_6.3.mp3',   /* depois da 2A: os grupos B */
   '6.8B': 'Audios/audio_tabela_6.8B.mp3',  /* o toque no 8B: as três colunas, e Mendeleev */
-  '6.2B': 'Audios/audio_tabela_6.2B_v2.mp3',  /* o toque no 2B: a última de transição */
+  '6.2B': 'Audios/audio_tabela_6.2B_v3.mp3',  /* o toque no 2B: a última de transição */
   '6.8A': 'Audios/audio_tabela_6.8A.mp3',  /* o toque no 8A: o fim da classificação */
   '7':    'Audios/audio_tabela_7.mp3',     /* o slide 8: as séries escondidas (EV7) */
   '7.1':  'Audios/audio_tabela_7.1.mp3',   /* as duas séries embaixo: os nomes e as terras-raras (EV7) */
@@ -17467,8 +17467,32 @@ const EV6 = {
     return [...new Set(z)].sort((a, b) => a - b);
   },
   /* a "6.2B": aos 6 s o bloco representativo da direita (13 a 18) cresce por 1 s */
-  /* (v82.4) regravada (34 s, com a nota do 1B e 2B): o bloco cresce em "Vamos voltar pros grupos A" */
-  s62B:{ maiorDir:[30.5, 32.2] },
+  /* (v82.5) a "6.2B" regravada (34,7 s, com a nota do 1B e 2B). Quem sobe, pela
+     palavra: "oito B" o trio do 8B (o 2B desce); "um B" o 1B; "dois B" o 2B;
+     "nesses" todos descem, e o 1B e o 2B brilham de cima para baixo; "um A"
+     o 1A; "dois A" o 2A (o 1A desce), e 1 s depois ele desce. O bloco da
+     direita cresce em "Vamos voltar pros grupos A" */
+  s62B:{ maiorDir:[31.28, 32.9],
+         ar:[[6.48, 7], [9.36, 8], [10.16, 9], [13.08, -1], [21.36, 0], [22.0, 1], [23.0, -1]],
+         onda:[13.08, 16.0], passo:0.35 },
+  /* quem está no ar na "6.2B" no segundo t (null: fora dos eventos) */
+  ar62B(t){
+    const A = this.s62B.ar;
+    if (t < A[0][0] || t > A[A.length - 1][0] + 0.5) return null;
+    let v = null;
+    A.forEach(([de, i]) => { if (t >= de) v = i; });
+    return v;
+  },
+  /* os Z do 1B e do 2B acesos na "6.2B": linha a linha, de cima para baixo */
+  luz62B(t){
+    const S = this.s62B, z = [];
+    if (t < S.onda[0] || t >= S.onda[1]) return z;
+    this.cartas().b.forEach(c => {
+      const col = +c.dataset.col;
+      if ((col === 11 || col === 12) && t >= S.onda[0] + (+c.dataset.linha - 4) * S.passo) z.push(+c.dataset.z);
+    });
+    return z;
+  },
   /* a "6.8A": aos 3 s os gases nobres (a 8A) descem; aos 6,8 s pára — a
      conquista (a tabela toda brilha, as bolinhas das linhas voltam, confetes
      e o funfare) — e continua; 16 s crescem os representativos, 18 s brilham,
@@ -17759,12 +17783,16 @@ const EV6 = {
     const fim6 = t1 >= 0 || (trilhaAtual === '6' && (som.ended || (!!som.duration && t6 >= som.duration - 0.05)));
     /* A FAMÍLIA NO AR: na "6.3", a 3 dos 6 aos 7 s; no toque, a tocada */
     const auto3 = dentro(t3, this.s63.sobe);
-    const noAr = auto3 ? 2 : this.noAr;
+    /* (v82.5) na "6.2B", começada a nota, o 2B tocado desce de vez; e quem
+       sobe e desce é a narração que diz */
+    if (t2B >= this.s62B.ar[0][0] && t2B < 1e4 && this.noAr === 9) this.noAr = -1;
+    const ar2B = this.ar62B(t2B);
+    const noAr = auto3 ? 2 : ar2B !== null ? ar2B : this.noAr;
     /* a onda da "6.8B" (5,9 → 6,7 s): sobe a 8, depois a 9 (a 8 desce), a 10, e desce */
     const S4 = this.s64, kOnda = Math.floor((t4 - S4.onda[0]) / S4.passoOnda);
     const ondaCol = t4 >= S4.onda[0] && t4 < S4.onda[1] && kOnda < 3 ? 8 + kOnda : 0;
     /* os brilhos da "6.8B" (os Z que acendem) e o que cresce */
-    const luz = this.luz64(t4), cresce8 = dentro(t4, S4.cresce);
+    const luz = this.luz64(t4).concat(this.luz62B(t2B)), cresce8 = dentro(t4, S4.cresce);
     /* os rótulos à vista: só os das famílias já tocadas (a subida da 3 na "6.3" não o mostra) */
     const vistos = FAMILIAS_AB6.map((F, i) => i < this.passo || i === this.noAr);
     const est = {
