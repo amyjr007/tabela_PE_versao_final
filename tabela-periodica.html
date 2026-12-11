@@ -6040,7 +6040,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v81.0';
+const VERSAO = 'v81.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13323,7 +13323,8 @@ const QUIZ5 = {
     const b = this.peca('bt5', '', x, y);
     b.textContent = txt;
     b.addEventListener('pointerdown', ev => ev.stopPropagation());
-    b.addEventListener('click', ev => { ev.stopPropagation(); if (this.aberto && !this.travado) faz(); });
+    /* (v81.1) confirmar corta a fala do comando, e a questão segue */
+    b.addEventListener('click', ev => { ev.stopPropagation(); if (this.aberto && !this.travado){ this.calaCmd(); faz(); } });
     return b;
   },
   /* uma peça posta pelo centro (as que se arrastam: barras, frascos, a lupa) */
@@ -13779,6 +13780,7 @@ const QUESTOES_5 = [
       this.escolha = d || null;
       this.bt.classList.toggle('some5', !d);
       if (!d){ Q.poe(this.h, this.casa.x, this.casa.y); return; }
+      tocaEfeito('flip');   /* (v81.1) o encaixe no bloco */
       Q.poe(this.h, parseFloat(d.style.left) + 120, parseFloat(d.style.top) + 222, 1.1);
     },
     confere(Q){
@@ -14239,7 +14241,8 @@ const QUESTOES_5 = [
      vai para as letras enche o tubo, e o Ligar acende — só o neônio dá a
      luz dos letreiros antigos. Com outro, a luz falha aos trancos com o
      estalo do curto, apaga, e o tubo esvazia para tentar de novo */
-  { monta(Q){
+  { livre:true,   /* (v81.1) os cards respondem já durante a fala do comando */
+    monta(Q){
       Q.mesa().classList.add('sem-tabela5');
       this.gas = null;
       this.falhando = false;
