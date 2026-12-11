@@ -1495,6 +1495,11 @@ body.montagem .propAm .frase,body.montagem .propAm1 .frase{pointer-events:auto}
 .propNb2 .frase .cursor{display:inline-block;width:3px;height:.9em;margin-left:5px;vertical-align:-.1em;background:var(--ouro-luz)}
 .propNb2 .frase .cursor.pisca{animation:piscaCursor 1.05s steps(1) infinite}
 body.montagem .propNb2 .frase{pointer-events:auto}
+/* (v79.9) os itens embaixo de uma propriedade numerada ganham o marcador,
+   pendurado à esquerda (o texto fica onde estava): os dos gases nobres, a
+   exceção do grafite e o "Exceto o mercúrio" */
+:is(.propNb2 .frase:nth-child(3), .propNb2 .frase:nth-child(4), .propAm2 .frase:nth-child(2), .liq4 .frase:nth-child(3))::before{
+  content:'•';position:absolute;right:100%;margin-right:.4em;color:var(--ouro-luz)}
 /* as moléculas na lupa tremem devagar; a que sai ganha o halo ao chegar;
    os átomos pulsam (H, O, C), e os dos gases nobres flutuam */
 .treme4{animation:treme4 2.6s ease-in-out infinite alternate}
@@ -6019,7 +6024,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.8';
+const VERSAO = 'v79.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
