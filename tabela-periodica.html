@@ -6069,7 +6069,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v85.1';
+const VERSAO = 'v85.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22081,7 +22081,7 @@ const EV7 = {
   /* (v84.6: a "7.1" regravada, 79,4 s, com a Amazônia — Pitinga e Apuí; os
      segundos postos pela palavra) */
   q71: { lan:4.96, act:7.28, normal:9.58, terras:27.2, raras:34.32, veu:42.4, tv:43.28, fone:44.0, sai:45.8,
-         onda:[62.0, 65.2], am:[47.92, 61.44], amPlay:49.6, some:68.22, nomeLan:69.8, brLan:[70.96, 73.28], nomeAct:73.64, brAct:[74.56, 76.88], fim:77.2 },
+         onda:[62.0, 65.2], am:[47.92, 63.0], amPlay:49.6, amVolta:[58.0, 59.0], some:68.22, nomeLan:69.8, brLan:[70.96, 73.28], nomeAct:73.64, brAct:[74.56, 76.88], fim:77.2 },
   /* os segundos da "7.2" */
   q72: { lan:1.0, act:2.2, casas:6.5, blocoB:8.0, apagaB:9.0, rep:20.0, ext:22.8, desce:26.5 },
   /* os da "7.3" (as séries voltam dos 3 aos 6 s) e os da "7.4" */
@@ -22522,8 +22522,11 @@ const EV7 = {
   videoAm(t71, monta){
     const v = this.vidAm;
     if (!v) return;
-    const dur = v.duration || 0, vt = Math.max(0, Math.min(t71 - this.q71.amPlay, dur > 0 ? dur - 0.02 : 99));
-    const toca = !monta && trilhaAtual === '7.1' && !som.paused && t71 > this.q71.amPlay && dur > 0 && vt < dur - 0.05;
+    const dur = v.duration || 0, Q = this.q71, fim = dur > 0 ? dur - 0.02 : 99, [r0, r1] = Q.amVolta;
+    /* (v85.2) aos 58 s ele volta, de trás para a frente, até o 1º quadro (em 1 s), e fica parado */
+    const vt = t71 >= r1 ? 0 : t71 >= r0 ? fim * (1 - (t71 - r0) / (r1 - r0))
+      : Math.max(0, Math.min(t71 - Q.amPlay, fim));
+    const toca = !monta && trilhaAtual === '7.1' && !som.paused && t71 > Q.amPlay && t71 < r0 && dur > 0 && vt < dur - 0.05;
     if (toca){
       v.playbackRate = som.playbackRate || 1;
       if (Math.abs(v.currentTime - vt) > 0.2) v.currentTime = vt;
