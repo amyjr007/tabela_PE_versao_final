@@ -2154,6 +2154,19 @@ body.montagem .texto6{opacity:1;pointer-events:auto}
 .roda7 .rd-tit{writing-mode:vertical-rl;transform:rotate(180deg)}
 .roda7 :is(.rd-msg,.rd-ok){display:none}
 .roda7 .rd-el{min-width:90px;animation:gira7 2.4s ease-in-out infinite}
+/* (v84.1) a Q6 do quiz dos grupos: a caixa em pé — o elemento em cima, os
+   dois carrosséis lado a lado, e o confirmar dentro, embaixo */
+.roda4.roda7.roda7v{flex-direction:column;gap:5px;padding:6px 16px 8px}
+.roda7v .rd-el{flex-direction:row;align-items:baseline;gap:6px;min-width:0}
+.roda7v .rd-el b{font-size:30px}
+.roda7v .rd-el span{font-size:13px}
+.roda7v .rd-el em{font-size:12px}
+.roda7v .rd-colunas{gap:12px}
+.roda7v .rd-col{flex-direction:column;gap:2px}
+.roda7v .rd-tit{writing-mode:horizontal-tb;transform:none}
+.roda7v .rd-ok{display:block;padding:5px 22px;border:none;border-radius:999px;
+  font:700 15px var(--display);color:#fff;background:#1FB85C;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.roda7v .rd-ok:hover{background:#1CA853}
 @keyframes gira7{0%,100%{transform:perspective(300px) rotateY(-35deg)} 50%{transform:perspective(300px) rotateY(35deg)}}
 .rd-v.pista5{animation:pistaRd7 1s ease-in-out infinite;border-radius:8px}
 @keyframes pistaRd7{50%{background:rgba(226,162,43,.35);color:#9A6410}}
@@ -6045,7 +6058,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v84.0';
+const VERSAO = 'v84.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18463,12 +18476,11 @@ const QUESTOES_7 = [
     },
     caixa(Q){
       const c = this.c, b = document.createElement('div');
-      b.className = 'roda4 roda7';
-      /* deitada (o elemento ao lado dos carrosséis), no vão do alto entre as
-         colunas 3 e 12, à esquerda do 8B: não tapa a tabela nem os rótulos das
-         famílias. O confirmar é o botão verde, embaixo, como nas outras */
-      b.style.left = (xDaColuna(3) - LADO / 2 + 165) + 'px';
-      b.style.top = '208px';
+      /* (v84.1) em pé, no vão do alto entre as colunas 3 e 12, acima dos
+         rótulos do bloco B; o confirmar fica dentro dela */
+      b.className = 'roda4 roda7 roda7v';
+      b.style.left = ((xDaColuna(3) + xDaColuna(12)) / 2) + 'px';
+      b.style.top = '116px';
       const lista = vs => '<div class="rd-pad"></div>' + vs.map(v => '<div class="rd-v">' + v + '</div>').join('') + '<div class="rd-pad"></div>';
       b.innerHTML =
         '<div class="rd-el"><span>' + c.dataset.z + '</span><b>' + c.dataset.sym + '</b><em>' + NOMES[c.dataset.z - 1] + '</em></div>' +
@@ -18481,7 +18493,14 @@ const QUESTOES_7 = [
       Q.mesa().appendChild(b);
       b.addEventListener('pointerdown', ev => ev.stopPropagation());
       b.querySelectorAll('.rd-roda').forEach(r => QUIZ4.giravel.call(QUIZ4, r));
-      this.bt = Q.botao('Confirmar', 1100, 672, () => this.confirma(Q));
+      const ok = this.bt = b.querySelector('.rd-ok');
+      ok.addEventListener('click', ev => {
+        ev.stopPropagation();
+        if (!Q.aberto || Q.travado || ok.disabled) return;
+        vibra([20]);
+        Q.calaCmd();
+        this.confirma(Q);
+      });
       setTimeout(() => b.classList.add('pousada'), 950);
       return b;
     },
@@ -18492,7 +18511,7 @@ const QUESTOES_7 = [
     confirma(Q){
       const okP = this.valor('p') + 1 === this.L, okF = this.valor('f') === this.f, b = this.roda;
       if (okP && okF){
-        this.bt.classList.add('some5');
+        this.bt.disabled = true;
         b.classList.add('certa');
         /* o elemento voa da caixa até a casa dele na tabela */
         const r = b.querySelector('.rd-el').getBoundingClientRect(), m = Q.mesa(), rm = m.getBoundingClientRect(), s = rm.width / m.offsetWidth;
