@@ -1348,6 +1348,8 @@ body.montagem .alerta4E{opacity:1!important;animation:none!important;pointer-eve
 .circ5 .circ-luz{opacity:0;transition:opacity .18s ease}
 .circ5 .circ-fil{transition:stroke .18s ease}
 .choque4.acesa .circ-luz{opacity:1}
+/* (v79.5) a luz da lâmpada passa da borda da face sem ser cortada */
+.cuboAm2 .face4C, .cuboAm2 .choque4, .cuboAm2 .choque4 svg{overflow:visible}
 .choque4.acesa .circ-fil{stroke:#FFF8DC;filter:drop-shadow(0 0 3px #FFE38A)}
 .choque4.chocando .lampejo{animation:lampeja4 .16s steps(2,end) infinite}
 @keyframes lampeja4{0%{opacity:.25} 50%{opacity:1} 100%{opacity:.45}}
@@ -6013,7 +6015,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.4';
+const VERSAO = 'v79.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -12128,7 +12130,7 @@ const EV4 = {
                   curto (e acabada a narração), toca a "4B2.1"
      4B2.1        o cubo fica, e o choque também; no fim, o Saquei (a "4B3")
      O texto e o giro são função do relógio da narração; a barra, do dedo. */
-  AM2:{ cubo:19.3, gira:25.3, giraDura:0.9, cx:330, cy:500, esc:0.72 },
+  AM2:{ cubo:19.3, gira:25.3, giraDura:0.9, cx:330, cy:520, esc:0.72 },   /* (v79.5) cy 500 → 520 */
   /* o estado do choque do grafite (o mesmo formato do E4 dos metais) */
   E5:{ bx:220, by:330, pega:null, raf:0, quadros:0, fagulhas:[] },
   sujaAm2:false, digAm2:null, propAm2:null, cuboAm2:null, alertaAm2:null, curtoGr:false,
