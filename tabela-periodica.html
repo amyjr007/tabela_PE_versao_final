@@ -6024,7 +6024,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v79.9';
+const VERSAO = 'v80.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13078,7 +13078,40 @@ document.addEventListener('pointerdown', ev => TOQUE5.toque(ev), true);
 document.addEventListener('click', ev => {
   if (TOQUE5.engole && Date.now() - TOQUE5.engole < 700){ TOQUE5.engole = 0; ev.stopPropagation(); ev.preventDefault(); }
 }, true);
+/* (v80.0) os comandos do quiz do tópico 4, narrados (voz 2), um por enunciado
+   — as variações da Q1 (o bloco) e da Q2 (o líquido) com a fala delas */
+const FALA_Q5 = {
+  'Toque no bloco dos metais.':'1_metais', 'Toque no bloco dos ametais.':'1_ametais',
+  'Toque no bloco dos gases nobres.':'1_nobres',
+  'Toque no único metal que é líquido.':'2_hg', 'Toque no único ametal que é líquido.':'2_br',
+  'Observe a tabela de fundo e posicione os cards de acordo com o estado físico à temperatura ambiente desses elementos.':'3',
+  'Toque em todas as amostras de metal e depois em Pronto.':'4',
+  'Arraste o hidrogênio para o grupo dele.':'5',
+  'Arraste o material da lista para juntar os fios do circuito e acender a lâmpada.':'6',
+  'Arraste o material que pode ser usado no laminador para fazer folhas.':'7',
+  'Bata nas duas amostras e cole a etiqueta no ametal.':'8',
+  'Libere o gás do frasco e encha o bulbo da lâmpada. Mas atenção: ela só acende com gases inertes.':'9',
+  'Arraste o elemento que produz aquela luz especial dos letreiros antigos e depois clique em Ligar.':'10'
+};
 const QUIZ5 = {
+  cmd:null,
+  /* o comando narrado começa junto com a digitação; cala no erro, no acerto,
+     na questão seguinte e ao fechar */
+  falaCmd(txt){
+    this.calaCmd();
+    const k = FALA_Q5[txt];
+    if (!k) return;
+    const a = new Audio('Audios/quiz4_cmd_' + k + '.mp3');
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
+    this.cmd = a;
+    a.play().catch(() => {});
+  },
+  calaCmd(){
+    if (!this.cmd) return;
+    this.cmd.pause(); EFEITOS.delete(this.cmd); this.cmd = null;
+  },
   aberto:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null,
   sl(){ return slides[4]; },
   mesa(){ return EV4.mesa(); },
@@ -13116,6 +13149,7 @@ const QUIZ5 = {
     this.tropecos = 0;
     this.sl().querySelectorAll('.quiz3.q5:not(.sai)').forEach(e => { e.classList.add('sai'); setTimeout(() => e.remove(), 700); });
     const txt = Q.monta(this);
+    this.falaCmd(txt);
     const cx = document.createElement('div');
     cx.className = 'quiz3 q4 q2 q5';
     cx.dataset.mont = 'pergunta-quiz-5';
@@ -13147,6 +13181,7 @@ const QUIZ5 = {
      aparece, a tela treme; no segundo erro, a resposta pulsa em âmbar */
   erra(dica, els, pista){
     if (!this.aberto) return;
+    this.calaCmd();
     this.erros++; this.tropecos++;
     (els || []).filter(Boolean).forEach(e => {
       e.classList.remove('errada3'); void e.offsetWidth; e.classList.add('errada3');
@@ -13165,6 +13200,7 @@ const QUIZ5 = {
      uma fala gravada só para esse acerto, no lugar da voz de sempre */
   async acerta(explica, fala){
     if (!this.aberto) return;
+    this.calaCmd();
     this.travado = true;
     const g = this.g, ultima = this.passo === this.itens.length - 1;
     this.mesa().querySelectorAll('.pista5').forEach(e => e.classList.remove('pista5'));
@@ -13199,6 +13235,7 @@ const QUIZ5 = {
   /* fecha tudo (sai do slide, Continuar, ou antes de reabrir) */
   fecha(reabre){
     this.g++;
+    this.calaCmd();
     clearInterval(this.digT);
     if (this.q && this.q.limpa) this.q.limpa(this);
     this.q = null;
