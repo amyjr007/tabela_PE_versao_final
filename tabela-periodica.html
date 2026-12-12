@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v86.1';
+const VERSAO = 'v86.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -33062,6 +33062,13 @@ const ONDE = {
                 fim: som.ended || (!!som.duration && t >= som.duration - 0.05) };
     /* a capa (e a demonstração dela, que passa pelo slide 1) recomeça */
     if (trilhaAtual === 'capa' || atual === 0) return { v:1, slide:0 };
+    /* (v86.2) sem narração (num quiz que a desliga, ou entrado pelo sumário):
+       guarda a última narração que tocou neste slide, acabada — ao voltar,
+       o slide reaparece com ela no fim (o botão do quiz à espera). Antes ia
+       a trilha -1, que a volta recusava, e o app abria na capa */
+    if (TRILHAS[trilhaAtual]) this.ultima = { slide:atual, trilha:trilhaAtual };
+    else if (this.ultima && this.ultima.slide === atual){ o.trilha = this.ultima.trilha; o.t = 1e4; o.fim = true; }
+    else { o.trilha = null; o.t = 0; o.fim = false; }
     if (SEQ.eleito) o.z = +SEQ.eleito.dataset.z;
     /* as classes do slide 5 já vistas (decidem a narração final) */
     if (EV4.feitas.size) o.feitas = [...EV4.feitas];
@@ -33099,7 +33106,9 @@ const ONDE = {
 
   /* volta para onde a aula estava; false se não havia nada a que voltar */
   restaura(o){
-    if (!o || o.v !== 1 || !o.slide || !SLIDES[o.slide] || !TRILHAS[o.trilha]) return false;
+    if (!o || o.v !== 1 || !o.slide || !SLIDES[o.slide]) return false;
+    /* (v86.2) sem narração guardada: só o slide, como pelo sumário */
+    if (!TRILHAS[o.trilha]){ go(o.slide); return true; }
     this.restaurando = true;
     let tr = o.trilha, t = o.t || 0, fim = !!o.fim;
     /* a meio do encaixe do slide 3 o estado é do toque do aluno, e não do
