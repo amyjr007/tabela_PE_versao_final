@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.3';
+const VERSAO = 'v89.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7884,12 +7884,61 @@ function montaFrases(){
    letra nova. */
 const TECLAS = {
   a:null, t:0, livre:false,
+  /* (v89.4) TECLAS SOLTAS, não mais o loop: o "typing sound" tem só 1 s, com
+     seis ou sete toques, e o loop repetia sempre a mesma sequência. Agora o
+     arquivo é cortado nesses toques, e cada letra nova toca um deles, sorteado
+     (nunca o mesmo duas vezes seguidas), com a altura, o volume e a hora um
+     pouco diferentes; e há um intervalo mínimo, também sorteado, entre dois
+     toques, para não soar como metralhadora. Sem Web Audio (ou se o arquivo
+     não vier), volta o loop de antes. */
+  TOQUES:[[0.025, 0.095, 1.6], [0.13, 0.08, 1.0], [0.36, 0.1, 1.0], [0.5, 0.08, 1.7],
+          [0.58, 0.12, 1.15], [0.705, 0.095, 0.95], [0.8, 0.1, 1.9]],   /* [início, duração, ganho] em s */
+  ctx:null, buf:null, carregando:false, ultimo:-1, proximo:0,
+  contexto(){
+    if (this.ctx) return this.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    this.ctx = new AC();
+    this.saida = this.ctx.createGain(); this.saida.gain.value = 0.9; this.saida.connect(this.ctx.destination);
+    return this.ctx;
+  },
+  carrega(){
+    if (this.buf || this.carregando || !this.contexto()) return;
+    this.carregando = true;
+    fetch(encodeURI('Audios/vfx/typing sound.mp3')).then(r => r.arrayBuffer())
+      .then(b => new Promise((ok, erro) => this.ctx.decodeAudioData(b, ok, erro)))
+      .then(b => { this.buf = b; }).catch(() => { this.semWebAudio = true; });
+  },
+  toque(){
+    const A = this.ctx, agora = A.currentTime, ms = performance.now();
+    if (ms < this.proximo) return;                          /* cedo demais: esta letra não bate */
+    let k; do { k = Math.floor(Math.random() * this.TOQUES.length); } while (k === this.ultimo);
+    this.ultimo = k;
+    const [ini, dur, g] = this.TOQUES[k], quando = agora + Math.random() * 0.025;
+    const f = A.createBufferSource(), v = A.createGain();
+    f.buffer = this.buf;
+    f.playbackRate.value = 0.9 + Math.random() * 0.22;     /* a altura: ±10% */
+    v.gain.setValueAtTime(g * (0.55 + Math.random() * 0.45), quando);
+    v.gain.setTargetAtTime(0, quando + dur * 0.7, 0.015);   /* o fim do corte, sem estalo */
+    f.connect(v); v.connect(this.saida);
+    f.start(quando, ini, dur + 0.03);
+    this.proximo = ms + 55 + Math.random() * 60;            /* o próximo toque: 55 a 115 ms depois */
+  },
   novo(){
     this.a = new Audio(encodeURI('Audios/vfx/typing sound.mp3'));
     this.a.loop = true;
   },
   bate(){
     if (document.hidden) return;
+    if (!this.semWebAudio){
+      this.carrega();
+      if (this.ctx && this.buf){
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        if (this.ctx.state === 'running') this.toque();
+        return;
+      }
+      if (this.ctx && !this.semWebAudio) return;            /* ainda a carregar: sem som, como antes do 1º toque */
+    }
     if (!this.a) this.novo();
     /* (recusado — o navegador às vezes não deixa o som começar sem um toque
        antes —, o próximo bate tenta com um elemento novo) */
@@ -7898,11 +7947,16 @@ const TECLAS = {
     this.t = setTimeout(() => this.cala(), 220);
   },
   cala(){ clearTimeout(this.t); if (this.a && !this.a.paused) this.a.pause(); },
-  /* no primeiro toque do aluno, o som das teclas fica liberado (tocado mudo
-     e parado): assim a digitação que começa sozinha — no quiz, numa
-     narração — já tem som */
+  /* no primeiro toque do aluno, o som das teclas fica liberado: o contexto do
+     Web Audio é retomado (e o arquivo carregado); no modo antigo, o elemento é
+     tocado mudo e parado. Assim a digitação que começa sozinha já tem som */
   libera(){
     if (this.livre) return;
+    if (this.contexto()){
+      this.carrega();
+      this.ctx.resume().then(() => { this.livre = true; }).catch(() => {});
+      return;
+    }
     if (!this.a) this.novo();
     const a = this.a;
     a.muted = true;
