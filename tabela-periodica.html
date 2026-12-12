@@ -6094,7 +6094,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.9';
+const VERSAO = 'v88.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23346,11 +23346,8 @@ const ROTULOS_82 = [
 /* (v87.7) cada vez que a fala diz um dos quatro pedaços, ele ganha o destaque
    (v87.8: o retângulo; antes, crescia) e o anterior perde; aos 68,72 s (o fim da fala) tudo volta. Tempos medidos
    no áudio da 8.2_v2: [tempo, rótulo, pedaço (0 = o nome, 1 = o "= …")] */
+/* (v88.0) só a partir do "Resumindo" (53,22 s); antes, os rótulos só se digitam */
 const CRESCE_82 = [
-  [36.28, 'trans', 0],   /* "…elementos transurânicos." */
-  [38.48, 'trans', 1],   /* "Que quer dizer depois do urânio." */
-  [49.38, 'cis', 0],     /* "…elementos cisurânicos," */
-  [51.68, 'cis', 1],     /* "…que quer dizer antes do urânio." */
   [56.5,  'cis', 0],     /* "…classificados como cisurânicos" */
   [57.78, 'trans', 0],   /* "…e transurânicos." */
   [59.36, 'cis', 0],     /* "Cisurânicos," */
