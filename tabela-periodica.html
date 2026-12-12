@@ -4220,6 +4220,14 @@ body.montagem .veu-eletro :is([data-mont],.toque-continuar){pointer-events:auto}
 /* as linhas do vão: a primeira no verde dos estáveis, a segunda no âmbar dos radioativos */
 .quadro84 .est84{color:#2FA866}
 /* (v88.7) o número atômico do Tc e do Pm, pequeno, no canto de baixo à esquerda do símbolo */
+.quadro84 .est84{--cr84:#2FA866}
+.quadro84 .rad84{--cr84:#F29A0E}
+/* (v89.1) o retângulo preenchido dos trechos da "8.4" (o mesmo dos rótulos da 8.2), em fade */
+.quadro84 .mar84{position:relative;z-index:0;transition:color .45s ease,text-shadow .45s ease}
+.quadro84 .mar84::after{content:'';position:absolute;z-index:-1;inset:-4px -8px -2px;border-radius:10px;
+  background:var(--cr84);box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .45s ease}
+.quadro84 .mar84.on{color:#fff;text-shadow:none}
+.quadro84 .mar84.on::after{opacity:1}
 .quadro84 .z84{font-size:.5em;vertical-align:-.12em;margin-right:.06em;letter-spacing:0}
 /* (a dos radioativos no âmbar das cartas deles, o mesmo do "Cisurânicos") */
 .quadro84 .rad84{color:#F29A0E;text-shadow:0 0 10px rgba(255,165,20,.85), 0 0 22px rgba(255,165,20,.5);
@@ -6096,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.0';
+const VERSAO = 'v89.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23424,7 +23432,14 @@ const Q84 = {   /* (v88.9) ressincronizada com a 8.4_v5, pela palavra */
             [52.92, 55.8],         /* "Depois dele, só radioativos!" */
             [63.92, 66.32]],       /* "Depois do chumbo, todos são radioativos." */
   radio:[30.64, 35.6],             /* "do 83 em diante, nenhum isótopo é estável. Todos são radioativos" */
-  saquei:Infinity                  /* (v88.3) sem o "Saquei": no fim de "Bem simples, né?" a fala pára 1 s (ROTEIROS) */
+  saquei:Infinity,                 /* (v88.3) sem o "Saquei": no fim de "Bem simples, né?" a fala pára 1 s (ROTEIROS) */
+  /* (v89.1) depois do "Resumindo", o retângulo nos textos da tela ({chave:…} nas LINHAS_84),
+     um de cada vez, e some 2 s depois do último */
+  marca:[[56.76, 'n182'],          /* "até o chumbo" → "Do nº 1 ao 82" */
+         [60.16, 'est'],           /* "estáveis" → "estáveis" */
+         [63.4, 'd83'],            /* "Depois do chumbo" → "Do 83 em diante" */
+         [65.28, 'rad']],          /* "radioativos" → "radioativos" */
+  marcaFim:67.28
 };
 const dentro84 = (t, js) => js.some(([a, b]) => t >= a && t < b);
 const ESTAVEIS_84 = Array.from({ length:82 }, (_, i) => i + 1).filter(z => z !== 43 && z !== 61);
@@ -23433,8 +23448,8 @@ const LINHAS_84 = [
   /* (v88.3) do "hidrogênio" ao fim do "estáveis"; do "não" ao fim do "radioativo"; do "do 83" ao fim do "radioativos" */
   /* (v88.8) o texto do professor: do "hidrogênio" ao fim do "estáveis"; " (exceto Tc e Pm)." no
      "o tecnécio e o promécio"; a dos radioativos do "do 83" ao fim do "radioativos" */
-  { cor:'est84', partes:[{ de:14.4, ate:18.48, txt:'Do nº 1 ao 82, todos têm isótopos estáveis' }, { de:20.28, ate:22.08, txt:' (exceto Tc e Pm).' }] },
-  { cor:'rad84', partes:[{ de:30.52, ate:35.6, txt:'Do 83 em diante, nenhum isótopo é estável: todos são radioativos.' }] }
+  { cor:'est84', partes:[{ de:14.4, ate:18.48, txt:'{n182:Do nº 1 ao 82}, todos têm isótopos {est:estáveis}' }, { de:20.28, ate:22.08, txt:' (exceto Tc e Pm).' }] },
+  { cor:'rad84', partes:[{ de:30.52, ate:35.6, txt:'{d83:Do 83 em diante}, nenhum isótopo é estável: todos são {rad:radioativos}.' }] }
 ];
 /* (v88.9) "o chumbo, Pb" (7,04–8,08); "Ele é o último elemento … estáveis" (10,24–13,44) */
 const ROTULO_PB_84 = [{ de:7.04, ate:8.08, txt:'O chumbo (Pb)' }, { de:10.24, ate:13.44, txt:' é o último elemento estável' }];
@@ -23613,7 +23628,7 @@ const EV8 = {
   centra84(meioX){
     const el = this.quadros84[1], c = el.cloneNode(true);
     c.style.visibility = 'hidden'; c.style.transition = 'none';
-    c.firstChild.querySelectorAll('span').forEach((sp, j) => sp.textContent = LINHAS_84[1].partes[j].txt.replace(/[\[\]]/g, ''));
+    [...c.firstChild.children].forEach((sp, j) => sp.textContent = this.vis84(LINHAS_84[1].partes[j].txt));
     el.parentNode.appendChild(c);
     const esc = parseFloat(getComputedStyle(el).getPropertyValue('--esc84')) || 1, w = c.offsetWidth * esc;
     c.remove();
@@ -23645,6 +23660,11 @@ const EV8 = {
   },
   /* (v88.7) "[43]Tc" → o 43 pequeno, no canto de baixo à esquerda do Tc (como na notação do núcleo) */
   comZ84(s){ return s.replace(/\[(\d*)\]?/g, (m, d) => '<span class="z84">' + d + '</span>'); },
+  /* (v89.1) as marcas dos textos da "8.4": [43] = o número atômico pequeno; {chave:…} = o trecho
+     que pode ganhar o retângulo. vis84 tira-as (o texto visível); marcas84 as torna HTML */
+  vis84(txt){ return txt.replace(/\{[a-z0-9]+:|[\[\]{}]/g, ''); },
+  marcas84(s){ return s.replace(/\[(\d*)\]?/g, (m, d) => '<span class="z84">' + d + '</span>')
+                       .replace(/\{([a-z0-9]+):/g, '<span class="mar84" data-m="$1">').replace(/\}/g, '</span>'); },
   /* A "8.4", função do tempo dela */
   tick84(t){
     if (!naMontagem()) this.posiciona84();
@@ -23661,17 +23681,22 @@ const EV8 = {
     let bate = false;
     const escreve = (chave, el, p) => {
       /* (v88.7) os colchetes não contam como letras: corta-se no texto visível e repõem-se as marcas */
-      const vis = p.txt.replace(/[\[\]]/g, ''), n = tq < p.de ? 0 : Math.round(Math.min(1, (tq - p.de) / (p.ate - p.de)) * vis.length);
+      const vis = this.vis84(p.txt), n = tq < p.de ? 0 : Math.round(Math.min(1, (tq - p.de) / (p.ate - p.de)) * vis.length);
+      /* (v89.1) as marcas ({chave: e }) também não contam: entram inteiras, quando o texto chega a elas */
       let s = '', k = 0;
-      for (const ch of p.txt){ if (ch === '[' || ch === ']'){ if (k < n) s += ch; continue; } if (k >= n) break; s += ch; k++; }
+      const tokens = p.txt.match(/\{[a-z0-9]+:|[\[\]{}]|[\s\S]/g);
+      for (const tk of tokens){ if (tk.length > 1 || '[]{}'.includes(tk)){ if (k < n) s += tk; continue; } if (k >= n) break; s += tk; k++; }
       if (s === (this.escritos84[chave] || '')) return;
       if (s.length > (this.escritos84[chave] || '').length && !monta) bate = true;
       this.escritos84[chave] = s;
-      if (p.txt.includes('[')) el.innerHTML = this.comZ84(s); else el.textContent = s;
+      if (/[\[{]/.test(p.txt)) el.innerHTML = this.marcas84(s); else el.textContent = s;
     };
     LINHAS_84.forEach((L, i) => L.partes.forEach((p, j) => escreve('l' + i + j, this.quadros84[i].firstChild.children[j], p)));
     ROTULO_PB_84.forEach((p, j) => escreve('pb' + j, this.rotulo84.children[j], p));
     if (bate) TECLAS.bate();
+    /* (v89.1) o retângulo: o último trecho dito, até 2 s depois do último */
+    const ult = t84 < Q.marcaFim ? Q.marca.filter(([a]) => t84 >= a).pop() : null;
+    this.quadros84.forEach(q => q.querySelectorAll('.mar84').forEach(e => e.classList.toggle('on', !!ult && e.dataset.m === ult[1])));
     const fila = (de, ate, n) => t84 < de ? 0 : Math.min(n, Math.floor((t84 - de) / ((ate - de) / (n - 1))) + 1);
     const est = JSON.stringify({ tc: t84 >= Q.tc, pm: t84 >= Q.pm, verde: fila(Q.verde[0], Q.verde[1], ESTAVEIS_84.length),
       pb: t84 >= Q.pb, pbGrande: dentro84(t84, Q.pbGrande), bi: t84 >= Q.bi, biGrande: dentro84(t84, Q.biGrande),
