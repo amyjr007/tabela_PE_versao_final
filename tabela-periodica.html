@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.4';
+const VERSAO = 'v89.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7419,7 +7419,7 @@ const TRILHAS = {
   '8.1':  'Audios/audio_tabela_8.1.mp3',   /* o toque na tela escura: os artificiais (EV8) */
   '8.2.0':'Audios/audio_tabela_8.2.0.mp3', /* o toque no fim da "8.1": "vamos para a tabela", sem play (EV8) */
   '8.3':  'Audios/audio_tabela_8.3.mp3',   /* o play no fim da "8.2": a radioatividade (EV8) */
-  '8.4':  'Audios/audio_tabela_8.4_v5.mp3',   /* o toque no fim da "8.3": estáveis e radioativos (EV8) */
+  '8.4':  'Audios/audio_tabela_8.4_v6.mp3',   /* o toque no fim da "8.3": estáveis e radioativos (EV8) */
   '8.2':  'Audios/audio_tabela_8.2_v2.mp3', /* o toque no fim da "8.1": do 1 ao 92, e do 93 em diante (EV8) */
   '9':    'Audios/audio_tabela_9.mp3',     /* o slide 10: a tabela e a eletrosfera (EV9) */
   '9.1':  'Audios/audio_tabela_9.1.mp3',   /* o play no fim da "9": o diagrama de Pauling (EV9) */
@@ -7629,8 +7629,8 @@ const ROTEIROS = {
   '8.1':  [],
   '8.2.0':[],
   '8.3':  [ { t:35.9, faz(){ pausaUmSegundo('8.3'); } } ],   /* (v88.6) o silêncio entre "reatores nucleares." e "Tá…" (35,78–36,46 s): pára 1 s */
-  '8.4':  [ { t:55.2, faz(){ pausaUmSegundo('8.4'); } },   /* (v89.0) o silêncio entre "só radioativos!" e "Resumindo" (54,96–55,8 s): pára 1 s */
-            { t:67.2, faz(){ pausaUmSegundo('8.4'); } } ],   /* (v88.9) o silêncio depois de "Bem simples, né?" (67,04–67,83 s): pára 1 s */
+  '8.4':  [ { t:56.0, faz(){ pausaUmSegundo('8.4'); } },   /* (v89.5) o silêncio entre "só radioativos!" e "Resumindo" (55,68–56,61 s): pára 1 s */
+            { t:68.0, faz(){ pausaUmSegundo('8.4'); } } ],   /* (v89.5) o silêncio depois de "Bem simples, né?" (67,84–68,55 s): pára 1 s */
   '8.2':  [ { t:25.4, faz(){ EV8.pede82(); } },      /* = TOQUE_82 */   /* (v86.7) "…na natureza.": espera o toque */
             /* (v87.6) no silêncio entre "depois do urânio." e "Tá…" (39,5–40,28 s): pára 1 s */
             { t:39.7, faz(){ pausaUmSegundo('8.2'); } } ],
@@ -23470,31 +23470,31 @@ const VEU_83 = (() => {
    a um no "do hidrogênio até o chumbo", o Tc e o Pm crescem quando são ditos,
    e os radioativos entram um a um no "do 83 em diante". Cada janela [de, até]
    está presa às palavras da fala (comentário ao lado) */
-const Q84 = {   /* (v88.9) ressincronizada com a 8.4_v5, pela palavra */
+const Q84 = {   /* (v89.5) ressincronizada com a 8.4_v6, pela palavra */
   abre:1.12,                       /* "Vamos abrir…" */
-  pb:7.04,                         /* "o chumbo, Pb…": o Pb acende (e pisca daí em diante) */
-  pbGrande:[[7.04, 30.64],         /* (v89.2) do "chumbo" até o Bi crescer ("do 83 em diante"): grande também enquanto os estáveis ficam verdes */
-            [43.44, 45.44],        /* (v89.3) "feito de chumbo", por 2 s */
-            [48.0, 52.92],         /* (v89.3) "o chumbo é a muralha. Até ele, os elementos têm isótopos estáveis." */
-            [57.2, 63.4]],         /* "Resumindo: até o chumbo, o 82, todos têm isótopos estáveis, menos …" */
-  verde:[14.4, 15.84],             /* "Do hidrogênio até o chumbo" */
-  tc:20.4, pm:21.44,               /* "o tecnécio e o promécio" (o símbolo) */
-  tcGrande:[[20.4, 22.64], [61.44, 63.4]],
-  pmGrande:[[21.44, 22.64], [62.36, 63.4]],
-  depois:28.29,                    /* "Depois do chumbo, o cenário muda" (a navegação rápida) */
-  bi:30.64,                        /* "do 83 em diante": o Bi acende */
-  biGrande:[[30.64, 36.39],        /* "83 em diante … Todos são radioativos." */
-            [52.92, 55.8],         /* "Depois dele, só radioativos!" */
-            [63.92, 66.32]],       /* "Depois do chumbo, todos são radioativos." */
-  radio:[30.64, 35.6],             /* "do 83 em diante, nenhum isótopo é estável. Todos são radioativos" */
-  saquei:Infinity,                 /* (v88.3) sem o "Saquei": no fim de "Bem simples, né?" a fala pára 1 s (ROTEIROS) */
+  pb:6.96,                         /* "o chumbo, Pb…": o Pb acende, já verde (e pisca daí em diante) */
+  pbGrande:[[6.96, 31.44],         /* do "chumbo" até o Bi crescer ("do 83 em diante") */
+            [44.28, 46.28],        /* "feito de chumbo", por 2 s */
+            [48.8, 53.52],         /* "o chumbo é a muralha. Até ele, os elementos têm isótopos estáveis." */
+            [57.84, 64.12]],       /* "Resumindo: até o chumbo, o 82, todos têm isótopos estáveis, menos …" */
+  verde:[15.36, 16.8],             /* "(Então fica assim:) do hidrogênio até o chumbo" */
+  tc:21.36, pm:22.32,              /* "o tecnécio e o promécio" (o símbolo) */
+  tcGrande:[[21.36, 23.52], [62.16, 64.12]],
+  pmGrande:[[22.32, 23.52], [63.04, 64.12]],
+  depois:28.88,                    /* "Depois do chumbo, o cenário muda" (a navegação rápida) */
+  bi:31.44,                        /* "do 83 em diante": o Bi acende */
+  biGrande:[[31.44, 37.24],        /* "83 em diante … Todos são radioativos." */
+            [53.52, 56.61],        /* "Depois dele, só radioativos!" */
+            [64.64, 67.12]],       /* "Depois do chumbo, todos são radioativos." */
+  radio:[31.44, 36.56],            /* "do 83 em diante, nenhum isótopo é estável. Todos são radioativos" */
+  saquei:Infinity,                 /* (v88.3) sem o "Saquei": as pausas de 1 s estão nos ROTEIROS */
   /* (v89.1) depois do "Resumindo", o retângulo nos textos da tela ({chave:…} nas LINHAS_84),
      um de cada vez, e some 2 s depois do último */
-  marca:[[56.76, 'n182'],          /* "até o chumbo" → "Do nº 1 ao 82" */
-         [60.16, 'est'],           /* "estáveis" → "estáveis" */
-         [63.4, 'd83'],            /* "Depois do chumbo" → "Do 83 em diante" */
-         [65.28, 'rad']],          /* "radioativos" → "radioativos" */
-  marcaFim:67.28
+  marca:[[57.48, 'n182'],          /* "até o chumbo" → "Do nº 1 ao 82" */
+         [60.72, 'est'],           /* "estáveis" → "estáveis" */
+         [64.12, 'd83'],           /* "Depois do chumbo" → "Do 83 em diante" */
+         [65.92, 'rad']],          /* "radioativos" → "radioativos" */
+  marcaFim:67.92
 };
 const dentro84 = (t, js) => js.some(([a, b]) => t >= a && t < b);
 const ESTAVEIS_84 = Array.from({ length:82 }, (_, i) => i + 1).filter(z => z !== 43 && z !== 61);
@@ -23503,11 +23503,11 @@ const LINHAS_84 = [
   /* (v88.3) do "hidrogênio" ao fim do "estáveis"; do "não" ao fim do "radioativo"; do "do 83" ao fim do "radioativos" */
   /* (v88.8) o texto do professor: do "hidrogênio" ao fim do "estáveis"; " (exceto Tc e Pm)." no
      "o tecnécio e o promécio"; a dos radioativos do "do 83" ao fim do "radioativos" */
-  { cor:'est84', partes:[{ de:14.4, ate:18.48, txt:'{n182:Do nº 1 ao 82}, todos têm isótopos {est:estáveis}' }, { de:20.28, ate:22.08, txt:' (exceto Tc e Pm).' }] },
-  { cor:'rad84', partes:[{ de:30.52, ate:35.6, txt:'{d83:Do 83 em diante}: todos são {rad:radioativos}.' }] }
+  { cor:'est84', partes:[{ de:15.36, ate:19.52, txt:'{n182:Do nº 1 ao 82}, todos têm isótopos {est:estáveis}' }, { de:21.28, ate:22.96, txt:' (exceto Tc e Pm).' }] },
+  { cor:'rad84', partes:[{ de:31.32, ate:36.56, txt:'{d83:Do 83 em diante}: todos são {rad:radioativos}.' }] }
 ];
-/* (v88.9) "o chumbo, Pb" (7,04–8,08); "Ele é o último elemento … estáveis" (10,24–13,44) */
-const ROTULO_PB_84 = [{ de:7.04, ate:8.08, txt:'O chumbo (Pb)' }, { de:10.24, ate:13.44, txt:' é o último elemento estável' }];
+/* (v89.5) "o chumbo, Pb" (6,96–8,0); "Ele é o último elemento … estáveis" (10,16–13,2) */
+const ROTULO_PB_84 = [{ de:6.96, ate:8.0, txt:'O chumbo (Pb)' }, { de:10.16, ate:13.2, txt:' é o último elemento estável' }];
 /* o símbolo da radioatividade, pequeno, para o canto das cartas */
 const TREVO_84 = (() => {
   const pa = a => { const r1 = 46, r2 = 150, p = (r, g) => [200 + r * Math.cos(g * Math.PI / 180), 200 - r * Math.sin(g * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
@@ -32270,7 +32270,7 @@ const NAV_TOPICOS = [
   { titulo:'Quem tem núcleos estáveis', sub:'o começo da 8.4, com a tabela a abrir', slide:8,
     entra(v, g){ trilhaAtual = -1; carregaTrilha('8.4'); TEMPO_FORCADO = { id:'8.4', t:Q84.abre };
                  depoisDaMesa(g, () => tocaDesde('8.4', Q84.abre, g)); } },
-  { titulo:'Quem são os radioativos', sub:'aos 28,29 s da 8.4 ("Depois do chumbo")', slide:8,
+  { titulo:'Quem são os radioativos', sub:'aos 28,88 s da 8.4 ("Depois do chumbo")', slide:8,
     entra(v, g){ trilhaAtual = -1; carregaTrilha('8.4'); TEMPO_FORCADO = { id:'8.4', t:Q84.depois };   /* (v88.3) no "Depois do chumbo" */
                  depoisDaMesa(g, () => tocaDesde('8.4', Q84.depois, g)); } },
   /* o resumo interativo direto: como no fim da "8.4", com o botão "Resumo" */
