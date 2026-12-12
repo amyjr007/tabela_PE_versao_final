@@ -6094,7 +6094,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v88.4';
+const VERSAO = 'v88.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23752,7 +23752,7 @@ const EV8 = {
     /* (a "8.2" voltou para antes do pedido, ou já é outra trilha: o pedido sai) */
     if (this.espera82 && (trilhaAtual !== '8.2' || t < TOQUE_82 - 0.3 || !som.paused)) this.tira82();
     /* (nos primeiros 1,5 s da "8.3" a cena da "8.2" fica como acabou) */
-    const monta = naMontagem(), t82 = trilhaAtual === '8.2' ? t : trilhaAtual === '8.3' && t < Q83.junta ? 68.9 : -1;
+    const monta = naMontagem(), t82 = trilhaAtual === '8.2' ? t : trilhaAtual === '8.3' && t < Q83.junta && !this.direto83 ? 68.9 : -1;
     /* as linhas, letra a letra (na montagem, inteiras) */
     const tq = monta ? 20 : t82;
     let bate = false;
@@ -23893,7 +23893,9 @@ const EV8 = {
        "8.2" acontece com ela aberta */
     /* (e fecha aos 1,5 s da "8.3", devagar, até aos 4 s) */
     if (!naMontagem()) this.longa(trilhaAtual === '8.2.0' && t >= this.abre820 || trilhaAtual === '8.2' ||
-                                  trilhaAtual === '8.3' && t < Q83.junta || trilhaAtual === '8.4' && t >= Q84.abre, false, trilhaAtual === '8.3');
+                                  trilhaAtual === '8.3' && t < Q83.junta && !this.direto83 || trilhaAtual === '8.4' && t >= Q84.abre, false, trilhaAtual === '8.3');
+    /* (v88.5) a "8.3" pela navegação rápida começa já com a tabela junta (direto83); a "8.4" desfaz o pedido */
+    if (trilhaAtual === '8.4') this.direto83 = false;
     this.tick82(t);
     this.tick83(t);
     this.tick84(t);
@@ -23912,7 +23914,7 @@ const EV8 = {
     stage.classList.toggle('em-toque', pede);
   },
   /* chegar ao slide: a tela clara, a frase por escrever */
-  zera(){ this.tira82(); this.dispensou = false; this.n = ''; this.estado = ''; this.estado82 = ''; this.estado83 = ''; this.estado84 = ''; this.t84ant = -1; if (this.comSaquei) this.saquei84(false); this.t8ant = -1; clearTimeout(this.pausaT);
+  zera(){ this.tira82(); this.direto83 = false; this.dispensou = false; this.n = ''; this.estado = ''; this.estado82 = ''; this.estado83 = ''; this.estado84 = ''; this.t84ant = -1; if (this.comSaquei) this.saquei84(false); this.t8ant = -1; clearTimeout(this.pausaT);
           /* (v88.4) o slide recomeça (o sumário, por exemplo): o quiz que estivesse aberto fecha */
           if (window.QUIZ8 && QUIZ8.aberto) QUIZ8.fecha();
           this.longa(false, true); if (this.veu) this.tick(-1); },
@@ -32157,7 +32159,8 @@ const NAV_TOPICOS = [
     entra(v, g){ depoisDaMesa(g, () => tocaDesde('8.2', 0, g)); } },
   /* o começo da "8.3": a cena do fim da "8.2" sai, e a tabela junta-se */
   { titulo:'A tabela e a radioatividade', sub:'o começo da 8.3', slide:8,
-    entra(v, g){ depoisDaMesa(g, () => tocaDesde('8.3', 0, g)); } },
+    /* (v88.5) sem a cena do fim da "8.2": a tabela já junta, como fica depois da junção */
+    entra(v, g){ EV8.direto83 = true; depoisDaMesa(g, () => tocaDesde('8.3', 0, g)); } },
   /* a "8.4" aos 1 s (a tabela a abrir) e aos 27 s (do 83 em diante); o
      segundo já forçado, para a mesa aparecer como deve estar ali */
   { titulo:'Quem tem núcleos estáveis', sub:'o começo da 8.4, com a tabela a abrir', slide:8,
