@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v86.3';
+const VERSAO = 'v86.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -13366,9 +13366,11 @@ const QUIZ5 = {
   botao(txt, x, y, faz){
     const b = this.peca('bt5', '', x, y);
     b.textContent = txt;
-    b.addEventListener('pointerdown', ev => ev.stopPropagation());
+    /* (v86.4) na montagem (G), peça: o botão anda e não confirma */
+    b.dataset.mont = nomeBotaoQuiz(txt, this);
+    b.addEventListener('pointerdown', ev => { if (!document.body.classList.contains('montagem')) ev.stopPropagation(); });
     /* (v81.1) confirmar corta a fala do comando, e a questão segue */
-    b.addEventListener('click', ev => { ev.stopPropagation(); if (this.aberto && !this.travado){ this.calaCmd(); faz(); } });
+    b.addEventListener('click', ev => { ev.stopPropagation(); if (document.body.classList.contains('montagem')) return; if (this.aberto && !this.travado){ this.calaCmd(); faz(); } });
     return b;
   },
   /* uma peça posta pelo centro (as que se arrastam: barras, frascos, a lupa) */
@@ -19667,13 +19669,20 @@ function encolhe8(Q, sim){
   if (Q.fundo8){ Q.fundo8.p = { x:0, y:0, e:1 }; Q.fundo8.aplica(); }
 }
 /* um botão no palco (fora da mesa: não encolhe com ela) */
+/* (v86.4) o nome do botão de confirmar na montagem: o texto e a questão (botao-pronto-q2) */
+function nomeBotaoQuiz(txt, Q){
+  const t = txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return 'botao-' + t + (Q && typeof Q.passo === 'number' ? '-q' + (Q.passo + 1) : '');
+}
 function botao8(Q, txt, x, y, faz){
   const b = document.createElement('div');
   b.className = 'q8p peca5 bt5';
   b.textContent = txt;
   Object.assign(b.style, { left:x + 'px', top:y + 'px' });
-  b.addEventListener('pointerdown', ev => ev.stopPropagation());
-  b.addEventListener('click', ev => { ev.stopPropagation(); if (Q.aberto && !Q.travado) faz(); });
+  /* (v86.4) na montagem (G), peça: o botão anda e não confirma */
+  b.dataset.mont = nomeBotaoQuiz(txt, Q);
+  b.addEventListener('pointerdown', ev => { if (!document.body.classList.contains('montagem')) ev.stopPropagation(); });
+  b.addEventListener('click', ev => { ev.stopPropagation(); if (document.body.classList.contains('montagem')) return; if (Q.aberto && !Q.travado) faz(); });
   Q.sl().appendChild(b);
   return b;
 }
