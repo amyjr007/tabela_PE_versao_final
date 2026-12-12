@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v85.9';
+const VERSAO = 'v86.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23138,7 +23138,34 @@ const FALA_Q7L = {
   'O colega disse três coisas. Julgue cada uma.':'7',
   'Monte a tabela aberta: encaixe cada série no seu lugar.':'8'
 };
+/* (v86.0) as dicas narradas do erro (voz 2): pela dica escrita da questão
+   (na Q7, pela frase do colega); no 2º erro, o "O correto é…" em dourado */
+const ERRO_Q7L = {
+  'O lantânio é o 57. Olhe o número do vizinho da esquerda.':['1A', 'O correto é a casa 57–71, logo depois do bário (56).'],
+  'O actínio é o 89. Olhe o número do vizinho da esquerda.':['1B', 'O correto é a casa 89–103, logo depois do rádio (88).'],
+  'A série começa no elemento que dá nome a ela.':['2', 'O correto é 57–71 na casa de cima e 89–103 na de baixo.'],
+  'O neon é um gás nobre, lembra?':['3neon', 'O correto é marcar só o celular, a tela de TV e o fone de ouvido.'],
+  'As terras raras estão nas tecnologias que você carrega: na tela, no som, no aparelho.':['3', 'O correto é marcar só o celular, a tela de TV e o fone de ouvido.'],
+  'Transição interna são só os elementos que moram nas duas séries de baixo.':['4', 'O correto é: as séries de baixo, transição interna; o bloco do meio, transição externa; as laterais, representativos.'],
+  'Lantanídeos vão do 57 ao 71; actinídeos, do 89 ao 103. Confira o número com calma.':['5', 'O correto é: do 57 ao 71, lantanídeos; do 89 ao 103, actinídeos; os outros, corpo da tabela.'],
+  'Compare os números com o intervalo da série. O primeiro elemento faz parte dela.':['6', 'O correto é tirar o card que está fora do intervalo da série.'],
+  'Olhe os números dos vizinhos de cada encaixe. A série tem de continuar a contagem.':['8', 'O correto é: os lantanídeos depois do bário (56) e os actinídeos depois do rádio (88).'],
+  'O lantânio não é lantanídeo: ele só dá nome à série.':['7a', 'O correto é Discordo: o lantânio (57) faz parte da série.'],
+  'Lantanoides e lantanídeos são a mesma coisa.':['7b', 'O correto é Concordo: são dois nomes da mesma série.'],
+  'As terras raras quase não existem na Terra.':['7c', 'O correto é Discordo: elas estão no celular, nos fones, e o Brasil tem grandes reservas.'],
+  'Lantanídeos e actinídeos são representativos, porque ficam fora do bloco do meio.':['7d', 'O correto é Discordo: as duas séries são a transição interna.'],
+  'As séries ficam separadas porque são elementos sem importância.':['7e', 'O correto é Discordo: elas ficam embaixo porque são parecidas e a tabela ficaria comprida demais.'],
+  'Se as séries entrassem na tabela, ela ficaria comprida demais.':['7f', 'O correto é Concordo: esse é um dos dois motivos.'],
+  'Os elementos de cada série são tão parecidos que cabem numa casa só.':['7g', 'O correto é Concordo: esse é um dos dois motivos.']
+};
 const QUIZ7L = Object.assign(Object.create(QUIZ5), {
+  erra(dica, els, pista, falada){
+    if (!falada){
+      const q = this.q, chave = q && q.frases && q.frases[q.i] ? q.frases[q.i][0] : dica, e = ERRO_Q7L[chave];
+      if (e) falada = { url:'Audios/quiz7_erro_' + e[0] + '.mp3', certo:e[1] };
+    }
+    return QUIZ5.erra.call(this, dica, els, pista, falada);
+  },
   aberto:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null, marcados:[],
   sl(){ return slides[7]; },
   mesa(){ return slides[7].querySelector('.mesa'); },
