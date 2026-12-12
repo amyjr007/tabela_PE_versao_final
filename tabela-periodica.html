@@ -6082,7 +6082,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.4';
+const VERSAO = 'v87.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23635,9 +23635,9 @@ const EV8 = {
     V.classList.toggle('fotos', fotos);
     V.querySelector('.trilho83').style.transform = 'translateX(' + (foto2 ? -640 : 0) + 'px)';
   },
-  /* o baralho: a fila depois do U, duas casas adiante dele, cada carta um
-     pouco à direita da anterior */
-  xBaralho(k){ return alvoLongo(92).x + 2 * PASSO + k * 18; },
+  /* o baralho: a fila depois do U, duas casas adiante dele, cada carta meia carta
+     à direita da anterior (v87.5: 34 px; eram 18) */
+  xBaralho(k){ return alvoLongo(92).x + 2 * PASSO + k * 34; },
   baralho(sim){
     const m = slides[8].querySelector('.mesa');
     m.classList.add('anda89');
