@@ -4219,6 +4219,8 @@ body.montagem .veu-eletro :is([data-mont],.toque-continuar){pointer-events:auto}
 .pc.radio-on .radio84{opacity:1;transform:none}
 /* as linhas do vão: a primeira no verde dos estáveis, a segunda no âmbar dos radioativos */
 .quadro84 .est84{color:#2FA866}
+/* (v88.7) o número atômico do Tc e do Pm, pequeno, no canto de baixo à esquerda do símbolo */
+.quadro84 .z84{font-size:.5em;vertical-align:-.12em;margin-right:.06em;letter-spacing:0}
 /* (a dos radioativos no âmbar das cartas deles, o mesmo do "Cisurânicos") */
 .quadro84 .rad84{color:#F29A0E;text-shadow:0 0 10px rgba(255,165,20,.85), 0 0 22px rgba(255,165,20,.5);
   opacity:0;transition:opacity .4s ease}
@@ -6094,7 +6096,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v88.6';
+const VERSAO = 'v88.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23428,7 +23430,10 @@ const ESTAVEIS_84 = Array.from({ length:82 }, (_, i) => i + 1).filter(z => z !==
 const RADIO_84 = Array.from({ length:36 }, (_, i) => i + 83);
 const LINHAS_84 = [
   /* (v88.3) do "hidrogênio" ao fim do "estáveis"; do "não" ao fim do "radioativo"; do "do 83" ao fim do "radioativos" */
-  { cor:'est84', partes:[{ de:13.44, ate:17.52, txt:'Do nº atômico 1 ao 82, a maioria é estável' }, { de:23.8, ate:25.76, txt:' – não radioativo' }] },
+  /* (v88.7) o texto do professor: "todos são estáveis" (do "hidrogênio" ao fim do "estáveis") e
+     ", exceto o 43Tc e 61Pm." (do "o tecnécio" ao fim do "promécio"), com o número atômico
+     pequeno no canto de baixo, à esquerda do símbolo ([43] = número atômico) */
+  { cor:'est84', partes:[{ de:13.44, ate:17.52, txt:'Do nº atômico 1 ao 82, todos são estáveis' }, { de:19.32, ate:21.04, txt:', exceto o [43]Tc e [61]Pm.' }] },
   { cor:'rad84', partes:[{ de:29.2, ate:33.12, txt:'do 83 até o 118 são todos radioativos' }] }
 ];
 /* (v88.3) "o chumbo, Pb" (6,96–8,0); "Ele é o último elemento estável" (10,16–11,76) */
@@ -23625,6 +23630,8 @@ const EV8 = {
       }, 250);
     });
   },
+  /* (v88.7) "[43]Tc" → o 43 pequeno, no canto de baixo à esquerda do Tc (como na notação do núcleo) */
+  comZ84(s){ return s.replace(/\[(\d*)\]?/g, (m, d) => '<span class="z84">' + d + '</span>'); },
   /* A "8.4", função do tempo dela */
   tick84(t){
     if (!naMontagem()) this.posiciona84();
@@ -23640,11 +23647,14 @@ const EV8 = {
     /* os textos, pedaço a pedaço (na montagem, inteiros) */
     let bate = false;
     const escreve = (chave, el, p) => {
-      const s = tq < p.de ? '' : p.txt.slice(0, Math.round(Math.min(1, (tq - p.de) / (p.ate - p.de)) * p.txt.length));
+      /* (v88.7) os colchetes não contam como letras: corta-se no texto visível e repõem-se as marcas */
+      const vis = p.txt.replace(/[\[\]]/g, ''), n = tq < p.de ? 0 : Math.round(Math.min(1, (tq - p.de) / (p.ate - p.de)) * vis.length);
+      let s = '', k = 0;
+      for (const ch of p.txt){ if (ch === '[' || ch === ']'){ if (k < n) s += ch; continue; } if (k >= n) break; s += ch; k++; }
       if (s === (this.escritos84[chave] || '')) return;
       if (s.length > (this.escritos84[chave] || '').length && !monta) bate = true;
       this.escritos84[chave] = s;
-      el.textContent = s;
+      if (p.txt.includes('[')) el.innerHTML = this.comZ84(s); else el.textContent = s;
     };
     LINHAS_84.forEach((L, i) => L.partes.forEach((p, j) => escreve('l' + i + j, this.quadros84[i].firstChild.children[j], p)));
     ROTULO_PB_84.forEach((p, j) => escreve('pb' + j, this.rotulo84.children[j], p));
