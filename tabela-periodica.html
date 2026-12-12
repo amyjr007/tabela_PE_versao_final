@@ -6094,7 +6094,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v88.1';
+const VERSAO = 'v88.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7409,7 +7409,7 @@ const TRILHAS = {
   '8.1':  'Audios/audio_tabela_8.1.mp3',   /* o toque na tela escura: os artificiais (EV8) */
   '8.2.0':'Audios/audio_tabela_8.2.0.mp3', /* o toque no fim da "8.1": "vamos para a tabela", sem play (EV8) */
   '8.3':  'Audios/audio_tabela_8.3.mp3',   /* o play no fim da "8.2": a radioatividade (EV8) */
-  '8.4':  'Audios/audio_tabela_8.4.mp3',   /* o toque no fim da "8.3": estáveis e radioativos (EV8) */
+  '8.4':  'Audios/audio_tabela_8.4_v2.mp3',   /* o toque no fim da "8.3": estáveis e radioativos (EV8) */
   '8.2':  'Audios/audio_tabela_8.2_v2.mp3', /* o toque no fim da "8.1": do 1 ao 92, e do 93 em diante (EV8) */
   '9':    'Audios/audio_tabela_9.mp3',     /* o slide 10: a tabela e a eletrosfera (EV9) */
   '9.1':  'Audios/audio_tabela_9.1.mp3',   /* o play no fim da "9": o diagrama de Pauling (EV9) */
@@ -23399,14 +23399,20 @@ const VEU_83 = (() => {
    ao tamanho (a piscar ainda) e o símbolo entra do 83 ao 118, um a um, até aos
    37 s; dos 39 aos 41 s "do 83 até o 118 são todos radioativos" */
 /* (aos 27 s a narração pára, e o botão vira "Saquei": tocado, ela segue) */
-const Q84 = { abre:1.0, tc:4.0, pm:5.0, verde:[6.0, 7.0], pb:19.3, pbVolta:32.0, bi:32.0, radio:[32.0, 37.0], saquei:27.0 };
+/* (v88.2) ressincronizada com a 8.4_v2, pela palavra: abre no "Vamo" (0,98 s), Tc no "tecnécio"
+   (4,08), Pm no "promécio" (4,96), os verdes do "elemento" ao "oitenta" (6,12–7,04), o Pb 0,3 s
+   antes do "Resumindo" (19,46), o "Saquei" no fim de "…são estáveis." (28,1), o Bi e os
+   radioativos no "todos" (32,28) até antes do "Mas" (36,9) */
+const Q84 = { abre:0.98, tc:4.08, pm:4.96, verde:[6.12, 7.04], pb:19.46, pbVolta:32.28, bi:32.28, radio:[32.28, 36.9], saquei:28.1 };
 const ESTAVEIS_84 = Array.from({ length:82 }, (_, i) => i + 1).filter(z => z !== 43 && z !== 61);
 const RADIO_84 = Array.from({ length:36 }, (_, i) => i + 83);
 const LINHAS_84 = [
-  { cor:'est84', partes:[{ de:6.5, ate:13.0, txt:'Do nº atômico 1 ao 82, a maioria é estável' }, { de:16.5, ate:17.6, txt:' – não radioativo' }] },
-  { cor:'rad84', partes:[{ de:39.0, ate:41.0, txt:'do 83 até o 118 são todos radioativos' }] }
+  /* (v88.2) do "um" ao fim do "abundantes"; do "não" ao fim do "radioativo"; do "resumo" ao fim do "conceitos" */
+  { cor:'est84', partes:[{ de:6.56, ate:13.2, txt:'Do nº atômico 1 ao 82, a maioria é estável' }, { de:17.04, ate:19.04, txt:' – não radioativo' }] },
+  { cor:'rad84', partes:[{ de:38.96, ate:41.6, txt:'do 83 até o 118 são todos radioativos' }] }
 ];
-const ROTULO_PB_84 = [{ de:20.2, ate:21.0, txt:'O chumbo (Pb)' }, { de:21.5, ate:26.0, txt:' é o último elemento estável' }];
+/* (v88.2) logo depois do "Resumindo" (20,36–21,16); do "ao chumbo" ao "desses" (21,6–26,08) */
+const ROTULO_PB_84 = [{ de:20.36, ate:21.16, txt:'O chumbo (Pb)' }, { de:21.6, ate:26.08, txt:' é o último elemento estável' }];
 /* o símbolo da radioatividade, pequeno, para o canto das cartas */
 const TREVO_84 = (() => {
   const pa = a => { const r1 = 46, r2 = 150, p = (r, g) => [200 + r * Math.cos(g * Math.PI / 180), 200 - r * Math.sin(g * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
@@ -32127,11 +32133,11 @@ const NAV_TOPICOS = [
   /* a "8.4" aos 1 s (a tabela a abrir) e aos 27 s (do 83 em diante); o
      segundo já forçado, para a mesa aparecer como deve estar ali */
   { titulo:'Quem tem núcleos estáveis', sub:'aos 1 s da 8.4, com a tabela a abrir', slide:8,
-    entra(v, g){ trilhaAtual = -1; carregaTrilha('8.4'); TEMPO_FORCADO = { id:'8.4', t:1 };
-                 depoisDaMesa(g, () => tocaDesde('8.4', 1, g)); } },
-  { titulo:'Quem são os radioativos', sub:'aos 27 s da 8.4', slide:8,
-    entra(v, g){ trilhaAtual = -1; carregaTrilha('8.4'); TEMPO_FORCADO = { id:'8.4', t:27 };
-                 depoisDaMesa(g, () => tocaDesde('8.4', 27, g)); } },
+    entra(v, g){ trilhaAtual = -1; carregaTrilha('8.4'); TEMPO_FORCADO = { id:'8.4', t:Q84.abre };
+                 depoisDaMesa(g, () => tocaDesde('8.4', Q84.abre, g)); } },
+  { titulo:'Quem são os radioativos', sub:'aos 28,1 s da 8.4', slide:8,
+    entra(v, g){ trilhaAtual = -1; carregaTrilha('8.4'); TEMPO_FORCADO = { id:'8.4', t:Q84.saquei };   /* (v88.2) no ponto do "Saquei" */
+                 depoisDaMesa(g, () => tocaDesde('8.4', Q84.saquei, g)); } },
   /* o resumo interativo direto: como no fim da "8.4", com o botão "Resumo" */
   { titulo:'Resumo interativo', sub:'o fim da 8.4: a tela escura e as oito frases', slide:8, quiz:'q8-r',
     entra(v, g){

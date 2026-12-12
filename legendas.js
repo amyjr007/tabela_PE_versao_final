@@ -1311,17 +1311,16 @@ var LEGENDAS = {
     [5.64,8.6,"vamos usar a versão aberta da tabela, tá bom?"],
     [8.6,12.1,"É mais fácil de visualizar os naturais e artificiais."]
   ],
-  "audio_tabela_8.4": [
-    [0,2.21,"É fácil! Vamos abrir a tabela de novo."],
-    [3.38,7.88,"Com exceção do tecnécio e do promécio, do elemento 1 ao 82,"],
-    [8.16,13.98,"a maioria dos elementos dessa faixa possui seus isótopos mais comuns e abundantes estáveis."],
-    [14.55,18.96,"Ou seja, os núcleos desses átomos não sofrem decaimento radioativo."],
-    [19.62,24.0,"Resumindo, do hidrogênio ao chumbo, Pb 82,"],
-    [24.0,27.99,"os isótopos mais abundantes desses elementos são estáveis."],
-    [28.48,33.52,"Do bismuto, 83, até o 118, todos são radioativos."],
-    [33.92,35.19,"Pegou? Pronto!"],
-    [35.48,37.6,"Acabou o tópico."],
-    [37.6,41.8,"Mas antes do quiz, vamos fazer um resumo interativo para ajudar a fixar esses conceitos?"]
+  "audio_tabela_8.4_v2": [
+    [0,2.4,"É fácil! Vamo abrir a tabela de novo."],
+    [3.42,8.08,"Com exceção do tecnécio e do promécio, do elemento 1 ao 82,"],
+    [8.16,13.94,"a maioria dos elementos dessa faixa possui seus isótopos mais comuns e abundantes estáveis."],
+    [14.52,19.36,"Ou seja, os núcleos desses átomos não sofrem decaimento radioativo."],
+    [19.76,24.16,"Resumindo: Do hidrogênio ao chumbo, Pb, 82,"],
+    [24.24,28.56,"os isótopos mais abundantes desses elementos são estáveis."],
+    [28.6,33.8,"Do bismuto, 83, até o 118, todos são radioativos."],
+    [34,36.48,"Pegou? Pronto. Cabou o tópico."],
+    [37.25,41.92,"Mas antes do quiz, vamo fazer um resumo interativo pra ajudar a fixar esses conceitos?"]
   ],
   "audio_tabela_8.3": [
     [0,6.9,"Além da sua origem, a posição do elemento na tabela também nos dá pistas claras sobre a sua estabilidade nuclear."],
