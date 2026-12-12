@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v86.0';
+const VERSAO = 'v86.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23212,7 +23212,8 @@ const QUIZ7L = Object.assign(Object.create(QUIZ5), {
     if (!sl.querySelector('.confete'))
       sl.insertAdjacentHTML('beforeend', '<canvas class="confete" width="1280" height="720" aria-hidden="true"></canvas>');
     this.travado = true;
-    tocaEfeito('Audios/quiz1.mp3').then(() => { if (g === this.g) this.apresenta(g); });
+    /* (v86.1) 1 s de respiro antes da Q1: só então a fala e a digitação do comando */
+    tocaEfeito('Audios/quiz1.mp3').then(() => setTimeout(() => { if (g === this.g) this.apresenta(g); }, 1000));
   },
   resultado(){
     this.sl().querySelectorAll('.quiz3.q5').forEach(e => { e.classList.add('sai'); setTimeout(() => e.remove(), 700); });
