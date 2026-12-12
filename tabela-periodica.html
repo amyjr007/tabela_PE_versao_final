@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v86.4';
+const VERSAO = 'v86.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22679,7 +22679,7 @@ function separaL7(op){
         Q.arrastavel(c, (x, y) => this.solta(Q, c, x, y), F ? () => this.pega(Q, c) : undefined);
         return c;
       });
-      this.bt = botao8(Q, 'Conferir', 1205, F ? 560 : 570, () => this.confere(Q));   /* (v86.3) acima do botão da dica */
+      this.bt = botao8(Q, 'Conferir', F ? 1142 : 1200, F ? 615 : 463, () => this.confere(Q));   /* (v86.5) logo à direita da última bandeja, na altura dos cards (o print do professor) */
       this.bt.classList.add('some5');
       /* (na montagem, a fila dos cards anda junta: LUGAR_ARRASTA.cards) */
       if (F) this.cards = grupoCards(this.fichas, { x:0, y:0 }, () => this.arruma(Q));
@@ -22778,7 +22778,7 @@ const QUESTOES_7L = [
       etiquetas8(Q, this, ['57–71', '89–103', '58–71', '90–103'], 676,
         [{ x:pl.x, y:pl.y, w:96, certo:'57–71', cls:'slotL7' }, { x:pa.x, y:pa.y, w:96, certo:'89–103', cls:'slotL7' }], 120);
       this.etqs.forEach(e => e.classList.add('etqL7'));
-      this.bt = botao8(Q, 'Pronto', 1205, 570, () => this.confere(Q));   /* (v86.3) acima do botão da dica */
+      this.bt = botao8(Q, 'Pronto', 970, 676, () => this.confere(Q));   /* (v86.5) logo à direita da fila das etiquetas, na altura delas (o print do professor) */
       this.bt.classList.add('some5');
       /* (encaixada, a etiqueta encolhe para o tamanho do bilhete) */
       this.pronto = () => {
