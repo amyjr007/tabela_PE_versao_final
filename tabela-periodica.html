@@ -4264,7 +4264,7 @@ body.montagem .rotulo84{pointer-events:auto}
 @keyframes pisca82{50%{opacity:.15}}
 /* (v86.8) "último natural" embaixo do U: letras pequenas no vermelho do brilho, que pulsam com ele */
 .ultimo82{position:absolute;z-index:6;translate:-50% 0;white-space:nowrap;pointer-events:none;opacity:0;
-  font:700 22px/1 var(--mono);letter-spacing:.04em;color:#FF3B3B;text-shadow:0 0 8px rgba(255,30,30,.9)}
+  font:700 28.8px/1 var(--mono);letter-spacing:.04em;color:#FF3B3B;text-shadow:0 0 8px rgba(255,30,30,.9)}
 .ultimo82.on{opacity:1}
 /* (v87.1) na montagem (G), peça: anda e muda de tamanho */
 body.montagem .ultimo82{pointer-events:auto;cursor:grab}
@@ -6082,7 +6082,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.1';
+const VERSAO = 'v87.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23731,7 +23731,7 @@ const EV8 = {
     if (this.ultimo82 && this.escritoU && !monta){
       const u = this.cartas(92);
       this.ultimo82.style.left = u.offsetLeft + 'px';
-      this.ultimo82.style.top  = (u.offsetTop + u.offsetHeight / 2 + 11) + 'px';   /* (v87.0) +2 px */
+      this.ultimo82.style.top  = (u.offsetTop + u.offsetHeight / 2 + 5.7) + 'px';   /* (v87.2) a montagem do professor: centro em y 470 do palco, 1,31 vez maior */
     }
     if (this.ultimo82) this.ultimo82.classList.toggle('pisca82', t82 >= Q82.uPisca);
     if (bate) TECLAS.bate();
