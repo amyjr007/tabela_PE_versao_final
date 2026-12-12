@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.2';
+const VERSAO = 'v89.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23420,7 +23420,8 @@ const Q84 = {   /* (v88.9) ressincronizada com a 8.4_v5, pela palavra */
   abre:1.12,                       /* "Vamos abrir…" */
   pb:7.04,                         /* "o chumbo, Pb…": o Pb acende (e pisca daí em diante) */
   pbGrande:[[7.04, 30.64],         /* (v89.2) do "chumbo" até o Bi crescer ("do 83 em diante"): grande também enquanto os estáveis ficam verdes */
-            [43.44, 52.92],        /* "feito de chumbo … a muralha. Até ele, os elementos têm isótopos estáveis." */
+            [43.44, 45.44],        /* (v89.3) "feito de chumbo", por 2 s */
+            [48.0, 52.92],         /* (v89.3) "o chumbo é a muralha. Até ele, os elementos têm isótopos estáveis." */
             [57.2, 63.4]],         /* "Resumindo: até o chumbo, o 82, todos têm isótopos estáveis, menos …" */
   verde:[14.4, 15.84],             /* "Do hidrogênio até o chumbo" */
   tc:20.4, pm:21.44,               /* "o tecnécio e o promécio" (o símbolo) */
@@ -23705,7 +23706,8 @@ const EV8 = {
     if (est === this.estado84) return;
     this.estado84 = est;
     const E = JSON.parse(est);
-    ESTAVEIS_84.forEach((z, k) => { const c = this.cartas(z); c.classList.toggle('cor84', k < E.verde); });
+    /* (v89.3) o Pb já fica verde quando acende (antes da fila dos estáveis chegar a ele) */
+    ESTAVEIS_84.forEach((z, k) => { const c = this.cartas(z); c.classList.toggle('cor84', k < E.verde || z === 82 && E.pb); });
     const pb = this.cartas(82);
     pb.classList.toggle('pb84', E.pb);
     pb.classList.toggle('cresce84', E.pbGrande);
