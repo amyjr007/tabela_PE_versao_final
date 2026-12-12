@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.1';
+const VERSAO = 'v89.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23419,7 +23419,7 @@ const VEU_83 = (() => {
 const Q84 = {   /* (v88.9) ressincronizada com a 8.4_v5, pela palavra */
   abre:1.12,                       /* "Vamos abrir…" */
   pb:7.04,                         /* "o chumbo, Pb…": o Pb acende (e pisca daí em diante) */
-  pbGrande:[[7.04, 14.24],         /* "chumbo … com isótopos estáveis." */
+  pbGrande:[[7.04, 30.64],         /* (v89.2) do "chumbo" até o Bi crescer ("do 83 em diante"): grande também enquanto os estáveis ficam verdes */
             [43.44, 52.92],        /* "feito de chumbo … a muralha. Até ele, os elementos têm isótopos estáveis." */
             [57.2, 63.4]],         /* "Resumindo: até o chumbo, o 82, todos têm isótopos estáveis, menos …" */
   verde:[14.4, 15.84],             /* "Do hidrogênio até o chumbo" */
@@ -23449,7 +23449,7 @@ const LINHAS_84 = [
   /* (v88.8) o texto do professor: do "hidrogênio" ao fim do "estáveis"; " (exceto Tc e Pm)." no
      "o tecnécio e o promécio"; a dos radioativos do "do 83" ao fim do "radioativos" */
   { cor:'est84', partes:[{ de:14.4, ate:18.48, txt:'{n182:Do nº 1 ao 82}, todos têm isótopos {est:estáveis}' }, { de:20.28, ate:22.08, txt:' (exceto Tc e Pm).' }] },
-  { cor:'rad84', partes:[{ de:30.52, ate:35.6, txt:'{d83:Do 83 em diante}, nenhum isótopo é estável: todos são {rad:radioativos}.' }] }
+  { cor:'rad84', partes:[{ de:30.52, ate:35.6, txt:'{d83:Do 83 em diante}: todos são {rad:radioativos}.' }] }
 ];
 /* (v88.9) "o chumbo, Pb" (7,04–8,08); "Ele é o último elemento … estáveis" (10,24–13,44) */
 const ROTULO_PB_84 = [{ de:7.04, ate:8.08, txt:'O chumbo (Pb)' }, { de:10.24, ate:13.44, txt:' é o último elemento estável' }];
