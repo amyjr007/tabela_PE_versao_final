@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v86.5';
+const VERSAO = 'v86.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28997,6 +28997,8 @@ function tocaEfeito(nome, volume){
    sobreporem; e um subtópico do sumário, que já chega a falar, não a
    toca (ABERTURA_SUSPENSA). */
 var ABERTURA = null, ABERTURA_SUSPENSA = false;
+/* (v86.6) o capítulo a que o aluno chegou pelo sumário: a narração segue a abertura */
+var NAV_PLAY = 0;
 /* (v72.3) O PLAY ESPERA A ABERTURA: enquanto ela fala ("Tópico 1: o
    layout geral"), o botão fica escondido; acabada (ou calada), entra em
    fade in (#stage.na-abertura, no CSS) */
@@ -29024,11 +29026,17 @@ function tocaAbertura(i){
   a.addEventListener('error', fim);
   /* acabada a abertura, a narração do capítulo começa sozinha, 1,5 s
      depois — se o aluno ainda estiver ali, à espera do play */
-  if (SEGUE_ABERTURA[i]) a.addEventListener('ended', () => setTimeout(() => {
-    const id = SEGUE_ABERTURA[i];
+  /* (v86.6) chegando pelo sumário a um capítulo, a narração dele também segue a
+     abertura sozinha (em todos os capítulos, e mesmo que a abertura falhe) */
+  const peloSumario = NAV_PLAY === i;
+  NAV_PLAY = 0;
+  const idSegue = SEGUE_ABERTURA[i] || (peloSumario ? TRILHA_DO_SLIDE[i] : null);
+  const segueNarracao = () => setTimeout(() => {
+    const id = idSegue;
     if (atual === i && trilhaAtual === id && som.paused && (som.currentTime || 0) < 0.1 && !naMontagem())
       som.play().catch(avisaSeNaoTocou);
-  }, 1500));
+  }, peloSumario ? 600 : 1500);
+  if (idSegue){ a.addEventListener('ended', segueNarracao); if (peloSumario) a.addEventListener('error', segueNarracao); }
   a.play().catch(fim);
   animaTituloNaAbertura(i, a);
 }
@@ -32174,6 +32182,8 @@ function irPara(i, variante){
      não toca, senão as duas vozes falavam por cima uma da outra */
   const capitulo = NAV_TOPICOS.findIndex(t => t.slide === item.slide) === i;
   if (!capitulo) ABERTURA_SUSPENSA = true;
+  /* (v86.6) pelo sumário, o capítulo já começa a tocar (os subtópicos já tocavam) */
+  else if (!item.quiz && !item.salto) NAV_PLAY = item.slide;
   const segue = () => {
     if (g !== NAV.geracao || atual !== item.slide) return;
     NAV_TOPICOS.slice(0, i).forEach(t => { if (t.slide === item.slide && t.deixa) t.deixa(); });
