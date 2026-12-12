@@ -6094,7 +6094,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v88.5';
+const VERSAO = 'v88.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7618,7 +7618,7 @@ const ROTEIROS = {
   '8':    [],   /* o slide 9: função do tempo, em EV8 */
   '8.1':  [],
   '8.2.0':[],
-  '8.3':  [],
+  '8.3':  [ { t:35.9, faz(){ pausaUmSegundo('8.3'); } } ],   /* (v88.6) o silêncio entre "reatores nucleares." e "Tá…" (35,78–36,46 s): pára 1 s */
   '8.4':  [ { t:62.3, faz(){ pausaUmSegundo('8.4'); } } ],   /* (v88.3) o silêncio depois de "Bem simples, né?" (62,16–62,72 s): pára 1 s */
   '8.2':  [ { t:25.4, faz(){ EV8.pede82(); } },      /* = TOQUE_82 */   /* (v86.7) "…na natureza.": espera o toque */
             /* (v87.6) no silêncio entre "depois do urânio." e "Tá…" (39,5–40,28 s): pára 1 s */
