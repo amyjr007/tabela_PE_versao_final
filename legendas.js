@@ -1331,17 +1331,22 @@ var LEGENDAS = {
     [27.76,35.72,"Ela é usada no tratamento de tumores, em diagnósticos por imagem nos hospitais e até na geração de eletricidade em reatores nucleares."],
     [35.72,40.3,"Tá, mas como descobrir quem é radioativo pela tabela?"]
   ],
-  "audio_tabela_8.2": [
-    [0,8.88,"Com exceção do tecnécio, 43, e do promécio, 61, do hidrogênio até o urânio, todos os elementos são naturais."],
-    [8.88,16.5,"Ora, se o urânio é o último natural, do elemento 93 em diante, todos são artificiais."],
-    [16.5,25.28,"Ou seja, todos esses foram criados artificialmente por cientistas dentro de laboratórios, não são encontrados na natureza."],
-    [26.2,31.74,"Só mais um detalhe: deu pra ver que praticamente todos os artificiais estão depois do urânio?"],
-    [31.74,38.4,"Então, por causa disso, eles são chamados de transurânicos, que quer dizer depois do urânio."],
-    [38.4,48.18,"Entretanto, o tecnécio e o promécio aqui também são artificiais e estão antes do urânio; logo, não podem ser chamados de transurânicos."],
-    [48.18,54.48,"Então, eles são chamados de elementos cisurânicos, que quer dizer antes do urânio."],
-    [54.96,59.16,"Resumindo: cisurânicos, artificiais antes do urânio."],
-    [59.16,63.0,"Transurânicos, artificiais depois do urânio."],
-    [63.0,63.68,"Sacou?"]
+  "audio_tabela_8.2_v2": [
+    [0,4.56,"Com exceção do tecnécio, 43, e do promécio, 61,"],
+    [4.8,9.4,"do hidrogênio até o urânio, todos os elementos são naturais."],
+    [10.06,16.48,"Ora, se o urânio é o último natural, do elemento 93 em diante TODOS são artificiais."],
+    [17.19,22.92,"Ou seja, todos esses foram criados artificialmente por cientistas dentro de laboratórios."],
+    [23.12,25.24,"Não são encontrados na natureza."],
+    [25.68,28.8,"Continuando, você percebeu que, fora esses dois,"],
+    [28.84,32.32,"praticamente todos os artificiais estão depois do urânio?"],
+    [33.17,37.36,"Então. Por causa disso eles são chamados de elementos \"transurânicos\"."],
+    [37.6,39.6,"Que quer dizer \"depois do urânio\"."],
+    [40.38,43.76,"Tá, e como ficam o tecnécio e o promécio aqui,"],
+    [43.8,46.48,"que são artificiais, mas estão antes do urânio?"],
+    [47.2,52.72,"Bom, eles são chamados de elementos \"cisurânicos\", que quer dizer \"antes do urânio\"."],
+    [53.2,59.04,"Resumindo: os artificiais podem ser classificados como cisurânicos e transurânicos."],
+    [59.44,62.84,"Cisurânicos, \"antes do urânio\", são esses dois."],
+    [63.39,68.72,"Transurânicos, \"depois do urânio\", são todos a partir do 93. Sacou?"]
   ],
   "audio_tabela_8.0": [
     [0,2.9,"Tópico 8. Da natureza dos elementos."]
