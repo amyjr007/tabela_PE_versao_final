@@ -6094,7 +6094,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v88.3';
+const VERSAO = 'v88.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22586,6 +22586,7 @@ const EV7 = {
   },
   zera(){
     this.estado = '';
+    if (window.QUIZ7L && QUIZ7L.aberto) QUIZ7L.fecha();   /* (v88.4) o slide recomeça: o quiz fecha */
     if (this.vidAm && !this.vidAm.paused) this.vidAm.pause();
     clearTimeout(this.vai71); this.vai71 = 0; this.t71ant = -1; this.t72ant = -1; this.t74ant = -1;
     clearTimeout(this.pausaT); this.esperaDesce = false;
@@ -23912,6 +23913,8 @@ const EV8 = {
   },
   /* chegar ao slide: a tela clara, a frase por escrever */
   zera(){ this.tira82(); this.dispensou = false; this.n = ''; this.estado = ''; this.estado82 = ''; this.estado83 = ''; this.estado84 = ''; this.t84ant = -1; if (this.comSaquei) this.saquei84(false); this.t8ant = -1; clearTimeout(this.pausaT);
+          /* (v88.4) o slide recomeça (o sumário, por exemplo): o quiz que estivesse aberto fecha */
+          if (window.QUIZ8 && QUIZ8.aberto) QUIZ8.fecha();
           this.longa(false, true); if (this.veu) this.tick(-1); },
   /* saindo do slide com o pedido em cena, o play volta */
   fora(){ this.tira82(); if (window.QUIZ8 && QUIZ8.aberto) QUIZ8.fecha();
@@ -24454,7 +24457,9 @@ const EV9 = {
   },
   /* chegar ao slide: a tela clara, nada escrito */
   zera(){ this.estado = ''; this.estado91 = ''; this.estadoSetas = ''; this.estado92 = ''; this.estado93 = ''; this.n93 = ''; this.n92 = -1; this.nt = -1; this.nf = -1; this.na = -1;
-          clearTimeout(this.vai93); this.festaG++; if (FAM93.m) FAM93.reseta(); if (this.veu) this.tick(-1); },
+          clearTimeout(this.vai93); this.festaG++; if (FAM93.m) FAM93.reseta();
+          if (window.QUIZ9 && QUIZ9.aberto) QUIZ9.fecha();   /* (v88.4) o slide recomeça: o quiz fecha */
+          if (this.veu) this.tick(-1); },
   /* saindo do slide com o pedido em cena, o play volta */
   fora(){ clearTimeout(this.vai93); stage.classList.remove('sem-play9');
           if (window.QUIZ9 && QUIZ9.aberto) QUIZ9.fecha();
