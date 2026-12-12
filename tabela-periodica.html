@@ -4280,9 +4280,21 @@ body.montagem .rotulo82{pointer-events:auto}
 .rotulo82.art82{color:#2F7FD0}
 /* (o dos cisurânicos, âmbar brilhante, no tom do brilho do Tc e do Pm) */
 .rotulo82.amb82{color:#F29A0E;text-shadow:0 0 10px rgba(255,165,20,.85), 0 0 22px rgba(255,165,20,.5)}
-/* cada pedaço cresce na sua vez (pela letra: os vizinhos abrem espaço) */
-.rotulo82 span{font-size:30px;transition:font-size .4s cubic-bezier(.34,1.56,.64,1)}
-.rotulo82 span.grande82{font-size:40px}
+/* (v87.8) cada pedaço, na sua vez, ganha um retângulo preenchido na cor dele,
+   com as letras em branco, em fade (entra quando a fala diz o pedaço e sai
+   quando diz o seguinte) */
+.rotulo82.art82{--cr82:#2F7FD0}
+.rotulo82.amb82{--cr82:#F29A0E}
+.rotulo82 > span{position:relative;z-index:0;font-size:30px;transition:color .45s ease,text-shadow .45s ease}
+.rotulo82 > span::after{content:'';position:absolute;z-index:-1;inset:-4px -10px -2px;border-radius:10px;
+  background:var(--cr82);box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .45s ease}
+.rotulo82 > span.grande82{color:#fff;text-shadow:none}
+.rotulo82 > span.grande82::after{opacity:1}
+/* (o " = " fica na cor do rótulo, fora do retângulo) */
+.rotulo82 .igual82{color:var(--cr82)}
+.rotulo82.amb82 .igual82{text-shadow:0 0 10px rgba(255,165,20,.85), 0 0 22px rgba(255,165,20,.5)}
+/* (no " = depois do urânio.", o retângulo deixa de fora o " = ") */
+.rotulo82 > span + span::after{left:calc(1.05em - 10px)}
 /* os azuis crescidos brilham — o Tc e o Pm em azul, os 26 juntos em
    vermelho —, numa camada que só muda de opacidade */
 .mesa.lisa .pc.cor82::after{content:'';position:absolute;inset:-2px;border-radius:5px;pointer-events:none;
@@ -6082,7 +6094,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.7';
+const VERSAO = 'v87.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23331,8 +23343,8 @@ const ROTULOS_82 = [
   { k:'trans', cor:'art82', partes:[{ de:36.24, ate:37.36, txt:'Transurânicos' }, { de:38.48, ate:39.6, txt:' = depois do urânio.' }] },
   { k:'cis',   cor:'amb82', partes:[{ de:49.44, ate:50.64, txt:'Cisurânicos' }, { de:51.68, ate:52.72, txt:' = antes do urânio.' }] }
 ];
-/* (v87.7) cada vez que a fala diz um dos quatro pedaços, ele cresce e o que
-   estava grande volta; aos 68,72 s (o fim da fala) tudo volta. Tempos medidos
+/* (v87.7) cada vez que a fala diz um dos quatro pedaços, ele ganha o destaque
+   (v87.8: o retângulo; antes, crescia) e o anterior perde; aos 68,72 s (o fim da fala) tudo volta. Tempos medidos
    no áudio da 8.2_v2: [tempo, rótulo, pedaço (0 = o nome, 1 = o "= …")] */
 const CRESCE_82 = [
   [36.28, 'trans', 0],   /* "…elementos transurânicos." */
@@ -23729,7 +23741,10 @@ const EV8 = {
       if (s === (this.escritosR[k] || '')) return;
       if (s.length > (this.escritosR[k] || '').length && !monta) bate = true;
       this.escritosR[k] = s;
-      this.rotulos[R.k].children[j].textContent = s;
+      /* (v87.8) o " = " numa caixa à parte, para ficar fora do retângulo */
+      const el = this.rotulos[R.k].children[j], ig = s.match(/^ =? ?/)[0];
+      el.textContent = s.slice(ig.length);
+      if (ig){ const sp = document.createElement('span'); sp.className = 'igual82'; sp.textContent = ig; el.prepend(sp); }
     }));
     /* (v86.8) "último natural" embaixo do U, letra a letra (na montagem, inteiro) */
     const tu = monta ? 20 : t82;
