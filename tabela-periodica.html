@@ -6082,7 +6082,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.5';
+const VERSAO = 'v87.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -7608,7 +7608,9 @@ const ROTEIROS = {
   '8.2.0':[],
   '8.3':  [],
   '8.4':  [],
-  '8.2':  [ { t:25.4, faz(){ EV8.pede82(); } } ],      /* = TOQUE_82 */   /* (v86.7) "…na natureza.": espera o toque */
+  '8.2':  [ { t:25.4, faz(){ EV8.pede82(); } },      /* = TOQUE_82 */   /* (v86.7) "…na natureza.": espera o toque */
+            /* (v87.6) no silêncio entre "depois do urânio." e "Tá…" (39,5–40,28 s): pára 1 s */
+            { t:39.7, faz(){ pausaUmSegundo('8.2'); } } ],
   '9':    [],   /* o slide 10: função do tempo, em EV9 */
   '9.1':  [],
   '9.2':  [],
@@ -23317,7 +23319,10 @@ const ONDA_8 = { de:7.5, ate:10.0, dura:0.6, cresce:0.45, brilho:0.75, suja:fals
 /* (v86.7) ressincronizada com a 8.2_v2, pela palavra; aos 25,4 s ("…na natureza.")
    a fala para e espera o toque na tela (TOQUE_82) */
 const Q82 = { tc:0.8, pm:2.88, nat:[4.8, 6.1], u:10.8, volta:10.3, uPisca:12.2, art:[12.84, 16.48], juntos:18.0, normal:25.3,
-              baralho:27.8, tcAmbar:41.76, pmAmbar:42.72 };
+              fora:27.78, baralho:31.5, tcAmbar:41.76, pmAmbar:42.72 };
+/* (v87.6) no "fora" de "fora esses dois" (27,78 s) o Tc e o Pm crescem; no
+   "depois" de "estão depois do urânio?" (31,5 s) eles voltam ao tamanho e a
+   fila junta-se no baralho */
 const TOQUE_82 = 25.4;
 /* (v86.8) "último natural", digitado embaixo do U em "último natural" (11,6 a 12,8 s), no vermelho do brilho dele */
 const ULTIMO_82 = { de:11.6, ate:12.8, txt:'último natural' };
@@ -23447,7 +23452,8 @@ const EV8 = {
     /* (o "Cisurânicos" no lugar que o professor deixou na montagem — no palco,
        com a tabela aberta, o centro em 335, 313: no vão das linhas 4 e 5, perto
        do Pm —, aqui na medida da mesa) */
-    const lugar = { trans:{ x:this.xBaralho(0) - LADO/2, y:yDaLinha(7) + LADO/2 + 14 }, cis:{ x:-26.7, y:366.3 } };
+    /* (v87.6) o "Transurânicos" começa entre o Eu e o Gd */
+    const lugar = { trans:{ x:this.xTrans(), y:yDaLinha(7) + LADO/2 + 14 }, cis:{ x:-26.7, y:366.3 } };
     this.rotulos = {};
     ROTULOS_82.forEach(R => {
       const d = document.createElement('div');
@@ -23540,6 +23546,8 @@ const EV8 = {
       if (!el) return;
       el.style.left = (cx + (L.x - ox - M.x) / sm).toFixed(1) + 'px';
       el.style.top  = (cy + (L.y - oy - M.y) / sm).toFixed(1) + 'px';
+      /* (v87.6) o "Transurânicos" anda para a direita o mesmo que no computador */
+      if (nome === 'texto-trans-82') el.style.left = (parseFloat(el.style.left) + this.xTrans() - (this.xBaralho(0) - LADO/2)).toFixed(1) + 'px';
       el.style.setProperty(nome.endsWith('-84') ? '--esc84' : '--esc8', L.esc);
     });
   },
@@ -23638,6 +23646,8 @@ const EV8 = {
   /* o baralho: a fila depois do U, duas casas adiante dele, cada carta meia carta
      à direita da anterior (v87.5: 34 px; eram 18) */
   xBaralho(k){ return alvoLongo(92).x + 2 * PASSO + k * 34; },
+  /* (v87.6) o começo do "Transurânicos": entre o Eu e o Gd (antes, a borda do baralho) */
+  xTrans(){ return (alvoLongo(63).x + alvoLongo(64).x) / 2; },
   baralho(sim){
     const m = slides[8].querySelector('.mesa');
     m.classList.add('anda89');
@@ -23742,7 +23752,7 @@ const EV8 = {
       nat: fila(Q82.nat[0], Q82.nat[1], NATURAIS_82.length), grU: t82 >= Q82.u && t82 < Q82.uPisca,
       u: t82 >= Q82.u, uPisca: t82 >= Q82.uPisca,
       art: fila(Q82.art[0], Q82.art[1], ARTIFICIAIS_82.length), juntos: t82 >= Q82.juntos && t82 < Q82.normal,
-      baralho: t82 >= Q82.baralho && this.aberta, tcA: t82 >= Q82.tcAmbar, pmA: t82 >= Q82.pmAmbar,
+      fora: t82 >= Q82.fora && t82 < Q82.baralho, baralho: t82 >= Q82.baralho && this.aberta, tcA: t82 >= Q82.tcAmbar, pmA: t82 >= Q82.pmAmbar,
       rot: { trans: monta || t82 >= ROTULOS_82[0].partes[0].de, cis: monta || t82 >= ROTULOS_82[1].partes[0].de },
       grande: Object.fromEntries(Object.entries(CRESCE_82).map(([k, ps]) => [k, ps.map(([a, b]) => t82 >= a && t82 < b)])),
       quadro: monta || t82 >= LINHAS_82[0].de });
@@ -23758,8 +23768,8 @@ const EV8 = {
     };
     NATURAIS_82.forEach((z, k) => poe(z, k < E.nat ? 'nat' : '', z === 92 && E.grU));
     /* (aos 18 s o Tc e o Pm crescem junto com os 26, com o mesmo brilho vermelho) */
-    poe(43, E.tc ? 'art' : '', E.grTc || E.juntos || E.tcA);
-    poe(61, E.pm ? 'art' : '', E.grPm || E.juntos || E.pmA);
+    poe(43, E.tc ? 'art' : '', E.grTc || E.juntos || E.fora || E.tcA);
+    poe(61, E.pm ? 'art' : '', E.grPm || E.juntos || E.fora || E.pmA);
     ARTIFICIAIS_82.forEach((z, k) => poe(z, k < E.art ? 'art' : '', E.juntos));
     [43, 61, ...ARTIFICIAIS_82].forEach(z => this.cartas(z).classList.toggle('juntos82', E.juntos));
     /* o U: o brilho vermelho dos 10 s, a piscar dos 12 s; o Tc e o Pm âmbar */
