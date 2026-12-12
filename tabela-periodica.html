@@ -6071,7 +6071,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v86.2';
+const VERSAO = 'v86.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -22670,7 +22670,7 @@ function separaL7(op){
         Q.arrastavel(c, (x, y) => this.solta(Q, c, x, y), F ? () => this.pega(Q, c) : undefined);
         return c;
       });
-      this.bt = botao8(Q, 'Conferir', 1205, F ? 628 : 650, () => this.confere(Q));
+      this.bt = botao8(Q, 'Conferir', 1205, F ? 560 : 570, () => this.confere(Q));   /* (v86.3) acima do botão da dica */
       this.bt.classList.add('some5');
       /* (na montagem, a fila dos cards anda junta: LUGAR_ARRASTA.cards) */
       if (F) this.cards = grupoCards(this.fichas, { x:0, y:0 }, () => this.arruma(Q));
@@ -22680,6 +22680,7 @@ function separaL7(op){
       if (this.pegado === c) return;
       this.pegado = c;
       const casa = Q.carta(+c.dataset.z);
+      if (op.fundo) casa.classList.add('acesaL7');   /* (v86.3) pegado, a casa dele volta a aparecer */
       (this.acesas || []).forEach(a => a.classList.toggle('alvo5', a === casa));
       Q.mesa().classList.add('pegandoL7');
     },
@@ -22715,6 +22716,8 @@ function separaL7(op){
       this.bt.classList.toggle('some5', this.fichas.some(c => !c._k));
       this.fichas.forEach(c => c.classList.toggle('espera5', !c._k));
       this.bandejas.forEach(b => b.classList.toggle('espera5', this.fichas.some(c => !c._k)));
+      /* (v86.3) o card posto numa bandeja sai da tabela de fundo (a casa apaga); de volta à fila, a casa volta */
+      if (F && this.acesas) this.fichas.forEach((c, i) => this.acesas[i] && this.acesas[i].classList.toggle('acesaL7', !c._k));
     },
     confere(Q){
       const erradas = this.fichas.filter(c => c._k !== op.certo(+c.dataset.z));
@@ -22766,7 +22769,7 @@ const QUESTOES_7L = [
       etiquetas8(Q, this, ['57–71', '89–103', '58–71', '90–103'], 676,
         [{ x:pl.x, y:pl.y, w:96, certo:'57–71', cls:'slotL7' }, { x:pa.x, y:pa.y, w:96, certo:'89–103', cls:'slotL7' }], 120);
       this.etqs.forEach(e => e.classList.add('etqL7'));
-      this.bt = botao8(Q, 'Pronto', 1205, 676, () => this.confere(Q));
+      this.bt = botao8(Q, 'Pronto', 1205, 570, () => this.confere(Q));   /* (v86.3) acima do botão da dica */
       this.bt.classList.add('some5');
       /* (encaixada, a etiqueta encolhe para o tamanho do bilhete) */
       this.pronto = () => {
@@ -22935,12 +22938,34 @@ const QUESTOES_7L = [
       const pd = M8(Q, 1010 - 85, 245);
       this.descarte = Q.peca('bandeja5 descarteL7', '<span>Fora da série</span>', pd.x, pd.y, 170, 170);
       this.descarte.classList.add('espera5');
+      this.fora = null;
+      this.bt = botao8(Q, 'Confirmar', 1010, 470, () => this.confere(Q));   /* (v86.3) embaixo do descarte */
+      this.bt.classList.add('some5');
       return 'Um desses não é da série. Arraste o intruso para fora.';
     },
+    /* (v86.3) solto no descarte, o card fica lá e aparece o Confirmar; o aluno pode
+       trocar o card antes de confirmar (o que estava lá volta para a fila) */
     solta(Q, c, x, y){
-      if (!Q.dentro(x, y, this.descarte)){ Q.poe(c, c._casa.x, c._casa.y, 1.35); return; }
+      const d = this.descarte;
+      if (!Q.dentro(x, y, d)){
+        if (this.fora === c) this.fora = null;
+        Q.poe(c, c._casa.x, c._casa.y, 1.35);
+        this.bt.classList.toggle('some5', !this.fora);
+        return;
+      }
+      if (this.fora && this.fora !== c) Q.poe(this.fora, this.fora._casa.x, this.fora._casa.y, 1.35);
+      this.fora = c;
+      Q.poe(c, parseFloat(d.style.left) + 85, parseFloat(d.style.top) + 95, 1.35);
+      [c, d].forEach(e => { e.classList.remove('encaixa5'); void e.offsetWidth; e.classList.add('encaixa5'); });
+      setTimeout(() => [c, d].forEach(e => e.classList.remove('encaixa5')), 700);
+      tocaEfeito('flip');
+      this.bt.classList.remove('some5');
+    },
+    confere(Q){
+      const c = this.fora, d = this.descarte;
+      if (!c) return;
       if (+c.dataset.z === this.intruso){
-        const d = this.descarte;
+        this.bt.classList.add('some5');
         Q.poe(c, parseFloat(d.style.left) + 85, parseFloat(d.style.top) + 95, 1.35);
         this.fichas.forEach(f => { f._preso = true; f.classList.remove('espera5'); });
         d.classList.remove('espera5');
@@ -22960,7 +22985,7 @@ const QUESTOES_7L = [
         return;
       }
       Q.erra('Compare os números com o intervalo da série. O primeiro elemento faz parte dela.', [c], () => [this.fichas.find(f => +f.dataset.z === this.intruso)]);
-      setTimeout(() => Q.poe(c, c._casa.x, c._casa.y, 1.35), 450);
+      setTimeout(() => { Q.poe(c, c._casa.x, c._casa.y, 1.35); if (this.fora === c){ this.fora = null; this.bt.classList.add('some5'); } }, 450);
     },
     limpa(Q){ limpaL7(Q); } },
 
@@ -23065,7 +23090,7 @@ const QUESTOES_7L = [
         Q.arrastavel(f, (x, y) => this.solta(Q, f, x, y), () => this.desencaixa(f));
         return f;
       });
-      this.bt = botao8(Q, 'Pronto', 1205, 640, () => this.confere(Q));
+      this.bt = botao8(Q, 'Pronto', 1205, 560, () => this.confere(Q));   /* (v86.3) acima do botão da dica */
       this.bt.classList.add('some5');
       return 'Monte a tabela aberta: encaixe cada série no seu lugar.';
     },
