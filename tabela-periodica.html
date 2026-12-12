@@ -6082,7 +6082,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.2';
+const VERSAO = 'v87.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23730,8 +23730,8 @@ const EV8 = {
     /* (v87.1) na montagem, o texto é peça: quem o põe é a mão */
     if (this.ultimo82 && this.escritoU && !monta){
       const u = this.cartas(92);
-      this.ultimo82.style.left = u.offsetLeft + 'px';
-      this.ultimo82.style.top  = (u.offsetTop + u.offsetHeight / 2 + 5.7) + 'px';   /* (v87.2) a montagem do professor: centro em y 470 do palco, 1,31 vez maior */
+      this.ultimo82.style.left = (u.offsetLeft - 5) + 'px';
+      this.ultimo82.style.top  = (u.offsetTop + u.offsetHeight / 2 + 45.1) + 'px';   /* (v87.3) o print do professor: o centro do texto ~90 px (da mesa) abaixo do centro do U, 5 px à esquerda */
     }
     if (this.ultimo82) this.ultimo82.classList.toggle('pisca82', t82 >= Q82.uPisca);
     if (bate) TECLAS.bate();
