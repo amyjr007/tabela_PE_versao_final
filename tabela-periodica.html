@@ -4266,6 +4266,8 @@ body.montagem .rotulo84{pointer-events:auto}
 .ultimo82{position:absolute;z-index:6;translate:-50% 0;white-space:nowrap;pointer-events:none;opacity:0;
   font:700 22px/1 var(--mono);letter-spacing:.04em;color:#FF3B3B;text-shadow:0 0 8px rgba(255,30,30,.9)}
 .ultimo82.on{opacity:1}
+/* (v87.1) na montagem (G), peça: anda e muda de tamanho */
+body.montagem .ultimo82{pointer-events:auto;cursor:grab}
 .ultimo82.on.pisca82{animation:pisca82 .9s ease-in-out infinite}
 /* o Tc e o Pm dos 39 e 40 s: crescidos, com o brilho âmbar */
 .mesa.lisa .pc.cor82.ambar82::after{box-shadow:0 0 0 3px #FFC34D, 0 0 26px 9px rgba(255,165,20,.85);opacity:1}
@@ -6080,7 +6082,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.0';
+const VERSAO = 'v87.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23725,7 +23727,8 @@ const EV8 = {
     }
     /* embaixo do card do U, centrado nele (em px da mesa; o card é posto pelo
        centro, e o tamanho dele não conta: o U crescido não empurra o texto) */
-    if (this.ultimo82 && this.escritoU){
+    /* (v87.1) na montagem, o texto é peça: quem o põe é a mão */
+    if (this.ultimo82 && this.escritoU && !monta){
       const u = this.cartas(92);
       this.ultimo82.style.left = u.offsetLeft + 'px';
       this.ultimo82.style.top  = (u.offsetTop + u.offsetHeight / 2 + 11) + 'px';   /* (v87.0) +2 px */
