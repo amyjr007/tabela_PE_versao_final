@@ -4262,6 +4262,11 @@ body.montagem .rotulo84{pointer-events:auto}
 .mesa.lisa .pc.cor82.u82::after{box-shadow:0 0 0 4px #FF3B3B, 0 0 30px 12px rgba(255,30,30,.9);opacity:1}
 .mesa.lisa .pc.cor82.u82.pisca82::after{animation:pisca82 .9s ease-in-out infinite}
 @keyframes pisca82{50%{opacity:.15}}
+/* (v86.8) "último natural" embaixo do U: letras pequenas no vermelho do brilho, que pulsam com ele */
+.ultimo82{position:absolute;z-index:6;translate:-50% 0;white-space:nowrap;pointer-events:none;opacity:0;
+  font:700 22px/1 var(--mono);letter-spacing:.04em;color:#FF3B3B;text-shadow:0 0 8px rgba(255,30,30,.9)}
+.ultimo82.on{opacity:1}
+.ultimo82.on.pisca82{animation:pisca82 .9s ease-in-out infinite}
 /* o Tc e o Pm dos 39 e 40 s: crescidos, com o brilho âmbar */
 .mesa.lisa .pc.cor82.ambar82::after{box-shadow:0 0 0 3px #FFC34D, 0 0 26px 9px rgba(255,165,20,.85);opacity:1}
 /* "Transurânicos = depois do urânio." e "Cisurânicos", embaixo da linha 7
@@ -6075,7 +6080,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v86.7';
+const VERSAO = 'v86.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23312,6 +23317,8 @@ const ONDA_8 = { de:7.5, ate:10.0, dura:0.6, cresce:0.45, brilho:0.75, suja:fals
 const Q82 = { tc:0.8, pm:2.88, nat:[4.8, 6.1], u:10.8, volta:10.3, uPisca:12.2, art:[12.84, 16.48], juntos:18.0, normal:25.3,
               baralho:27.8, tcAmbar:41.76, pmAmbar:42.72 };
 const TOQUE_82 = 25.4;
+/* (v86.8) "último natural", digitado embaixo do U em "último natural" (11,6 a 12,8 s), no vermelho do brilho dele */
+const ULTIMO_82 = { de:11.6, ate:12.8, txt:'último natural' };
 const ROTULOS_82 = [
   { k:'trans', cor:'art82', partes:[{ de:36.24, ate:37.36, txt:'Transurânicos' }, { de:38.48, ate:39.6, txt:' = depois do urânio.' }] },
   { k:'cis',   cor:'amb82', partes:[{ de:49.44, ate:50.64, txt:'Cisurânicos' }, { de:51.68, ate:52.72, txt:' = antes do urânio.' }] }
@@ -23700,6 +23707,30 @@ const EV8 = {
       this.escritosR[k] = s;
       this.rotulos[R.k].children[j].textContent = s;
     }));
+    /* (v86.8) "último natural" embaixo do U, letra a letra (na montagem, inteiro) */
+    const tu = monta ? 20 : t82;
+    const su = tu < ULTIMO_82.de ? '' : ULTIMO_82.txt.slice(0, Math.round(Math.min(1, (tu - ULTIMO_82.de) / (ULTIMO_82.ate - ULTIMO_82.de)) * ULTIMO_82.txt.length));
+    if (su !== (this.escritoU || '')){
+      if (su.length > (this.escritoU || '').length && !monta) bate = true;
+      this.escritoU = su;
+      const m = slides[8].querySelector('.mesa');
+      if (!this.ultimo82){
+        this.ultimo82 = document.createElement('div');
+        this.ultimo82.className = 'ultimo82';
+        this.ultimo82.dataset.mont = 'texto-ultimo-natural-82';
+        m.appendChild(this.ultimo82);
+      }
+      this.ultimo82.textContent = su;
+      this.ultimo82.classList.toggle('on', !!su);
+    }
+    /* embaixo do card do U, centrado nele (em px da mesa; o card é posto pelo
+       centro, e o tamanho dele não conta: o U crescido não empurra o texto) */
+    if (this.ultimo82 && this.escritoU){
+      const u = this.cartas(92);
+      this.ultimo82.style.left = u.offsetLeft + 'px';
+      this.ultimo82.style.top  = (u.offsetTop + u.offsetHeight / 2 + 8) + 'px';
+    }
+    if (this.ultimo82) this.ultimo82.classList.toggle('pisca82', t82 >= Q82.uPisca);
     if (bate) TECLAS.bate();
     /* quantos da fila já mudaram de cor, de ate0 a ate1 */
     const fila = (de, ate, n) => t82 < de ? 0 : Math.min(n, Math.floor((t82 - de) / ((ate - de) / (n - 1))) + 1);
