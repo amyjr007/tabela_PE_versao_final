@@ -1311,16 +1311,25 @@ var LEGENDAS = {
     [5.64,8.6,"vamos usar a versão aberta da tabela, tá bom?"],
     [8.6,12.1,"É mais fácil de visualizar os naturais e artificiais."]
   ],
-  "audio_tabela_8.4_v2": [
-    [0,2.4,"É fácil! Vamo abrir a tabela de novo."],
-    [3.42,8.08,"Com exceção do tecnécio e do promécio, do elemento 1 ao 82,"],
-    [8.16,13.94,"a maioria dos elementos dessa faixa possui seus isótopos mais comuns e abundantes estáveis."],
-    [14.52,19.36,"Ou seja, os núcleos desses átomos não sofrem decaimento radioativo."],
-    [19.76,24.16,"Resumindo: Do hidrogênio ao chumbo, Pb, 82,"],
-    [24.24,28.56,"os isótopos mais abundantes desses elementos são estáveis."],
-    [28.6,33.8,"Do bismuto, 83, até o 118, todos são radioativos."],
-    [34,36.48,"Pegou? Pronto. Cabou o tópico."],
-    [37.25,41.92,"Mas antes do quiz, vamo fazer um resumo interativo pra ajudar a fixar esses conceitos?"]
+  "audio_tabela_8.4_v3": [
+    [0,4.8,"É fácil! Vamos abrir a tabela de novo, pra facilitar a visualização."],
+    [5.36,10.08,"Guarde este elemento: o chumbo, Pb, número 82."],
+    [10.16,12.8,"Ele é o último elemento estável da tabela."],
+    [13.35,17.76,"Do hidrogênio até o chumbo, todos os elementos têm isótopos estáveis,"],
+    [17.84,21.44,"com duas exceções: o tecnécio e o promécio."],
+    [21.48,25.8,"Ou seja, os núcleos desses átomos não sofrem decaimento radioativo."],
+    [26.72,29.12,"Depois do chumbo, o cenário muda:"],
+    [29.2,33.56,"do 83 em diante, todos os isótopos são radioativos."],
+    [34.07,35.56,"Quer um truque pra não esquecer?"],
+    [35.84,40.24,"Lembra daquele avental pesado que o dentista coloca em você na hora do raio-X?"],
+    [40.32,43.92,"Ele é feito de chumbo, justamente pra barrar a radiação."],
+    [44.16,46.88,"Então pensa assim: o chumbo é a muralha."],
+    [47.2,51.28,"Até ele, tudo estável. Depois dele, radioativo!"],
+    [52.3,56.16,"Resumindo: até o chumbo, o 82, estável,"],
+    [56.24,58.56,"menos o tecnécio e o promécio."],
+    [58.64,62.24,"Depois do chumbo, tudo radioativo. Bem simples, né?"],
+    [62.72,64.16,"Pronto. Cabou o tópico."],
+    [65.17,70.08,"Mas antes do quiz, vamo fazer um resumo interativo pra ajudar a fixar esses conceitos?"]
   ],
   "audio_tabela_8.3": [
     [0,6.9,"Além da sua origem, a posição do elemento na tabela também nos dá pistas claras sobre a sua estabilidade nuclear."],
