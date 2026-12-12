@@ -6082,7 +6082,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v87.6';
+const VERSAO = 'v87.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -23319,10 +23319,11 @@ const ONDA_8 = { de:7.5, ate:10.0, dura:0.6, cresce:0.45, brilho:0.75, suja:fals
 /* (v86.7) ressincronizada com a 8.2_v2, pela palavra; aos 25,4 s ("…na natureza.")
    a fala para e espera o toque na tela (TOQUE_82) */
 const Q82 = { tc:0.8, pm:2.88, nat:[4.8, 6.1], u:10.8, volta:10.3, uPisca:12.2, art:[12.84, 16.48], juntos:18.0, normal:25.3,
-              fora:27.78, baralho:31.5, tcAmbar:41.76, pmAmbar:42.72 };
+              fora:27.78, baralho:31.5, solta:65.64, tcAmbar:41.76, pmAmbar:42.72 };
 /* (v87.6) no "fora" de "fora esses dois" (27,78 s) o Tc e o Pm crescem; no
    "depois" de "estão depois do urânio?" (31,5 s) eles voltam ao tamanho e a
-   fila junta-se no baralho */
+   fila junta-se no baralho; (v87.7) no "São todos a partir do 93" (65,64 s)
+   as cartas voltam aos seus lugares */
 const TOQUE_82 = 25.4;
 /* (v86.8) "último natural", digitado embaixo do U em "último natural" (11,6 a 12,8 s), no vermelho do brilho dele */
 const ULTIMO_82 = { de:11.6, ate:12.8, txt:'último natural' };
@@ -23330,11 +23331,22 @@ const ROTULOS_82 = [
   { k:'trans', cor:'art82', partes:[{ de:36.24, ate:37.36, txt:'Transurânicos' }, { de:38.48, ate:39.6, txt:' = depois do urânio.' }] },
   { k:'cis',   cor:'amb82', partes:[{ de:49.44, ate:50.64, txt:'Cisurânicos' }, { de:51.68, ate:52.72, txt:' = antes do urânio.' }] }
 ];
-/* o fecho da "8.2": cada pedaço dos dois rótulos cresce na sua vez — o
-   "Cisurânicos" (56 s) e o "antes do urânio" (58 s), que voltam aos 59,5 s,
-   quando crescem o "Transurânicos" e, aos 62 s, o "depois do urânio"; aos
-   63,5 s (o fim da fala) tudo volta ao tamanho */
-const CRESCE_82 = { cis:[[59.44, 63.3], [60.56, 63.3]], trans:[[63.39, 68.72], [64.32, 68.72]] };
+/* (v87.7) cada vez que a fala diz um dos quatro pedaços, ele cresce e o que
+   estava grande volta; aos 68,72 s (o fim da fala) tudo volta. Tempos medidos
+   no áudio da 8.2_v2: [tempo, rótulo, pedaço (0 = o nome, 1 = o "= …")] */
+const CRESCE_82 = [
+  [36.28, 'trans', 0],   /* "…elementos transurânicos." */
+  [38.48, 'trans', 1],   /* "Que quer dizer depois do urânio." */
+  [49.38, 'cis', 0],     /* "…elementos cisurânicos," */
+  [51.68, 'cis', 1],     /* "…que quer dizer antes do urânio." */
+  [56.5,  'cis', 0],     /* "…classificados como cisurânicos" */
+  [57.78, 'trans', 0],   /* "…e transurânicos." */
+  [59.36, 'cis', 0],     /* "Cisurânicos," */
+  [60.58, 'cis', 1],     /* "antes do urânio," */
+  [63.14, 'trans', 0],   /* "Transurânicos," */
+  [64.3,  'trans', 1]    /* "depois do urânio," */
+];
+const FIM_CRESCE_82 = 68.72;
 const NATURAIS_82 = Array.from({ length:92 }, (_, i) => i + 1).filter(z => z !== 43 && z !== 61);
 const ARTIFICIAIS_82 = Array.from({ length:26 }, (_, i) => i + 93);
 const LINHAS_82 = [
@@ -23752,9 +23764,12 @@ const EV8 = {
       nat: fila(Q82.nat[0], Q82.nat[1], NATURAIS_82.length), grU: t82 >= Q82.u && t82 < Q82.uPisca,
       u: t82 >= Q82.u, uPisca: t82 >= Q82.uPisca,
       art: fila(Q82.art[0], Q82.art[1], ARTIFICIAIS_82.length), juntos: t82 >= Q82.juntos && t82 < Q82.normal,
-      fora: t82 >= Q82.fora && t82 < Q82.baralho, baralho: t82 >= Q82.baralho && this.aberta, tcA: t82 >= Q82.tcAmbar, pmA: t82 >= Q82.pmAmbar,
+      fora: t82 >= Q82.fora && t82 < Q82.baralho, baralho: t82 >= Q82.baralho && t82 < Q82.solta && this.aberta, tcA: t82 >= Q82.tcAmbar, pmA: t82 >= Q82.pmAmbar,
       rot: { trans: monta || t82 >= ROTULOS_82[0].partes[0].de, cis: monta || t82 >= ROTULOS_82[1].partes[0].de },
-      grande: Object.fromEntries(Object.entries(CRESCE_82).map(([k, ps]) => [k, ps.map(([a, b]) => t82 >= a && t82 < b)])),
+      grande: (() => { const g = { trans:[false, false], cis:[false, false] };
+                       const ult = t82 < FIM_CRESCE_82 ? CRESCE_82.filter(([a]) => t82 >= a).pop() : null;
+                       if (ult) g[ult[1]][ult[2]] = true;
+                       return g; })(),
       quadro: monta || t82 >= LINHAS_82[0].de });
     if (est === this.estado82) return;
     this.estado82 = est;
