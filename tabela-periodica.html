@@ -6119,7 +6119,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.8';
+const VERSAO = 'v90.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -27322,7 +27322,23 @@ function limpa10(Q){
   const m = Q.mesa();
   if (m) m.querySelectorAll('.pista5, .errada3').forEach(c => c.classList.remove('pista5', 'errada3'));
 }
+/* (v90.9) os comandos narrados do quiz 10 (voz 2): Audios/quiz10_cmd_<subnível>.mp3
+   (s1, s2, p1…p6, d1…d10, f1…f14), pelo texto do comando. Os quizzes B e C, que
+   herdam daqui, não estão no mapa: seguem sem voz */
+const FALA_Q10 = {};
+Object.entries({ s:2, p:6, d:10, f:14 }).forEach(([b, n]) => { for (let i = 1; i <= n; i++) FALA_Q10[COMANDOS_10[0](rotulo10(b + i))] = b + i; });
 const QUIZ10 = Object.assign(Object.create(QUIZ5), {
+  falaCmd(txt){
+    this.calaCmd();
+    const k = FALA_Q10[txt];
+    if (!k) return;
+    const a = new Audio('Audios/quiz10_cmd_' + k + '.mp3');
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
+    this.cmd = a;
+    a.play().catch(() => {});
+  },
   aberto:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null, marcados:[],
   sl(){ return slides[10]; },
   mesa(){ return slides[10].querySelector('.mesa'); },
@@ -27355,8 +27371,10 @@ const QUIZ10 = Object.assign(Object.create(QUIZ5), {
     this.travado = true;
     /* (na sequência da aula, sem a fala de abertura do quiz: a questão 1 já se digita — com a sala
        já escura, logo. Pelo sumário, a fala "Vamos para a primeira questão" e depois a questão) */
-    if (peloSumario) tocaEfeito('Audios/quiz1.mp3').then(() => { if (g === this.g) this.apresenta(g); });
-    else setTimeout(() => { if (g === this.g) this.apresenta(g); }, jaEscuro ? 300 : 900);
+    /* (v90.9) 1 s de respiro antes da Q1, como nos outros quizzes: depois do "Certo, vamos pra
+       primeira questão" (pelo sumário) ou do "Lá vai o primeiro." (o fim da 10.5.1.2) */
+    if (peloSumario) tocaEfeito('Audios/quiz1.mp3').then(() => setTimeout(() => { if (g === this.g) this.apresenta(g); }, 1000));
+    else setTimeout(() => { if (g === this.g) this.apresenta(g); }, 1000);
   },
   /* o acerto: a coluna sobe e a etiqueta dela (s¹, p⁴…) cai em cima; desce na questão seguinte */
   sobe10(s){
