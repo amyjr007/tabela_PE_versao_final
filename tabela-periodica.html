@@ -3465,7 +3465,10 @@ body.montagem .titulo9.texto101[data-mont="texto-102"]:not(.mont102){opacity:0;p
 /* (a etiqueta do p, no verde do bloco p) */
 /* a "10.5": o texto do f (na cor dele), o "14" que pulsa 2 vezes, o La e o
    Ac escurecidos, e o brilho que corre pelas fileiras */
-.titulo9.texto105{font-size:30px;color:color-mix(in srgb,var(--cat-lantanideos) 80%,#000)}
+.titulo9.texto105{font-size:30px;color:color-mix(in srgb,var(--cat-lantanideos) 80%,#000);
+  /* (v90.6) no meio das duas fileiras do f, num retângulo branco com a borda roxa */
+  z-index:30;background:#fff;border:4px solid color-mix(in srgb,var(--cat-lantanideos) 62%,#000);border-radius:14px;padding:6px 22px 8px;
+  box-shadow:0 8px 22px rgba(32,28,66,.28)}
 .etq102.f105{background:linear-gradient(145deg,color-mix(in srgb,var(--cat-lantanideos) 84%,#fff),color-mix(in srgb,var(--cat-lantanideos) 86%,#000))}
 body.montagem .etq102.f105{pointer-events:auto;cursor:grab}
 .card101.pulsa105 sup{animation:pulsa102 .9s ease-in-out 2;transform-origin:50% 60%}
@@ -6115,7 +6118,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.5';
+const VERSAO = 'v90.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -25923,6 +25926,9 @@ const CARDS101 = {
       const fila = (a, b) => { const F = this.blocos.f.filter(p => +p.c.dataset.z >= a && +p.c.dataset.z <= b).sort((x, y) => x.c.dataset.z - y.c.dataset.z);
         F.cx = F.reduce((s, p) => s + p.x, 0) / F.length; F.cy = F.reduce((s, p) => s + p.y, 0) / F.length; return F; };
       this.lan105 = fila(58, 71); this.act105 = fila(90, 103);
+      /* (v90.6) o texto no meio dos lantanídeos e dos actinídeos: na linha entre as duas fileiras */
+      q.style.left = ((this.lan105.cx + this.act105.cx) / 2).toFixed(1) + 'px';
+      q.style.top  = ((this.lan105.cy + this.act105.cy) / 2).toFixed(1) + 'px';
       this.la105 = this.m.querySelector('.pc[data-z="57"]'); this.ac105 = this.m.querySelector('.pc[data-z="89"]');
       /* as etiquetas f¹ a f¹⁴, em cima de cada coluna (assentadas na borda de
          cima do cério e dos seguintes, como as do s e do p) */
