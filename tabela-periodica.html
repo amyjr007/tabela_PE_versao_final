@@ -2630,6 +2630,8 @@ body.montagem .bloco72{pointer-events:auto}
 #stage.sem-play62 #som, #stage.sem-play62 #som-dica, #stage.sem-play62 #vel,
 #stage.sem-play-m10 #som, #stage.sem-play-m10 #som-dica, #stage.sem-play-m10 #vel{display:none!important}
 #stage.sem-play-encaixe #som, #stage.sem-play-encaixe #som-dica, #stage.sem-play-encaixe #vel{display:none!important}
+/* (v90.5) no fim da 10.1, sem os quatro cards no lugar, o play sai: quem segue a aula é o encaixe */
+#stage.sem-play101 #som, #stage.sem-play101 #som-dica, #stage.sem-play101 #vel{display:none!important}
 
 /* ---- o cartão da nota, no fim do quiz ---- */
 .nota-card{
@@ -2955,6 +2957,8 @@ html.celular .mesa.valencia.fam93{scale:.8;translate:0 40px}
 /* os nomes das famílias (1A…8A) saem no quiz; só voltam os que a questão mostra */
 .slide.quiz9 .mesa .rot-a{transition:opacity .4s ease}
 .slide.quiz9 .mesa .rot-a:not(.mostra9){opacity:0}
+/* (v90.5) na Q3, depois do erro: os nomes das famílias na tabela de fundo, num amarelo escurecido */
+.slide.quiz9 .mesa .rot-a.fundo9{color:#8A6E1C;opacity:.9;font-size:34px}
 /* a tabela sai (Q1, Q3, Q5 não precisa, Q7) ou escurece (Q4) */
 .slide.quiz9 .mesa.mesa.some9 :is(.pc:not(.ficha5),.casa,.rot-a){opacity:0!important;pointer-events:none}
 .slide.quiz9 .mesa.escura9 .pc:not(.ficha5):not(.alvo9):not(.acende9), .slide.quiz9 .mesa.valencia.fam93.escura9 .pc[data-z="2"]:not(.alvo9):not(.acende9){filter:brightness(.45)}
@@ -4035,6 +4039,13 @@ html.celular .slide.quiz10c:not(.parte2q10b, .final10, .musica10) .mesa[data-sli
 .slot101.on101{opacity:1;animation:pisca101 1.1s ease-in-out infinite}
 .slot101.perto101{background:rgba(255,255,255,.35);animation:none;opacity:1}
 .slot101.cheio101{opacity:0;animation:none}
+/* (v90.5) o encaixe também se toca: com um card selecionado, ele pega o dedo */
+.slot101.on101{pointer-events:auto;cursor:pointer}
+.card101.sel101{scale:1.12;box-shadow:0 0 0 4px #FFD43B, 0 0 28px 8px rgba(255,212,59,.6)}
+/* (v90.5) a demonstração do arraste: um card fantasma vai com a mãozinha até o encaixe */
+.card101.fantasma101{opacity:.6;scale:1;pointer-events:none;z-index:27;
+  transition:opacity .3s ease, left .55s cubic-bezier(.4,0,.2,1), top .55s cubic-bezier(.4,0,.2,1)}
+.card101.fantasma101.sai101{opacity:0}
 @keyframes pisca101{50%{opacity:.4}}
 /* a tabela sem cor no começo da "10.1": por cima da cor de cada carta, a
    camada do tabuleiro liso (a letra escura); na vez do bloco (cs101, cp101,
@@ -6104,7 +6115,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.4';
+const VERSAO = 'v90.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -18952,7 +18963,7 @@ function limpa9(Q){
   const m = Q.mesa();
   m.classList.remove('some9', 'escura9', 'apaga9', 'vao9', 'breu9');
   m.querySelectorAll('.marca9, .acende9, .alvo9').forEach(c => c.classList.remove('marca9', 'acende9', 'alvo9'));
-  m.querySelectorAll('.rot-a.mostra9').forEach(r => r.classList.remove('mostra9'));
+  m.querySelectorAll('.rot-a.mostra9, .rot-a.fundo9').forEach(r => r.classList.remove('mostra9', 'fundo9'));
   Q.sl().querySelectorAll('.q9p').forEach(e => e.remove());
   limpa5(Q);
 }
@@ -19287,7 +19298,8 @@ const QUESTOES_9 = [
   { monta(Q){
       const m = Q.mesa();
       m.classList.add('fundo7');
-      this.encolhidas = [...m.querySelectorAll('.pc:not(.ficha5), .casa')];
+      /* (v90.5) os rótulos das famílias A encolhem junto: no erro, aparecem na tabela de fundo */
+      this.encolhidas = [...m.querySelectorAll('.pc:not(.ficha5), .casa, .rot-a')];
       this.fundo = encolheFundo(Q, this.encolhidas, LUGAR_ARRASTA.fundo);
       this.cols = embaralha([1, 2, 13, 14, 15, 16, 17]).slice(0, 3);
       const zs = [];
@@ -19372,6 +19384,7 @@ const QUESTOES_9 = [
         this.fichas.forEach(c => c._preso = true);
         this.bt.classList.add('some5');
         /* a tabela volta inteira, e os cards voam para a casa deles */
+        Q.mesa().querySelectorAll('.rot-a.fundo9').forEach(r => r.classList.remove('fundo9', 'mostra9'));
         this.desfaz(Q);
         this.bandejas.forEach(b => b.classList.add('some5'));
         this.fichas.forEach((c, k) => {
@@ -19383,6 +19396,8 @@ const QUESTOES_9 = [
         Q.acerta();
         return;
       }
+      /* (v90.5) no erro, os nomes das famílias A (1A…8A), em amarelo escurecido na tabela de fundo */
+      Q.mesa().querySelectorAll('.rot-a').forEach(r => r.classList.add('mostra9', 'fundo9'));
       Q.erra('Descer na tabela não muda a família.', erradas,
              () => erradas.flatMap(c => [c, this.bandejas.find(b => +b.dataset.col === certa(c))]));
       /* as erradas voltam para a fila; as certas ficam */
@@ -25261,6 +25276,9 @@ const CARDS101 = {
       s.style.left = ENC[K.b][0].toFixed(1) + 'px';
       s.style.top  = ENC[K.b][1].toFixed(1) + 'px';
       m.appendChild(s);
+      /* (v90.5) tocar no encaixe, com um card selecionado, leva-o para lá */
+      s.addEventListener('pointerdown', ev => ev.stopPropagation());
+      s.addEventListener('click', ev => { ev.stopPropagation(); this.tocaEncaixe(this.cards.find(q => q.s === s)); });
       const c = document.createElement('div');
       c.className = 'card101';
       c.dataset.b = K.b;
@@ -25302,6 +25320,86 @@ const CARDS101 = {
     });
   },
   podeArrastar(){ return atual === 10 && trilhaAtual === '10.1' && !naMontagem() && ((som.currentTime || 0) >= T101.arrasta || som.ended); },
+  /* (v90.5) o encaixe certo e o errado, pelo arraste ou pelo toque (card, depois encaixe) */
+  acerta101(o){
+    this.assenta(o); tocaEfeito('right');
+    /* o brilho de confirmação, na cor do bloco */
+    o.c.classList.remove('confirma101'); void o.c.offsetWidth; o.c.classList.add('confirma101');
+    setTimeout(() => o.c.classList.remove('confirma101'), 1000);
+    /* os quatro no lugar: a festa (os aplausos, os confetes e o funfare) */
+    if (this.postos.size === this.cards.length) this.festa();
+  },
+  erra101(o){
+    tocaEfeito('error');
+    tremeVermelho();
+    o.c.classList.remove('erro101'); void o.c.offsetWidth; o.c.classList.add('erro101');
+    setTimeout(() => o.c.classList.remove('erro101'), 500);
+    this.avisa();
+  },
+  /* (v90.5) o toque: tocado sem arrastar, o card fica selecionado (em amarelo);
+     tocado de novo, sai a seleção; tocado o encaixe, ele vai para lá */
+  seleciona101(o){
+    this.sel = o && o !== this.sel ? o : null;
+    this.cards.forEach(q => q.c.classList.toggle('sel101', q === this.sel));
+  },
+  tocaEncaixe(p){
+    this.mexeu101();
+    const o = this.sel;
+    if (!o || !this.podeArrastar() || this.postos.has(o.K.b)) return;
+    this.seleciona101(null);
+    vibra([20]);
+    if (p === o){ this.acerta101(o); return; }
+    this.erra101(o);
+  },
+  /* (v90.5) A MÃOZINHA DO ARRASTE: na 10.1, liberado o arraste, 5 s sem o aluno
+     mexer nos cards, a mão pega o primeiro card ainda solto e o leva até o
+     encaixe dele (com um card fantasma), e repete de 5 em 5 s até o aluno mexer */
+  mexeu101(){ this.quieto101 = performance.now(); this.paraDemo101(); },
+  paraDemo101(){
+    (this.demoT || []).forEach(clearTimeout); this.demoT = [];
+    if (this.fantasma){ this.fantasma.remove(); this.fantasma = null; }
+    if (this.emDemo101){ this.emDemo101 = false; tiraMao(); }
+  },
+  vigia101(){
+    const pode = this.cards && this.podeArrastar() && this.postos.size < this.cards.length && !this.arrastando;
+    if (!pode){
+      if (this.vigiaT){ clearInterval(this.vigiaT); this.vigiaT = null; }
+      this.paraDemo101();
+      return;
+    }
+    if (this.vigiaT) return;
+    this.quieto101 = performance.now();
+    this.vigiaT = setInterval(() => {
+      if (!(this.cards && this.podeArrastar() && this.postos.size < this.cards.length && !this.arrastando)){ this.vigia101(); return; }
+      if (this.sel || this.emDemo101 || document.hidden || performance.now() - this.quieto101 < 5000) return;
+      this.demo101();
+    }, 250);
+  },
+  demo101(){
+    const o = this.cards.find(q => !this.postos.has(q.K.b) && q.s.classList.contains('on101'));
+    if (!o) return;
+    this.emDemo101 = true;
+    this.quieto101 = performance.now();
+    const f = this.fantasma = document.createElement('div');
+    f.className = 'card101 on101 fantasma101';
+    f.style.setProperty('--cor', o.K.cor);
+    f.innerHTML = o.c.innerHTML;
+    f.style.left = o.x.toFixed(1) + 'px'; f.style.top = o.y.toFixed(1) + 'px';
+    f.style.opacity = '0';
+    this.m.appendChild(f);
+    limpaMao();
+    mao.classList.add('mao10');
+    levaMao(o.c);
+    const T = this.demoT = [];
+    T.push(setTimeout(() => { bateMao(); f.style.opacity = ''; }, 600));
+    T.push(setTimeout(() => { f.style.left = o.enc[0].toFixed(1) + 'px'; f.style.top = o.enc[1].toFixed(1) + 'px'; levaMao(o.s); }, 950));
+    T.push(setTimeout(() => { bateMao(); f.classList.add('sai101'); }, 1700));
+    T.push(setTimeout(() => {
+      if (this.fantasma === f){ f.remove(); this.fantasma = null; }
+      this.emDemo101 = false; tiraMao();
+      this.quieto101 = performance.now();
+    }, 2200));
+  },
   /* o arraste: o card segue o dedo (na medida da mesa); largado perto do
      encaixe dele, assenta; perto de outro, treme e volta; longe, só volta */
   arrastavel(o){
@@ -25313,6 +25411,8 @@ const CARDS101 = {
       ev.stopPropagation();
       if (!this.podeArrastar() || this.postos.has(o.K.b)) return;
       ev.preventDefault();
+      this.mexeu101();
+      this.arrastando = true;
       const r = this.m.getBoundingClientRect(), esc = r.width / this.m.offsetWidth;
       const x0 = ev.clientX, y0 = ev.clientY, ox = o.x, oy = o.y;
       try { c.setPointerCapture(ev.pointerId); } catch (_) {}
@@ -25334,24 +25434,15 @@ const CARDS101 = {
         c.removeEventListener('pointerup', solta);
         c.removeEventListener('pointercancel', solta);
         c.classList.remove('pego101');
+        this.arrastando = false;
+        this.mexeu101();
         this.cards.forEach(q => q.s.classList.remove('perto101'));
+        /* (v90.5) largado quase onde foi pego: foi um toque — seleciona (ou desfaz a seleção) */
+        if (Math.hypot(o.x - ox, o.y - oy) < 10){ this.poe(o, ox, oy); this.seleciona101(o); return; }
+        this.seleciona101(null);
         const p = perto(o.x, o.y);
-        if (p === o){
-          this.assenta(o); tocaEfeito('right');
-          /* o brilho de confirmação, na cor do bloco */
-          o.c.classList.remove('confirma101'); void o.c.offsetWidth; o.c.classList.add('confirma101');
-          setTimeout(() => o.c.classList.remove('confirma101'), 1000);
-          /* os quatro no lugar: a festa (os aplausos, os confetes e o funfare) */
-          if (this.postos.size === this.cards.length) this.festa();
-          return;
-        }
-        if (p){
-          tocaEfeito('error');
-          tremeVermelho();
-          c.classList.remove('erro101'); void c.offsetWidth; c.classList.add('erro101');
-          setTimeout(() => c.classList.remove('erro101'), 500);
-          this.avisa();
-        }
+        if (p === o){ this.acerta101(o); return; }
+        if (p) this.erra101(o);
         this.poe(o, ...o.casa);
       };
       c.addEventListener('pointermove', move);
@@ -25483,6 +25574,11 @@ const CARDS101 = {
     const vez = CARDS_101.map((K, k) => !monta && dentro([D[0] + k * qd, D[0] + (k + 1) * qd]));
     const aumenta = dentro(T101.aumenta) && !monta;
     const brilha = CARDS_101.map(K => !monta && dentro(K.vez));
+    /* (v90.5) no fim da 10.1, sem os quatro no lugar, o play sai; e a mãozinha vigia a demora */
+    stage.classList.toggle('sem-play101', !monta && atual === 10 && de && this.postos.size < CARDS_101.length &&
+      (som.ended || (som.duration > 0 && t >= som.duration - 0.15)));
+    this.vigia101();
+    if (!this.podeArrastar() && this.sel) this.seleciona101(null);
     const est = [T >= T101.texto[0], dentro(T101.texto), T >= T101.arrasta, aumenta, ...cor, ...vez, ...brilha,
                  ...CARDS_101.map(K => T >= K.entra), [...this.postos].join('')].join();
     if (est === this.estado) return;
@@ -25646,7 +25742,8 @@ const CARDS101 = {
     if (sl && sl.classList.contains('final10')) sl.classList.remove('final10');
     if (stage.classList.contains('sem-play-m10')) stage.classList.remove('sem-play-m10');
   },
-  fora(){ if (this.comSaquei) this.saquei(false); stage.classList.remove('sem-play1051', 'sem-play105', 'sem-play10631');
+  fora(){ if (this.comSaquei) this.saquei(false); stage.classList.remove('sem-play1051', 'sem-play105', 'sem-play10631', 'sem-play101');
+          CARDS101.vigia101();
           if (window.QUIZ10 && (QUIZ10.aberto || QUIZ10.escuro)) QUIZ10.fecha();
           if (window.QUIZ10B && (QUIZ10B.aberto || QUIZ10B.escuro)){ QUIZ10B.fecha(); QUIZ10B.jaAbriu = false; }
           this.fechaJogos();
@@ -25692,6 +25789,9 @@ const CARDS101 = {
     E[k].est = 1;
     this['passo' + s]++;
     tocaEfeito('flip');
+    /* (v90.5) a coluna tocada diz o subnível dela (voz 1): "pê três", "dê dois", "éfe cinco"… */
+    const L = { '103':'p', '104':'d', '105':'f' }[s];
+    if (L) tocaEfeito('Audios/sub10_' + L + (k + 1) + '.mp3');
     if (ultima) this['feito' + s] = true;
     clearTimeout(this['fim' + s + 'T']);
     this['fim' + s + 'T'] = setTimeout(() => {
