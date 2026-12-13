@@ -307,7 +307,7 @@ const CASCA = [
   './Audios/quiz8_cmd_7.mp3',
   './Audios/quiz8_cmd_7b.mp3',
   './Audios/quiz8_cmd_8.mp3',
-  './Audios/quiz8_erro_1.mp3',
+  './Audios/quiz8_erro_1_v2.mp3',
   './Audios/quiz8_erro_2.mp3',
   './Audios/quiz8_erro_3.mp3',
   './Audios/quiz8_erro_4.mp3',
