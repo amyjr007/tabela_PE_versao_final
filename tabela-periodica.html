@@ -4488,7 +4488,8 @@ body.montagem .foto5{opacity:1;pointer-events:auto}
 .dica-quiz.repete button:hover{transform:translateY(-2px)}
 .dica-quiz.repete .barras{display:none}
 .dica-quiz.repete .volta{display:block}
-.dica-quiz .rotulo{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);
+/* (v90.8) o rótulo 22 px abaixo do meio do botão: sai de cima dos cards da última linha da tabela */
+.dica-quiz .rotulo{position:absolute;right:calc(100% + 14px);top:calc(50% + 22px);transform:translateY(-50%);
   font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
   color:rgba(243,240,251,.8);pointer-events:none}
 /* (v80.9) o rótulo no dourado do tema; o "ouvir de novo" pisca de leve */
@@ -6118,7 +6119,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.7';
+const VERSAO = 'v90.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
