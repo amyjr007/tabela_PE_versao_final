@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.6';
+const VERSAO = 'v89.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -20255,7 +20255,7 @@ const QUESTOES_8 = [
         ['Todo elemento até o chumbo, 82, é estável.', 'nao', z => z === 43 || z === 61],
         ['Todo elemento depois do urânio é artificial.', 'sim', z => z >= 93],
         ['Todo elemento artificial é radioativo.', 'sim', z => z >= 93 || z === 43 || z === 61]]);
-      Object.assign(this, { julga, prova, julgado:false });
+      Object.assign(this, { frase, julga, prova, julgado:false });
       const p = M8(Q, 543, 222);
       this.balao = Q.pecaCentro('balao7 balao8', '<i>Um colega disse:</i><b>“' + frase + '”</b>', p.x, p.y, 540);
       this.bts = [['sim', 'Concordo', 440], ['nao', 'Discordo', 650]].map(([k, txt, x]) => {
@@ -20368,7 +20368,43 @@ const FALA_Q8 = {
   'Agora toque num elemento que prove isso.':'7b',
   'Monte o resumo: marque as fronteiras e dê nome a cada faixa.':'8'
 };
+/* (v89.7) as dicas narradas do erro (voz 2): Audios/quiz8_erro_<k>.mp3, pela dica
+   escrita da questão; no 2º erro, o "O correto é…" em dourado. Na Q7, uma dica por
+   frase do colega: 7a<n> no julgamento, 7b<n> na prova. Na Q4, o correto é o do
+   elemento sorteado */
+const ERRO_Q8 = {
+  'É o elemento que dá nome aos transurânicos.':['1', 'O correto é o urânio, 92.'],
+  'Cis é antes do urânio; trans é depois. E os dois grupos são artificiais.':['2', 'O correto é: Tc e Pm, cisurânicos; do 93 ao 118, transurânicos.'],
+  'Lembre-se que do 1 ao 92 são os naturais (exceto o Tc e Pm).':['3', 'O correto é: do 1 ao 92, naturais, menos o Tc e o Pm; o Tc, o Pm e os depois do 92, artificiais.'],
+  'São duas fronteiras diferentes: uma para a origem (urânio), outra para a estabilidade (chumbo).':['4', ''],
+  'Os radioativos começam logo depois do chumbo, o 82.':['5a', 'O correto é 83.'],
+  'Antes do chumbo também tem radioativo: são os dois artificiais escondidos ali.':['5b', 'O correto é o tecnécio, 43, e o promécio, 61.'],
+  'Os artificiais têm algo em comum no núcleo.':['6a', 'O correto é: do 1 ao 82 (menos Tc e Pm), natural e estável; do 83 ao 92, natural e radioativo; o Tc, o Pm e os depois do 92, artificial e radioativo.'],
+  'Procure a combinação que não existe.':['6b', 'O correto é artificial e estável: nenhum artificial é estável.'],
+  'Uma fronteira vem logo depois do chumbo; a outra, logo depois do urânio.':['8a', 'O correto é 83 e 93.'],
+  'Lembra do quadro que ficou vazio na questão anterior?':['8b', 'O correto é: esquerda, naturais e estáveis; meio, naturais e radioativos; direita, artificiais e radioativos; as ilhas, as exceções.']
+};
+const ERRO_Q8_COLEGA = {
+  'Todo elemento radioativo é artificial.':['1', 'O correto é Discordo: do 83 ao 92 são radioativos e naturais.', 'O correto é tocar num elemento do 83 ao 92: radioativo e natural.'],
+  'O mercúrio do garimpo é radioativo.':['2', 'O correto é Discordo: o mercúrio, 80, vem antes do chumbo e é estável.', 'O correto é tocar no próprio mercúrio, o 80.'],
+  'Todo elemento até o chumbo, 82, é estável.':['3', 'O correto é Discordo: o tecnécio (43) e o promécio (61) são radioativos.', 'O correto é tocar no tecnécio (43) ou no promécio (61).'],
+  'Todo elemento depois do urânio é artificial.':['4', 'O correto é Concordo: todos os transurânicos são artificiais.', 'O correto é tocar num elemento do 93 em diante.'],
+  'Todo elemento artificial é radioativo.':['5', 'O correto é Concordo: nenhum artificial é estável.', 'O correto é tocar num artificial: o Tc, o Pm ou um depois do urânio.']
+};
 const QUIZ8 = Object.assign(Object.create(QUIZ5), {
+  erra(dica, els, pista, falada){
+    if (!falada){
+      const q = this.q || {}, c = ERRO_Q8_COLEGA[q.frase];
+      if (c && dica.startsWith('Basta um exemplo')) falada = { url:'Audios/quiz8_erro_7a' + c[0] + '.mp3', certo:c[1] };
+      else if (c && dica.startsWith('Esse elemento não prova')) falada = { url:'Audios/quiz8_erro_7b' + c[0] + '.mp3', certo:c[2] };
+      else {
+        const e = ERRO_Q8[dica];
+        if (e) falada = { url:'Audios/quiz8_erro_' + e[0] + '.mp3',
+                          certo:e[0] === '4' ? 'O correto é: ' + (q.o ? 'artificial' : 'natural') + ' e ' + (q.n ? 'radioativo' : 'estável') + '.' : e[1] };
+      }
+    }
+    return QUIZ5.erra.call(this, dica, els, pista, falada);
+  },
   falaCmd(txt){
     this.calaCmd();
     const k = FALA_Q8[txt];
