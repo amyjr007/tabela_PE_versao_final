@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.8';
+const VERSAO = 'v89.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -19754,8 +19754,8 @@ function limpa8(Q){
 }
 /* a tabela encolhe para o alto (o espaço de baixo fica para a régua e as
    etiquetas), e volta: a da Q3 do tópico 4 (encolheFundo), em volta de 640 × 170 */
-function encolhe8(Q, sim){
-  if (sim){ Q.fundo8 = encolheFundo(Q, [...Q.mesa().querySelectorAll('.pc:not(.ficha5), .casa')], { x:0, y:-8, e:.6, centra:true }); return; }
+function encolhe8(Q, sim, y){
+  if (sim){ Q.fundo8 = encolheFundo(Q, [...Q.mesa().querySelectorAll('.pc:not(.ficha5), .casa')], { x:0, y:y === undefined ? -8 : y, e:.6, centra:true }); return; }
   if (Q.fundo8){ Q.fundo8.p = { x:0, y:0, e:1 }; Q.fundo8.aplica(); }
 }
 /* um botão no palco (fora da mesa: não encolhe com ela) */
@@ -19975,19 +19975,22 @@ const QUESTOES_8 = [
 
   /* Q2 · Lembrar · cis ou trans: os dois grupos acesos, e as etiquetas */
   { monta(Q){
-      encolhe8(Q, true);
+      /* (v89.9) a tabela um pouco mais baixa */
+      encolhe8(Q, true, 40);
       const m = Q.mesa();
       [43, 61].forEach(z => Q.carta(z).classList.add('grupoA8'));
       for (let z = 93; z <= 118; z++) Q.carta(z).classList.add('grupoB8');
       /* os rótulos vazios dos grupos, com a legenda de cada um, embaixo da tabela */
       etiquetas8(Q, this, ['Cisurânicos', 'Transurânicos', 'Naturais'], 664,
         [{ x:420, y:552, w:230, certo:'Cisurânicos', cls:'slotA8' }, { x:860, y:552, w:230, certo:'Transurânicos', cls:'slotB8' }]);
-      peca9.call(null, Q, 'q8p leg8 a8', 'Tc e Pm', 420 - 115, 505, 230, 24);
-      peca9.call(null, Q, 'q8p leg8 b8', 'do 93 ao 118', 860 - 115, 505, 230, 24);
-      this.bt = botao8(Q, 'Pronto', 1205, 664, () => this.confere(Q));
+      /* (v89.9) a legenda de cada grupo embaixo do lugar dele */
+      peca9.call(null, Q, 'q8p leg8 a8', 'Tc e Pm', 420 - 115, 580, 230, 24);
+      peca9.call(null, Q, 'q8p leg8 b8', 'do 93 ao 118', 860 - 115, 580, 230, 24);
+      /* (v89.9) os botões de confirmar sobem para y 570: o botão da dica fica em 640–710 */
+      this.bt = botao8(Q, 'Pronto', 1205, 570, () => this.confere(Q));
       this.bt.classList.add('some5');
       this.pronto = () => this.bt.classList.toggle('some5', this.slots.some(s => !s._etq));
-      return 'Arraste o card pro espaço correspondente.';
+      return 'Sobre os elementos químicos, arraste o card pro espaço correspondente.';
     },
     confere(Q){
       const errados = this.slots.filter(s => s._etq.dataset.t !== s.dataset.certo);
@@ -20030,7 +20033,7 @@ const QUESTOES_8 = [
         Q.arrastavel(c, (x, y) => this.solta(Q, c, x, y));
         return c;
       });
-      this.bt = botao8(Q, 'Conferir', 1205, 640, () => this.confere(Q));
+      this.bt = botao8(Q, 'Conferir', 1205, 570, () => this.confere(Q));
       this.bt.classList.add('some5');
       return 'Arraste cada elemento para a origem dele.';
     },
@@ -20084,7 +20087,7 @@ const QUESTOES_8 = [
       /* (o elemento pisca na tabela de fundo, para o aluno achá-lo) */
       this.c.classList.add('alvo8');
       this.caixa = caixa8(Q, [['origem', ['Natural', 'Artificial']], ['núcleo', ['Estável', 'Radioativo']]], this.z, 540, 158);
-      this.bt = botao8(Q, 'Confirmar', 1205, 640, () => this.confirma(Q));
+      this.bt = botao8(Q, 'Confirmar', 1205, 570, () => this.confirma(Q));
       return 'Gire os carrosséis e classifique este elemento.';
     },
     confirma(Q){
@@ -20183,7 +20186,7 @@ const QUESTOES_8 = [
         Q.arrastavel(c, (x, y) => this.solta(Q, c, x, y));
         return c;
       });
-      this.bt = botao8(Q, 'Conferir', 1205, 640, () => this.confere(Q));
+      this.bt = botao8(Q, 'Conferir', 1205, 570, () => this.confere(Q));
       this.bt.classList.add('some5');
       return 'Arraste cada elemento para o quadro certo.';
     },
@@ -20300,15 +20303,16 @@ const QUESTOES_8 = [
       Q.mesa().classList.add('some8');
       this.regua = regua8(Q, 430, [40, 110], null, true);
       /* as ilhas 43 e 61, acima da régua */
-      [43, 61].forEach(z => peca9(Q, 'q8p ilha8', String(z), this.regua.xDe(z) - 16, 368, 32, 28));
+      /* (v89.9) as ilhas mais altas, longe do balão dos cursores (358–392) */
+      [43, 61].forEach(z => peca9(Q, 'q8p ilha8', String(z), this.regua.xDe(z) - 16, 316, 32, 28));
       etiquetas8(Q, this, ['Naturais e estáveis', 'Naturais e radioativos', 'Artificiais e radioativos', 'Exceções: artificiais e radioativos', 'Artificiais e estáveis'], 676,
         [{ x:300, y:560, w:236, certo:'Naturais e estáveis', cls:'slotF1' }, { x:640, y:560, w:236, certo:'Naturais e radioativos', cls:'slotF2' },
-         { x:980, y:560, w:236, certo:'Artificiais e radioativos', cls:'slotF3' }, { x:this.regua.xDe(52), y:322, w:236, certo:'Exceções: artificiais e radioativos', cls:'slotF4' }]);
+         { x:980, y:560, w:236, certo:'Artificiais e radioativos', cls:'slotF3' }, { x:this.regua.xDe(52), y:262, w:236, certo:'Exceções: artificiais e radioativos', cls:'slotF4' }]);
       peca9(Q, 'q8p leg8 l8a', 'faixa da esquerda', 300 - 118, 510, 236, 22);
       peca9(Q, 'q8p leg8 l8b', 'faixa do meio', 640 - 118, 510, 236, 22);
       peca9(Q, 'q8p leg8 l8c', 'faixa da direita', 980 - 118, 510, 236, 22);
-      peca9(Q, 'q8p leg8 l8d', 'as ilhas', this.regua.xDe(52) - 118, 274, 236, 22);
-      this.bt = botao8(Q, 'Pronto', 1205, 590, () => this.confere(Q));
+      peca9(Q, 'q8p leg8 l8d', 'as ilhas', this.regua.xDe(52) - 118, 214, 236, 22);
+      this.bt = botao8(Q, 'Pronto', 1205, 570, () => this.confere(Q));
       this.bt.classList.add('some5');
       this.pronto = () => this.bt.classList.toggle('some5', this.slots.some(s => !s._etq));
       return 'Monte o resumo: marque as fronteiras e dê nome a cada faixa.';
@@ -20357,7 +20361,7 @@ const QUESTOES_8 = [
    pelo texto do enunciado; o 5b, o 6b e o 7b são as instruções da 2ª etapa (instrucao8) */
 const FALA_Q8 = {
   'Toque no último elemento natural da tabela.':'1',
-  'Arraste o card pro espaço correspondente.':'2',
+  'Sobre os elementos químicos, arraste o card pro espaço correspondente.':'2_v2',   /* a fala: "Em se tratando da natureza dos elementos químicos, arraste…" */
   'Arraste cada elemento para a origem dele.':'3',
   'Gire os carrosséis e classifique este elemento.':'4',
   'Arraste o cursor até onde começam os radioativos.':'5',
@@ -20376,12 +20380,12 @@ const ERRO_Q8 = {
   'É o elemento que dá nome aos transurânicos.':['1_v2', 'O correto é o urânio, 92.'],
   'Cis é antes do urânio; trans é depois. E os dois grupos são artificiais.':['2', 'O correto é: Tc e Pm, cisurânicos; do 93 ao 118, transurânicos.'],
   'Lembre-se que do 1 ao 92 são os naturais (exceto o Tc e Pm).':['3', 'O correto é: do 1 ao 92, naturais, menos o Tc e o Pm; o Tc, o Pm e os depois do 92, artificiais.'],
-  'São duas fronteiras diferentes: uma para a origem (urânio), outra para a estabilidade (chumbo).':['4', ''],
+  'São duas fronteiras diferentes: uma para a origem (urânio), outra para a estabilidade (chumbo).':['4_v2', ''],
   'Os radioativos começam logo depois do chumbo, o 82.':['5a', 'O correto é 83.'],
   'Antes do chumbo também tem radioativo: são os dois artificiais escondidos ali.':['5b', 'O correto é o tecnécio, 43, e o promécio, 61.'],
   'Os artificiais têm algo em comum no núcleo.':['6a', 'O correto é: do 1 ao 82 (menos Tc e Pm), natural e estável; do 83 ao 92, natural e radioativo; o Tc, o Pm e os depois do 92, artificial e radioativo.'],
   'Procure a combinação que não existe.':['6b', 'O correto é artificial e estável: nenhum artificial é estável.'],
-  'Uma fronteira vem logo depois do chumbo; a outra, logo depois do urânio.':['8a', 'O correto é 83 e 93.'],
+  'Uma fronteira vem logo depois do chumbo; a outra, logo depois do urânio.':['8a_v2', 'O correto é 83 e 93.'],
   'Lembra do quadro que ficou vazio na questão anterior?':['8b', 'O correto é: esquerda, naturais e estáveis; meio, naturais e radioativos; direita, artificiais e radioativos; as ilhas, as exceções.']
 };
 const ERRO_Q8_COLEGA = {
@@ -20400,7 +20404,7 @@ const QUIZ8 = Object.assign(Object.create(QUIZ5), {
       else {
         const e = ERRO_Q8[dica];
         if (e) falada = { url:'Audios/quiz8_erro_' + e[0] + '.mp3',
-                          certo:e[0] === '4' ? 'O correto é: ' + (q.o ? 'artificial' : 'natural') + ' e ' + (q.n ? 'radioativo' : 'estável') + '.' : e[1] };
+                          certo:e[0] === '4_v2' ? 'O correto é: ' + (q.o ? 'artificial' : 'natural') + ' e ' + (q.n ? 'radioativo' : 'estável') + '.' : e[1] };
       }
     }
     return QUIZ5.erra.call(this, dica, els, pista, falada);
