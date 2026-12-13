@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.2';
+const VERSAO = 'v90.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -19328,6 +19328,7 @@ const QUESTOES_9 = [
       if (this.pegado === c) return;
       this.pegado = c;
       const casa = Q.carta(+c.dataset.z);
+      if (this.acesas) casa.classList.add('acesa7');   /* (v90.3) pegado, a casa dele volta a aparecer */
       (this.acesas || []).forEach(a => { a.classList.toggle('alvo7', a === casa); a.classList.toggle('alvo5', a === casa); });
       Q.mesa().classList.add('pegando7');
     },
@@ -19361,6 +19362,8 @@ const QUESTOES_9 = [
       this.bt.classList.toggle('some5', this.fichas.some(c => !c._col));
       this.fichas.forEach(c => c.classList.toggle('espera5', !c._col));
       this.bandejas.forEach(b => b.classList.toggle('espera5', this.fichas.some(c => !c._col)));
+      /* (v90.3) o card posto numa bandeja sai da tabela de fundo (a casa apaga); de volta à fila, a casa volta */
+      if (this.acesas) this.fichas.forEach((c, i) => this.acesas[i] && this.acesas[i].classList.toggle('acesa7', !c._col));
     },
     confere(Q){
       const certa = c => +Q.carta(+c.dataset.z).dataset.col;
