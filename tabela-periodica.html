@@ -6118,7 +6118,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.6';
+const VERSAO = 'v90.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -27300,11 +27300,19 @@ function questoes10(){
           return;
         }
         /* (a coluna tocada inteira balança em vermelho, não só o card) */
-        Q.erra('Essa é a coluna do ' + rotulo10(dele) + '. Procure a do ' + rotulo10(s) + '.', Q.coluna10(dele), () => Q.coluna10(s));
+        Q.erra('Essa é a coluna do ' + rotulo10(dele) + '. Procure a do ' + rotulo10(s) + '.', Q.coluna10(dele), () => Q.coluna10(s), falada10(dele, s));
       },
       limpa(Q){ limpa10(Q); }
     };
   });
+}
+/* (v90.7) a dica narrada do erro (voz 2): tocado outro bloco, a do bloco pedido
+   (quiz10_erro_s, _p, _d, _f); o bloco certo e a coluna errada, a de contar as
+   colunas (quiz10_erro_mesmo; no f, quiz10_erro_mesmo_f). No 2º erro, em dourado,
+   "O correto é a nª coluna do bloco x." */
+function falada10(dele, s){
+  const b = s[0], k = dele[0] === b ? (b === 'f' ? 'mesmo_f' : 'mesmo') : b;
+  return { url:'Audios/quiz10_erro_' + k + '.mp3', certo:'O correto é a ' + s.slice(1) + 'ª coluna do bloco ' + b + '.' };
 }
 function limpa10(Q){
   Q.desce10();
