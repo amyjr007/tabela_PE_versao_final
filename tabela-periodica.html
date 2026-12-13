@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.9';
+const VERSAO = 'v90.0';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -19655,7 +19655,31 @@ const QUESTOES_9 = [
     },
     limpa(Q){ limpa9(Q); } }
 ];
+/* (v90.0) os comandos narrados do quiz 9 (voz 2): Audios/quiz9_cmd_<k>.mp3, pelo
+   texto do enunciado. A Q2 tem um por número de elétrons (2_1 … 2_7); a Q5, um por
+   elemento (5_3 … 5_12), que diz também a instrução amarela (instr9) */
+const FALA_Q9 = {
+  'Toque na camada de valência deste átomo.':'1',
+  'Arraste cada elemento para o número de elétrons de valência dele.':'3',
+  'Gire o carrossel: quantos elétrons de valência tem este elemento?':'4',
+  'Toque em todos os elementos com a mesma valência do oxigênio e depois em Pronto.':'6',
+  'Um colega disse isto. Ele está certo?':'7',
+  'Ponha em cada família o número de elétrons de valência.':'8'
+};
+for (let n = 1; n <= 7; n++) FALA_Q9['Toque na família que tem ' + eletrons9(n) + ' de valência.'] = '2_' + n;
+for (let z = 3; z <= 12; z++) FALA_Q9['Coloque os elétrons na camada de valência do ' + NOMES[z - 1].toLowerCase() + '.'] = '5_' + z;
 const QUIZ9 = Object.assign(Object.create(QUIZ5), {
+  falaCmd(txt){
+    this.calaCmd();
+    const k = FALA_Q9[txt];
+    if (!k) return;
+    const a = new Audio('Audios/quiz9_cmd_' + k + '.mp3');
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
+    this.cmd = a;
+    a.play().catch(() => {});
+  },
   aberto:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null, marcados:[],
   sl(){ return slides[9]; },
   mesa(){ return slides[9].querySelector('.mesa'); },
@@ -19680,7 +19704,8 @@ const QUIZ9 = Object.assign(Object.create(QUIZ5), {
     if (!sl.querySelector('.confete'))
       sl.insertAdjacentHTML('beforeend', '<canvas class="confete" width="1280" height="720" aria-hidden="true"></canvas>');
     this.travado = true;
-    tocaEfeito('Audios/quiz1.mp3').then(() => { if (g === this.g) this.apresenta(g); });
+    /* (v90.0) 1 s de respiro depois do "Certo, vamos pra primeira questão": só então a fala e a digitação do comando */
+    tocaEfeito('Audios/quiz1.mp3').then(() => setTimeout(() => { if (g === this.g) this.apresenta(g); }, 1000));
   },
   resultado(){
     this.sl().querySelectorAll('.quiz3.q5').forEach(e => { e.classList.add('sai'); setTimeout(() => e.remove(), 700); });
