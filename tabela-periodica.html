@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.0';
+const VERSAO = 'v90.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -19533,7 +19533,7 @@ const QUESTOES_9 = [
         [50, 'O estanho da cassiterita do Amazonas tem 4 elétrons de valência.', 'sim', '4'],
         [17, 'O cloro do sal do peixe tem 3 elétrons de valência: está no 3º período.', 'nao', '7'],
         [11, 'O sódio do sal do peixe tem 1 elétron de valência, como o potássio.', 'sim', '1']]);
-      Object.assign(this, { z, julga, val, julgado:false });
+      Object.assign(this, { z, frase, julga, val, julgado:false });
       this.vals = ['1', '2', '3', '4', '5', '6', '7', '8', 'A regra não vale'];
       this.c = Q.carta(z);
       this.c.classList.add('alvo9');
@@ -19668,7 +19668,39 @@ const FALA_Q9 = {
 };
 for (let n = 1; n <= 7; n++) FALA_Q9['Toque na família que tem ' + eletrons9(n) + ' de valência.'] = '2_' + n;
 for (let z = 3; z <= 12; z++) FALA_Q9['Coloque os elétrons na camada de valência do ' + NOMES[z - 1].toLowerCase() + '.'] = '5_' + z;
+/* (v90.1) as dicas narradas do erro (voz 2): Audios/quiz9_erro_<k>.mp3, pela dica
+   escrita da questão; no 2º erro, o "O correto é…" em dourado — na Q2, na Q4 e na
+   Q5, o do sorteio. Na Q7, uma dica por frase do colega: 7a<n> no julgamento,
+   7b<n> no carrossel */
+const ERRO_Q9 = {
+  'Valência é a camada mais de fora, não a mais cheia.':['1', 'O correto é a última camada, a mais de fora.'],
+  'A regra só vale para os grupos A, nas laterais.':['2', q => 'O correto é a família ' + q.n + 'A (grupo ' + q.col + ').'],
+  'Descer na tabela não muda a família.':['3', 'O correto é: cada elemento vai para o número da sua família A.'],
+  'Olhe a família, não o período nem a coluna.':['4', q => 'O correto é ' + eletrons9(q.v) + ': o ' + NOMES[q.z - 1].toLowerCase() + ' é da família ' + q.v + 'A.'],
+  'Procure a família do elemento. Ela diz quantos elétrons vão na última camada.':['5', q => 'O correto é ' + eletrons9(q.v) + ' na última camada.'],
+  'Na tabela, a valência se repete para baixo, não para o lado.':['6', 'O correto é: o enxofre, o selênio, o telúrio, o polônio e o livermório, os que estão embaixo do oxigênio.'],
+  'É o número da família A, não o da coluna. E lembra para quem a regra vale?':['8', 'O correto é: da 1A à 8A, de 1 a 8 elétrons; o bloco do meio, "A regra não vale".']
+};
+const ERRO_Q9_COLEGA = {
+  'O cálcio das cinzas do roçado tem 2 elétrons de valência: é do 2A.':['1', 'O correto é Concordo: o cálcio é do 2A, com 2 elétrons de valência.'],
+  'O alumínio de Barcarena tem 13 elétrons de valência: está na coluna 13.':['2', 'O correto é Discordo: o alumínio é do 3A, com 3 elétrons de valência.'],
+  'O estanho da cassiterita do Amazonas tem 4 elétrons de valência.':['3', 'O correto é Concordo: o estanho é do 4A, com 4 elétrons de valência.'],
+  'O cloro do sal do peixe tem 3 elétrons de valência: está no 3º período.':['4', 'O correto é Discordo: o cloro é do 7A, com 7 elétrons de valência.'],
+  'O sódio do sal do peixe tem 1 elétron de valência, como o potássio.':['5', 'O correto é Concordo: o sódio e o potássio são do 1A, com 1 elétron de valência.']
+};
 const QUIZ9 = Object.assign(Object.create(QUIZ5), {
+  erra(dica, els, pista, falada){
+    if (!falada){
+      const q = this.q || {}, c = ERRO_Q9_COLEGA[q.frase];
+      if (c) falada = q.julgado ? { url:'Audios/quiz9_erro_7b' + c[0] + '.mp3', certo:'O correto é ' + eletrons9(+q.val) + ' de valência.' }
+                                : { url:'Audios/quiz9_erro_7a' + c[0] + '.mp3', certo:c[1] };
+      else {
+        const e = ERRO_Q9[dica];
+        if (e) falada = { url:'Audios/quiz9_erro_' + e[0] + '.mp3', certo:typeof e[1] === 'function' ? e[1](q) : e[1] };
+      }
+    }
+    return QUIZ5.erra.call(this, dica, els, pista, falada);
+  },
   falaCmd(txt){
     this.calaCmd();
     const k = FALA_Q9[txt];
