@@ -6119,7 +6119,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.0';
+const VERSAO = 'v91.1';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -27327,6 +27327,9 @@ function limpa10(Q){
    herdam daqui, não estão no mapa: seguem sem voz */
 const FALA_Q10 = {};
 Object.entries({ s:2, p:6, d:10, f:14 }).forEach(([b, n]) => { for (let i = 1; i <= n; i++) FALA_Q10[COMANDOS_10[0](rotulo10(b + i))] = b + i; });
+/* (v91.1) o s¹ e o s² regravados com "éssi", que o ElevenLabs pronuncia direito */
+FALA_Q10[COMANDOS_10[0](rotulo10('s1'))] = 's1_v2';
+FALA_Q10[COMANDOS_10[0](rotulo10('s2'))] = 's2_v2';
 const QUIZ10 = Object.assign(Object.create(QUIZ5), {
   falaCmd(txt){
     this.calaCmd();
