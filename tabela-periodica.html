@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v90.1';
+const VERSAO = 'v90.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -19673,7 +19673,7 @@ for (let z = 3; z <= 12; z++) FALA_Q9['Coloque os elétrons na camada de valênc
    Q5, o do sorteio. Na Q7, uma dica por frase do colega: 7a<n> no julgamento,
    7b<n> no carrossel */
 const ERRO_Q9 = {
-  'Valência é a camada mais de fora, não a mais cheia.':['1', 'O correto é a última camada, a mais de fora.'],
+  'Valência é a camada mais de fora, não a mais cheia.':['1_v2', 'O correto é a última camada, a mais de fora.'],
   'A regra só vale para os grupos A, nas laterais.':['2', q => 'O correto é a família ' + q.n + 'A (grupo ' + q.col + ').'],
   'Descer na tabela não muda a família.':['3', 'O correto é: cada elemento vai para o número da sua família A.'],
   'Olhe a família, não o período nem a coluna.':['4', q => 'O correto é ' + eletrons9(q.v) + ': o ' + NOMES[q.z - 1].toLowerCase() + ' é da família ' + q.v + 'A.'],
