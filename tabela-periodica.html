@@ -6104,7 +6104,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v89.5';
+const VERSAO = 'v89.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -19772,7 +19772,7 @@ function botao8(Q, txt, x, y, faz){
   /* (v86.4) na montagem (G), peça: o botão anda e não confirma */
   b.dataset.mont = nomeBotaoQuiz(txt, Q);
   b.addEventListener('pointerdown', ev => { if (!document.body.classList.contains('montagem')) ev.stopPropagation(); });
-  b.addEventListener('click', ev => { ev.stopPropagation(); if (document.body.classList.contains('montagem')) return; if (Q.aberto && !Q.travado) faz(); });
+  b.addEventListener('click', ev => { ev.stopPropagation(); if (document.body.classList.contains('montagem')) return; if (Q.aberto && !Q.travado){ if (Q.calaCmd) Q.calaCmd(); faz(); } });
   Q.sl().appendChild(b);
   return b;
 }
@@ -19784,6 +19784,8 @@ function instrucao8(Q, txt){
   if (!i){ q.insertAdjacentHTML('afterend', '<div class="instr8"></div>'); i = cx.querySelector('.instr8'); }
   i.textContent = txt;
   cx.querySelector('.q3-msg').textContent = '';
+  /* (v89.6) a instrução da 2ª etapa também é narrada (voz 2) */
+  if (Q.falaCmd) Q.falaCmd(txt);
 }
 
 /* A RÉGUA NUMÉRICA (peça nova, Q5 e Q8): de 1 a 118, no palco, com um ou dois
@@ -20351,7 +20353,33 @@ const QUESTOES_8 = [
     },
     limpa(Q){ limpa8(Q); } }
 ];
+/* (v89.6) os comandos narrados do quiz 8 (voz 2): Audios/quiz8_cmd_<n>.mp3,
+   pelo texto do enunciado; o 5b, o 6b e o 7b são as instruções da 2ª etapa (instrucao8) */
+const FALA_Q8 = {
+  'Toque no último elemento natural da tabela.':'1',
+  'Arraste o card pro espaço correspondente.':'2',
+  'Arraste cada elemento para a origem dele.':'3',
+  'Gire os carrosséis e classifique este elemento.':'4',
+  'Arraste o cursor até onde começam os radioativos.':'5',
+  'Agora toque nos dois radioativos que não estão depois do chumbo, 82.':'5b',
+  'Arraste cada elemento para o quadro certo.':'6',
+  'Toque no quadro que ficou vazio.':'6b',
+  'Um colega disse isto. Ele está certo? Mostre na tabela.':'7',
+  'Agora toque num elemento que prove isso.':'7b',
+  'Monte o resumo: marque as fronteiras e dê nome a cada faixa.':'8'
+};
 const QUIZ8 = Object.assign(Object.create(QUIZ5), {
+  falaCmd(txt){
+    this.calaCmd();
+    const k = FALA_Q8[txt];
+    if (!k) return;
+    const a = new Audio('Audios/quiz8_cmd_' + k + '.mp3');
+    Velocidade.aplicar(a);
+    EFEITOS.add(a);
+    a.addEventListener('ended', () => { EFEITOS.delete(a); if (this.cmd === a) this.cmd = null; });
+    this.cmd = a;
+    a.play().catch(() => {});
+  },
   aberto:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null, marcados:[],
   sl(){ return slides[8]; },
   mesa(){ return slides[8].querySelector('.mesa'); },
@@ -20378,7 +20406,8 @@ const QUIZ8 = Object.assign(Object.create(QUIZ5), {
     if (!sl.querySelector('.confete'))
       sl.insertAdjacentHTML('beforeend', '<canvas class="confete" width="1280" height="720" aria-hidden="true"></canvas>');
     this.travado = true;
-    tocaEfeito('Audios/quiz1.mp3').then(() => { if (g === this.g) this.apresenta(g); });
+    /* (v89.6) 1 s de respiro depois do "Certo, vamos pra primeira questão": só então a fala e a digitação do comando */
+    tocaEfeito('Audios/quiz1.mp3').then(() => setTimeout(() => { if (g === this.g) this.apresenta(g); }, 1000));
   },
   resultado(){
     this.sl().querySelectorAll('.quiz3.q5').forEach(e => { e.classList.add('sai'); setTimeout(() => e.remove(), 700); });
