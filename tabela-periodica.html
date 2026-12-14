@@ -6122,7 +6122,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.4';
+const VERSAO = 'v91.5';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28519,6 +28519,9 @@ const QF_CITADOS = {
 };
 Object.entries(QF_CITADOS).forEach(([n, vs]) => vs.forEach((el, v) => { const Q = QF_SLOTS[n - 1] && QF_SLOTS[n - 1][v]; if (Q) Q.el = el; }));
 /* as 20 questões da rodada (rodada 0 = A, 1 = B, 2 = C, 3 = A…) */
+/* (v91.5) A PERGUNTA NARRADA (voz 2): Audios/qfinal_<questão>_<versão>.mp3 — a 20A e a 20B,
+   de texto igual, num áudio só (qfinal_20_ab) */
+QF_SLOTS.forEach((s, k) => s.forEach((Q, v) => { Q.voz = 'Audios/qfinal_' + (k + 1) + '_' + (k === 19 && v < 2 ? 'ab' : 'abc'[v]) + '.mp3'; }));
 const questoesDaRodada = r => QF_SLOTS.map(s => s[((r % s.length) + s.length) % s.length]);
 let QUESTOES_FINAL = QUESTOES_A;
 const TOPICOS_FINAL = ['', 'O layout geral', 'Os critérios de organização', 'Os grupos e os períodos', 'Metais, ametais e gases nobres',
@@ -28653,6 +28656,8 @@ const QUIZFINAL = {
     /* (a fala acabou antes de a mão confirmar — falhou ou foi cortada: a questão 0 vira a 1) */
     if (this.demo){ this.demo = false; if (this.aberto && this.cx) this.mostra(); }
     if (this.cx) this.cx.classList.remove('trava', 'escura');
+    /* (v91.5: acabada a fala de abertura, a pergunta da questão 1 é narrada) */
+    this.falaPergunta();
   },
   /* (v68.6) os elementos citados na questão: marcados na mesa a cada questão, mas o destaque
      só aparece com a caixa escondida e a tabela acesa (o CSS de .qf-clara .qf-cita) */
@@ -28810,6 +28815,30 @@ const QUIZFINAL = {
     if (anda){ const bar = this.cx.querySelector('.qf-barra i'); setTimeout(() => { bar.style.width = pc(this.i); }, 650); }
     this.cx.querySelectorAll('.qf-op').forEach(b => b.addEventListener('click', () => this.escolhe(b)));
     this.cx.querySelector('.qf-confirma').addEventListener('click', () => { if (this.escolhida) this.responde(this.escolhida); });
+    this.falaPergunta();
+  },
+  /* (v91.5) a pergunta, narrada quando a caixa dela acaba de entrar (0,65 s); com a fala de
+     abertura ainda tocando (a questão 1), só quando ela acaba (o paraFala chama de novo).
+     Uma vez por questão; o Confirmar e o fecha a cortam. */
+  falaPergunta(){
+    if (!this.aberto || this.demo || this.trava || !this.cx) return;
+    const Q = QUESTOES_FINAL[this.i], g = this.g, i = this.i;
+    if (!Q || !Q.voz || (this.vozG === g && this.vozI === i)) return;
+    this.calaPergunta();
+    this.vozG = g; this.vozI = i;
+    this.tPerg = setTimeout(() => {
+      if (g !== this.g || i !== this.i || this.respondida || !this.aberto) return;
+      const a = this.vozPerg = new Audio(encodeURI(Q.voz));
+      Velocidade.aplicar(a);
+      EFEITOS.add(a);
+      a.addEventListener('ended', () => EFEITOS.delete(a));
+      a.play().catch(() => {});
+    }, 650);
+  },
+  calaPergunta(){
+    clearTimeout(this.tPerg);
+    const a = this.vozPerg; this.vozPerg = null;
+    if (a){ a.pause(); EFEITOS.delete(a); }
   },
   /* (v67.7) o toque numa alternativa só a marca — pode-se trocar até confirmar */
   /* (pelaMao: a mãozinha da demonstração escolhe com o quiz travado) */
@@ -28822,6 +28851,7 @@ const QUIZFINAL = {
   responde(b){
     if (!this.aberto || this.respondida || this.trava) return;
     this.respondida = true;
+    this.calaPergunta();
     /* (v67.9: no Confirmar, só o som do acerto ou do erro — a caixa não mostra a correção
        e a próxima questão vem na hora; os acertos contam para a nota do fim) */
     const Q = QUESTOES_FINAL[this.i], certa = b.textContent === Q.ops[0];
@@ -28937,6 +28967,7 @@ const QUIZFINAL = {
   fecha(reabre){
     this.g++;
     this.aberto = false;
+    this.calaPergunta(); this.vozI = -1;
     this.paraFala();   /* (a fala de abertura é cortada, e a mão sai) */
     const sl = this.sl();
     if (!sl) return;
