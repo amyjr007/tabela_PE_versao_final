@@ -4571,6 +4571,11 @@ html.celular .slide:is(.quiz10, .quiz10b) .quiz3.q4.q2.q5 .q3-msg{font-size:20px
 .slide.quiz10b .quiz3 .q3-q .s10b{color:color-mix(in srgb,var(--cat-alcalinos) 80%,#fff)}
 .slide.quiz10b .quiz3 .q3-q .p10b{color:color-mix(in srgb,var(--cat-ametais) 70%,#fff)}
 /* (a escolha do aluno: um aro dourado na bolinha e no card escolhidos; o Confirmar por cima de tudo) */
+.slide.quiz10b .mesa :is(.eixo[data-periodo], .etq102){transition:filter .3s ease}
+/* (v91.6) escolhida uma camada, as outras bolinhas escurecem; escolhida uma coluna, os outros cards
+   (continuam tocáveis: o novo toque troca a escolha) */
+.slide.quiz10b.escP10b .mesa .eixo[data-periodo]:not(.sel10b, .certa10b, .errada3, .pista5),
+.slide.quiz10b.escC10b .mesa .etq102:not(.sel10b, .certa10b, .errada3, .pista5){filter:brightness(.32) saturate(.5)}
 .slide.quiz10b .mesa :is(.eixo, .etq102).sel10b:not(.certa10b, .errada3){box-shadow:0 0 0 3px #FFD43B, 0 0 16px 5px rgba(255,212,59,.7)}
 .slide.quiz10b .mesa .bt5.confirma10b{z-index:40}
 /* (nas questões 5 a 8, o elemento tocado certo cresce 10 %, além do brilho) */
@@ -6122,7 +6127,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.5';
+const VERSAO = 'v91.6';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -27499,6 +27504,9 @@ function qCamadaColuna10b(E){
     },
     atualiza(Q){
       Q.chama(!this.selP, !this.selC);
+      /* (v91.6) escolhida a camada ou a coluna, as outras bolinhas (ou os outros cards) escurecem */
+      Q.sl().classList.toggle('escP10b', !!this.selP);
+      Q.sl().classList.toggle('escC10b', !!this.selC);
       Q.mostraSel(this.selP ? this.selP.dataset.periodo : '', this.selC ? Q.subDaEtq(this.selC) : '');
       if (this.selP && this.selC) Q.botaoConfirma(() => this.confirma(Q));
     },
@@ -27522,6 +27530,7 @@ function qCamadaColuna10b(E){
       E.c.classList.remove('mg106');
       [this.selP, this.selC].forEach(e => e && e.classList.remove('sel10b', 'certa10b'));
       Q.tiraBotao(); Q.limpaLinha(); Q.chama(false, false);
+      Q.sl().classList.remove('escP10b', 'escC10b');
     }
   };
 }
@@ -27791,7 +27800,7 @@ const QUIZ10B = Object.assign(Object.create(QUIZ10), {
     stage.classList.remove('em-quiz');
     const v = sl.querySelector(':scope > .breu-quiz');
     if (v) v.classList.remove('on');
-    sl.classList.remove('quiz-escuro', 'quiz10b', this.classe, 'sem-etq10b', 'chamaP10b', 'chamaC10b', 'parte2q10b');
+    sl.classList.remove('quiz-escuro', 'quiz10b', this.classe, 'escP10b', 'escC10b', 'sem-etq10b', 'chamaP10b', 'chamaC10b', 'parte2q10b');
     cabecaDoQuiz(sl, false, this.titulo, 'quiz-cabeca');
   }
 });
