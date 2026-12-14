@@ -6122,7 +6122,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.2';
+const VERSAO = 'v91.3';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -8725,6 +8725,8 @@ somBtn.insertAdjacentHTML('beforeend', '<span class="rotulo-saquei">Saquei</span
    null volta ao play. */
 var BOTAO_VERDE = { txt:null, fn:null };
 function botaoVerde(txt, fn){
+  /* (v91.3) a pedido do professor, o "Saquei" aparece como "OK" em toda a aula */
+  if (txt === 'Saquei') txt = 'OK';
   BOTAO_VERDE = { txt, fn: txt ? fn : null };
   somBtn.classList.toggle('saquei', !!txt);
   somBtn.classList.remove('saquei-tocado');
