@@ -4560,6 +4560,9 @@ body.montagem .foto5{opacity:1;pointer-events:auto}
 .slide:is(.quiz10, .quiz10b) .quiz3.q4.q2.q5,
 .slide.quiz10b.parte2q10b .quiz3.q4.q2.q5{left:114.5px;top:56.7px;width:721px;transform:scale(.96);text-align:left}
 .slide:is(.quiz10, .quiz10b) .quiz3.q4.q2.q5 .q3-q{left:0;translate:none}
+/* (v91.2) no quiz 1 do tópico 10, a pergunta mais à direita, a pedido do professor: o "Questão N de 8"
+   e a pergunta começam na 4ª coluna (x ≈ 278), na mesma altura de antes */
+.slide.quiz10 .quiz3.q4.q2.q5{left:238.5px}
 /* (no celular, a letra da pergunta e da mensagem 2 px maior) */
 html.celular .slide:is(.quiz10, .quiz10b) .quiz3.q4.q2.q5 .q3-q{font-size:25px}
 html.celular .slide:is(.quiz10, .quiz10b) .quiz3.q4.q2.q5 .q3-msg{font-size:20px}
@@ -6119,7 +6122,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.1';
+const VERSAO = 'v91.2';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
