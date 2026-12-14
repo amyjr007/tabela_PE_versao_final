@@ -3539,6 +3539,7 @@ body.montagem .titulo9.texto101.fora1052{opacity:0!important;pointer-events:none
    adendo (o título, as linhas digitadas, a do meio em amarelo) e a da regra */
 .mesa[data-slide="10"] :is(.pc[data-b101="s"], .pc[data-b101="p"]){transition:transform var(--tsobe,.42s) var(--e-salto), filter var(--tsobe,.42s) ease,
   opacity .8s ease, scale .45s var(--e-salto), translate .45s var(--e-salto)}
+.mesa.mesa.escF1070 :is(.card101.gig107.on107, .casa.serie){opacity:.15!important;transition:opacity .9s ease!important}
 .mesa.semSP107 :is(.pc[data-b101="s"], .pc[data-b101="p"], .etq102:not(.d104, .f105)){opacity:.12!important}
 .mesa .card101.gig107{scale:.3;opacity:0;pointer-events:none;z-index:28}
 /* (o card gigante fica quadrado: a montagem muda a largura das peças, e nele o tamanho é só pela escala) */
@@ -6127,7 +6128,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.6';
+const VERSAO = 'v91.7';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -24784,7 +24785,9 @@ const LINHAS_107 = ['Tem eletrosfera mais complexa.', 'Tem algumas exceções na
    escurece de novo e digita a regra do bloco d (até os 16 s — a gravação
    nova, de 17,2 s); aí "Toque na
    tela" (sem o play), e o toque clareia a tela. */
-const T1070 = { claro:2.0, escuro:6.0, regra:[6.0, 16.0] };
+/* (v91.7) aos 2,5 s ("…de transição externa"), o f¹⁴ gigante e as casas 57–71 e 89–103 escurecem
+   em fade (escF): ficam escuros até o bloco f abrir na "10.7.5" */
+const T1070 = { claro:2.0, escF:2.5, escuro:6.0, regra:[6.0, 16.0] };
 /* A "10.7.1" (o toque na tela no fim da "10.7.0"; o exemplo do ferro, 3d⁶): aos
    1 s a regra sai e a tela clareia (a fórmula fica no alto, na linha 1, e a
    resposta entre as linhas 2 e 3); aos 3 s o Fe cresce 15 % e brilha; aos 6 s
@@ -24855,6 +24858,12 @@ function caixaNaMesa(el, mesa){
   return { l, t, r:l + w, b:t + h, cx:l + w / 2, cy:t + h / 2, w, h };
 }
 const T1073 = { limpa:12.0, fe:14.0, mao:17.0, texto:[17.0, 18.1], vaiP:17.5, tocaP:18.2, vaiC:19.4, tocaC:20.0, sai:21.0 };
+/* (v91.7) o f escurecido: da "10.7.0" aos 2,5 s até o bloco f abrir, na "10.7.5" (fora da montagem) */
+function escF1070(t){
+  if (naMontagem()) return false;
+  const i = ORDEM_10.indexOf(trilhaAtual), i0 = ORDEM_10.indexOf('10.7.0'), i5 = ORDEM_10.indexOf('10.7.5');
+  return (i === i0 && t >= T1070.escF) || (i > i0 && i < i5) || (i === i5 && !abreF107(t));
+}
 function limpo1073(t){
   if (naMontagem()) return false;
   /* (pelo sumário — o "Quiz 3", aos 10,2 s —, já limpa: CARDS101.pula1073) */
@@ -26425,13 +26434,15 @@ const CARDS101 = {
     const limpo = limpo1073(t);
     const chave = [T7 >= 0 && !abreF107(t), T7 >= T107.semSP && !limpo, T7 >= T107.d10, (T7 >= T107.f14 || monta107) && !limpo,
                    (de7 && T7 >= T107.escuro) || (de70 && T70 < T1070.claro && !this.pula1070),
+                   escF1070(t),
                    ...T107.linhas.map(L => T7 >= L[0]), ...T107.linhas.map(L => dentro(T7, L)), this.pede107,
                    (de70 && T70 >= T1070.escuro && !this.fechou1070) || (em('10.7.1') && t < T1071.sai && !this.pula1071), dentro(T70, T1070.regra), this.pede1070].join();
     if (chave === this.estado107) return;
     this.estado107 = chave;
     const v = chave.split(',').map(x => x === 'true');
-    const [aberta, semSP, d10, f14, veu] = v, linOn = v.slice(5, 9), linDig = v.slice(9, 13);
-    const [pede7, veu70, dig70, pede70] = v.slice(13);
+    const [aberta, semSP, d10, f14, veu, escF] = v, linOn = v.slice(6, 10), linDig = v.slice(10, 14);
+    const [pede7, veu70, dig70, pede70] = v.slice(14);
+    this.m.classList.toggle('escF1070', escF);
     this.m.classList.toggle('fOculto107', aberta);
     this.m.classList.toggle('semSP107', semSP);
     this.f107.classList.toggle('on107', f14);
