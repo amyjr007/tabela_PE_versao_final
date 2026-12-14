@@ -6122,7 +6122,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.3';
+const VERSAO = 'v91.4';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -27541,6 +27541,9 @@ function qElemento10b(E){
            coluna dele — mesmo da 6 em diante, quando estão escondidos) */
         this.mostrados = [Q.eixoDe(E.per), Q.etqDe(E.sub)].filter(Boolean);
         this.mostrados.forEach(e => e.classList.add('certa10b', 'mostra10b'));
+        /* (v91.4) e, junto com a festa, as duas setas amarelas da "10.6" (seta1063): do
+           elemento até a bolinha da camada e até o card do alto da coluna */
+        this.setas = setasDoAcerto10b(Q, E);
         Q.acerta('É o ' + E.nome + ' (' + E.sym + '): camada ' + E.per + ', coluna do ' + rotulo10(E.sub) + '.');
         return;
       }
@@ -27551,8 +27554,30 @@ function qElemento10b(E){
     limpa(Q){
       (Q.marcados || []).forEach(c => c.classList.remove('certa3', 'cresce10b')); Q.marcados = [];
       (this.mostrados || []).forEach(e => e.classList.remove('certa10b', 'mostra10b')); this.mostrados = [];
+      if (this.setas){ this.setas.tira(); this.setas = null; }
     }
   };
+}
+/* (v91.4) AS SETAS DO ACERTO (quiz 2 do tópico 10, questões 5 a 8): as mesmas da "10.6"
+   (CARDS101.fazSetas), do elemento certo até a bolinha da camada (à esquerda) e até o
+   card do alto da coluna (s¹, p³…); crescem em 0,9 s e então as pontas balançam */
+function setasDoAcerto10b(Q, E){
+  const C = CARDS101, k = +E.sub.slice(1) - 1;
+  const L = E.sub[0] === 's' ? C.etq102 : C.etq103, x = L && L[k], m = Q.mesa();
+  /* (no quiz o card do alto não está no park dele: a ponta vai até onde ele está de fato,
+     medido na mesa — o centro dele, em px da mesa) */
+  const etq = x && { d:x.d, get park(){ const M = m.getBoundingClientRect(), r = x.d.getBoundingClientRect(),
+                                              k = M.height / m.offsetHeight || 1;
+                                        return (r.top + r.height / 2 - M.top) / k; } };
+  const S = C.fazSetas.call({ m }, E.z, +E.c.dataset.linha, +E.c.dataset.col,
+                            () => Q.eixoDe(E.per), () => etq, 1.1, 1, 1.1);
+  [S.L, S.C].forEach(e => { e.style.zIndex = 60; });
+  S.poe();
+  S.L.getBoundingClientRect();
+  S.L.classList.add('on'); S.C.classList.add('on');
+  const t = setTimeout(() => { S.L.classList.add('aponta'); S.C.classList.add('aponta'); }, 900);
+  S.tira = () => { clearTimeout(t); S.L.remove(); S.C.remove(); };
+  return S;
 }
 const QUIZ10B = Object.assign(Object.create(QUIZ10), {
   aberto:false, escuro:false, jaAbriu:false, passo:0, itens:[], erros:0, tropecos:0, travado:false, g:0, q:null, marcados:[],
