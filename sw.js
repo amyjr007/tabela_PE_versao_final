@@ -491,6 +491,7 @@ const CASCA = [
   './Audios/vfx/right.mp3',
   './Audios/vfx/typing sound.mp3',
   './Audios/vfx/transition_cube.mp3',
+  './Audios/vfx/confirma.mp3',
   './fontes/fontes.css',
   './fontes/space-grotesk-normal-latin.woff2',
   './fontes/caveat-normal-latin.woff2',

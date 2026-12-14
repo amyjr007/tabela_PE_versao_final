@@ -6128,7 +6128,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.8';
+const VERSAO = 'v91.9';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28885,7 +28885,9 @@ const QUIZFINAL = {
     this.respostas[this.i] = b.textContent;
     /* (v68.3: o mesmo som para qualquer resposta — sem o do erro: o som não diz se acertou;
        v68.6: 40 % mais baixo) */
-    /* (v91.8: o "right" passou para a escolha; o Confirmar leva à troca de questão, com o transition_cube) */
+    /* (v91.8: o "right" passou para a escolha; o Confirmar leva à troca de questão, com o transition_cube;
+       v91.9: e o Confirmar tem som próprio, o confirma — feito no ElevenLabs) */
+    tocaEfeito('confirma');
     if (this.i === QUESTOES_FINAL.length - 1) this.resultado();
     else this.proxima();
   },
