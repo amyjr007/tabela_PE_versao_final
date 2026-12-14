@@ -6128,7 +6128,7 @@ const TOPICO_11 = { n:11, slide:10, title:'Quiz geral', subtitle:'20 questões, 
    worker recebe-a no endereço com que é registado (sw.js?v=…). Mudando
    este texto, muda o endereço, o aparelho instala o serviço novo e o
    cache velho vai-se embora — não há uma segunda versão para esquecer. */
-const VERSAO = 'v91.7';
+const VERSAO = 'v91.8';
 
 /* A CAPA NOVA — a ideia do Claude Design: fundo escuro, o título grande e
    claro à esquerda, a tabelinha apagada ao fundo à direita e o sódio, o
@@ -28749,6 +28749,8 @@ const QUIZFINAL = {
     const velha = this.cx, sl = this.sl();
     /* (da questão 0 vem a 1: o i não anda) */
     if (this.demo) this.demo = false; else this.i++;
+    /* (v91.8) a caixa velha sai e a nova entra com o som da troca de slide */
+    tocaEfeito('transition_cube');
     if (velha){ velha.classList.add('sai'); setTimeout(() => velha.remove(), 560); }
     this.rastro(sl);
     const cx = this.cx = this.novaCaixa();
@@ -28864,6 +28866,8 @@ const QUIZFINAL = {
   /* (pelaMao: a mãozinha da demonstração escolhe com o quiz travado) */
   escolhe(b, pelaMao){
     if (!this.aberto || this.respondida || (this.trava && !pelaMao)) return;
+    /* (v91.8: o som que era do Confirmar toca agora na escolha da alternativa) */
+    if (this.escolhida !== b) tocaEfeito('right', 0.6);
     this.escolhida = b;
     this.cx.querySelectorAll('.qf-op').forEach(x => x.classList.toggle('escolhida', x === b));
     this.cx.querySelector('.qf-confirma').disabled = false;
@@ -28881,7 +28885,7 @@ const QUIZFINAL = {
     this.respostas[this.i] = b.textContent;
     /* (v68.3: o mesmo som para qualquer resposta — sem o do erro: o som não diz se acertou;
        v68.6: 40 % mais baixo) */
-    tocaEfeito('right', 0.6);
+    /* (v91.8: o "right" passou para a escolha; o Confirmar leva à troca de questão, com o transition_cube) */
     if (this.i === QUESTOES_FINAL.length - 1) this.resultado();
     else this.proxima();
   },
